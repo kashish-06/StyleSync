@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleSync - Smart Wardrobe Assistant</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen font-sans">
+
+    <!-- Navigation Header -->
+    <header class="bg-indigo-600 text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-wide">✨ StyleSync</h1>
+            <p class="text-sm bg-indigo-700 px-3 py-1 rounded-full">Smart Wardrobe Assistant</p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Column 1: Upload Clothing with Season Dropdown -->
+        <section class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 md:col-span-1">
+            <h2 class="text-lg font-semibold text-gray-800 mb-4">📸 Upload Clothing</h2>
+            <form id="uploadForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">User ID</label>
+                    <input type="text" id="userId" value="user_id1" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Select Season / Category</label>
+                    <select id="clothingSeason" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm bg-white">
+                        <option value="Summer">☀️ Summer Wear</option>
+                        <option value="Winter">❄️ Winter Wear</option>
+                        <option value="Monsoon">🌧️ Monsoon Wear</option>
+                        <option value="All Season" selected>🌟 All Season</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Clothing Image</label>
+                    <input type="file" id="clothingFile" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" required>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-lg font-medium hover:bg-indigo-700 transition">Upload & AI Tag</button>
+            </form>
+            <div id="uploadResult" class="mt-4 text-sm text-gray-600"></div>
+        </section>
+
+        <!-- Column 2 & 3: Wardrobe & Recommendations -->
+        <section class="md:col-span-2 space-y-8">
+            
+            <!-- Wardrobe Section -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-lg font-semibold text-gray-800">👗 My Digital Wardrobe</h2>
+                    <button onclick="loadWardrobe()" class="bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-gray-200 transition">Refresh Wardrobe</button>
+                </div>
+                <div id="wardrobeList" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    <p class="text-sm text-gray-400 col-span-full">Click refresh to view your saved items.</p>
+                </div>
+            </div>
+
+            <!-- Recommendation Section -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-lg font-semibold text-gray-800">💡 Smart Outfit Recommendation</h2>
+                    <button onclick="getRecommendation()" class="bg-emerald-600 text-white px-4 py-1.5 rounded-lg text-sm font-medium hover:bg-emerald-700 transition">Get Outfit Idea</button>
+                </div>
+                <div id="recommendationResult" class="text-sm text-gray-600 bg-gray-50 p-4 rounded-lg border">
+                    Click "Get Outfit Idea" to generate a curated match from your closet.
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- JavaScript for API Integration -->
+    <script>
+        const API_URL = "http://127.0.0.1:8000";
+
+        // Handle Clothing Upload with Season
+        document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const userId = document.getElementById('userId').value;
+            const season = document.getElementById('clothingSeason').value;
+            const fileInput = document.getElementById('clothingFile').files[0];
+            const resultDiv = document.getElementById('uploadResult');
+
+            const formData = new FormData();
+            formData.append('user_id', userId);
+            formData.append('season', season);
+            formData.append('file', fileInput);
+
+            resultDiv.innerHTML = `<span class="text-indigo-600">Uploading & Analyzing with AI...</span>`;
+
+            try {
+                const response = await fetch(`${API_URL}/api/upload-clothing`, {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                if (data.success) {
+                    resultDiv.innerHTML = `<span class="text-green-600 font-medium">✅ Success! Tagged for ${data.ai_tags.season}</span>`;
+                    loadWardrobe(); // Auto refresh wardrobe
+                } else {
+                    resultDiv.innerHTML = `<span class="text-red-600">❌ Upload failed.</span>`;
+                }
+            } catch (err) {
+                resultDiv.innerHTML = `<span class="text-red-600">❌ Server error connecting to backend.</span>`;
+            }
+        });
+
+        // Load Wardrobe Items with Season Badges & Delete Button
+        async function loadWardrobe() {
+            const userId = document.getElementById('userId').value;
+            const container = document.getElementById('wardrobeList');
+
+            try {
+                const response = await fetch(`${API_URL}/api/wardrobe/${userId}`);
+                const data = await response.json();
+
+                if (data.wardrobe && data.wardrobe.length > 0) {
+                    container.innerHTML = data.wardrobe.map(item => {
+                        const imageUrl = `${API_URL}/${item.image_path.replace(/\\/g, '/')}`;
+                        const seasonTag = item.tags.season || 'All Season';
+                        return `
+                            <div class="border rounded-lg p-3 bg-white shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <img src="${imageUrl}" alt="Clothing" class="w-full h-32 object-cover rounded-md mb-2 bg-gray-100">
+                                    <span class="text-[10px] bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full font-semibold uppercase">${seasonTag}</span>
+                                    <span class="text-xs font-bold text-gray-800 block mt-1">${item.tags.category}</span>
+                                    <p class="text-xs text-gray-500">Color: ${item.tags.color}</p>
+                                </div>
+                                <div class="mt-3">
+                                    <button onclick="deleteItem('${item._id}')" class="w-full bg-red-50 text-red-600 text-xs font-semibold py-1.5 rounded hover:bg-red-100 transition">Delete Item</button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                } else {
+                    container.innerHTML = `<p class="text-sm text-gray-400 col-span-full">No items found in wardrobe.</p>`;
+                }
+            } catch (err) {
+                container.innerHTML = `<p class="text-sm text-red-500 col-span-full">Failed to load wardrobe.</p>`;
+            }
+        }
+
+        // Delete Clothing Item
+        async function deleteItem(itemId) {
+            if (!confirm("Are you sure you want to remove this clothing item?")) return;
+
+            try {
+                const response = await fetch(`${API_URL}/api/clothing/${itemId}`, {
+                    method: 'DELETE'
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    loadWardrobe();
+                } else {
+                    alert("Failed to delete the item.");
+                }
+            } catch (err) {
+                alert("Server error while deleting item.");
+            }
+        }
+
+        // Get Outfit Recommendation
+        async function getRecommendation() {
+            const userId = document.getElementById('userId').value;
+            const resultDiv = document.getElementById('recommendationResult');
+
+            try {
+                const response = await fetch(`${API_URL}/api/recommend/${userId}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    const outfit = data.outfit;
+                    const mainImg = `${API_URL}/${outfit.top_or_main.image.replace(/\\/g, '/')}`;
+                    const pairImg = `${API_URL}/${outfit.bottom_or_pairing.image.replace(/\\/g, '/')}`;
+
+                    resultDiv.innerHTML = `
+                        <div class="space-y-3">
+                            <p class="font-semibold text-emerald-700">✨ ${data.message}</p>
+                            <div class="grid grid-cols-2 gap-4 bg-white p-3 rounded border">
+                                <div class="text-center">
+                                    <img src="${mainImg}" alt="Main item" class="w-full h-28 object-cover rounded mb-1 bg-gray-100">
+                                    <span class="text-xs font-bold text-gray-700">Main: ${outfit.top_or_main.category}</span>
+                                </div>
+                                <div class="text-center">
+                                    <img src="${pairImg}" alt="Pairing item" class="w-full h-28 object-cover rounded mb-1 bg-gray-100">
+                                    <span class="text-xs font-bold text-gray-700">Pairing: ${outfit.bottom_or_pairing.category}</span>
+                                </div>
+                            </div>
+                            <p class="text-xs italic text-gray-500">💡 Style Tip: ${outfit.style_tip}</p>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `<span class="text-amber-600">${data.message}</span>`;
+                }
+            } catch (err) {
+                resultDiv.innerHTML = `<span class="text-red-500">Failed to generate recommendation.</span>`;
+            }
+        }
+    </script>
+</body>
+</html>
