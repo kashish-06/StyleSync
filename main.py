@@ -1,3 +1,4 @@
+import base64
 import io
 import os
 import re
@@ -56,7 +57,6 @@ class OutfitRequest(BaseModel):
 
 
 def rgb_to_color_name(r: int, g: int, b: int) -> str:
-    """Map an RGB triplet to a readable color name."""
     max_c = max(r, g, b)
     min_c = min(r, g, b)
     diff = max_c - min_c
@@ -86,13 +86,25 @@ def rgb_to_color_name(r: int, g: int, b: int) -> str:
     return "Multi-Tone"
 
 
-def analyze_clothing_image(image_bytes: bytes, season: str, filename: str) -> dict:
-    """Extract AI/ML visual features: dominant colors via KMeans, tone, brightness, and inferred occasions."""
+def create_thumbnail_data_uri(img: Image.Image) -> str:
+    """Resize image reasonably so it can be stored cleanly in MongoDB and rendered in browsers."""
+    preview = img.copy()
+    preview.thumbnail((600, 600))
+    buf = io.BytesIO()
+    preview.save(buf, format="JPEG", quality=75)
+    b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
+    return f"data:image/jpeg;base64,{b64}"
+
+
+def analyze_clothing_image(
+    image_bytes: bytes, season: str, occasion: str, filename: str
+) -> tuple[dict, str]:
     img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+    image_data_uri = create_thumbnail_data_uri(img)
+
     img_small = img.resize((120, 120))
     pixels = np.asarray(img_small, dtype=np.float32).reshape(-1, 3)
 
-    # Use KMeans clustering to find top color clusters
     n_clusters = min(4, len(pixels))
     kmeans = KMeans(n_clusters=n_clusters, n_init=5, random_state=42)
     labels = kmeans.fit_predict(pixels)
@@ -112,10 +124,9 @@ def analyze_clothing_image(image_bytes: bytes, season: str, filename: str) -> di
             color_names.append(cname)
 
     mean_rgb = pixels.mean(axis=0)
-    brightness = float(np.mean(mean_rgb) / 255.0)  # 0.0 (dark) to 1.0 (bright)
-
-    # Warmth score based on red/yellow vs blue balance
+    brightness = float(np.mean(mean_rgb) / 255.0)
     warmth_score = float((mean_rgb[0] + 0.5 * mean_rgb[1] - mean_rgb[2]) / 255.0)
+
     if warmth_score > 0.22:
         tone = "Warm"
     elif warmth_score < -0.05:
@@ -123,41 +134,58 @@ def analyze_clothing_image(image_bytes: bytes, season: str, filename: str) -> di
     else:
         tone = "Neutral"
 
-    # Infer garment type and occasions from filename + visual features
     lower_name = filename.lower()
-    if any(k in lower_name for k in ["kurti", "kurta", "saree", "lehenga", "ethnic", "anarkali", "sherwani"]):
+    is_wedding_hint = any(k in lower_name for k in ["wed", "wedding", "bridal", "lehenga", "sherwani", "gown"])
+
+    if is_wedding_hint or occasion.lower() == "wedding":
+        garment_type = "Wedding / Bridal Wear"
+    elif any(k in lower_name for k in ["kurti", "kurta", "saree", "ethnic", "anarkali"]):
         garment_type = "Ethnic Wear"
     elif any(k in lower_name for k in ["blazer", "suit", "shirt", "formal", "trouser", "blouse"]):
         garment_type = "Formal / Smart Wear"
     elif any(k in lower_name for k in ["hoodie", "jacket", "sweater", "coat", "cardigan"]):
         garment_type = "Outerwear / Layer"
-    elif any(k in lower_name for k in ["dress", "gown", "frock", "skirt"]):
+    elif any(k in lower_name for k in ["dress", "frock", "skirt"]):
         garment_type = "Dress"
     else:
         garment_type = "Casual Top / Outfit"
 
-    inferred_occasions = ["Casual", "College"]
-    if garment_type == "Ethnic Wear" or any(c in color_names for c in ["Red", "Gold / Mustard", "Pink / Magenta"]):
-        inferred_occasions.extend(["Wedding", "Party"])
-    if garment_type == "Formal / Smart Wear" or tone == "Neutral":
-        inferred_occasions.append("Office")
-    if brightness > 0.65 or any(c in color_names for c in ["Red", "Pink / Magenta", "Yellow"]):
-        if "Party" not in inferred_occasions:
-            inferred_occasions.append("Party")
+    # Build occasions without forcing College/Casual onto wedding wear
+    occasions = []
+    chosen_occ = occasion.strip()
+    if chosen_occ:
+        occasions.append(chosen_occ)
 
-    return {
+    if garment_type == "Wedding / Bridal Wear":
+        if "Wedding" not in [o.title() for o in occasions]:
+            occasions.append("Wedding")
+        if "Party" not in [o.title() for o in occasions]:
+            occasions.append("Party")
+    elif garment_type == "Formal / Smart Wear":
+        for tag in ["Office", "College"]:
+            if tag.lower() not in [o.lower() for o in occasions]:
+                occasions.append(tag)
+    else:
+        for tag in ["Casual", "College"]:
+            if tag.lower() not in [o.lower() for o in occasions]:
+                occasions.append(tag)
+        if brightness > 0.65 or any(c in color_names for c in ["Red", "Pink / Magenta", "Yellow"]):
+            if "party" not in [o.lower() for o in occasions]:
+                occasions.append("Party")
+
+    tags = {
         "garment_type": garment_type,
         "dominant_colors": color_names[:3],
         "palette_hex": palette_hex[:3],
         "color_tone": tone,
         "brightness": round(brightness, 2),
-        "inferred_occasions": inferred_occasions,
+        "inferred_occasions": occasions,
         "season": season,
     }
+    return tags, image_data_uri
 
 
-def score_item_for_context(item: dict, season: str, occasion_text: str) -> tuple[float, list[str]]:
-    """ML/heuristic scoring model ranking how well a wardrobe item matches season & purpose."""
+def score_item_for_context(item: dict, season: str, occasion_tag: str, custom_purpose: str) -> tuple[float, list[str]]:
     score = 0.0
     reasons = []
 
@@ -167,38 +195,47 @@ def score_item_for_context(item: dict, season: str, occasion_text: str) -> tuple
         score += 3.0
         reasons.append(f"matches {season}")
     else:
-        score -= 1.0
+        score -= 2.0
 
     ai_meta = item.get("ai_tags", {})
+    garment_type = ai_meta.get("garment_type", "Outfit")
     occasions = [o.lower() for o in ai_meta.get("inferred_occasions", [])]
+    item_primary_occ = (item.get("occasion") or "").lower()
     tone = ai_meta.get("color_tone", "Neutral")
 
-    purpose_clean = occasion_text.lower().strip()
-    tokens = re.findall(r"[a-z]+", purpose_clean)
+    req_occ = occasion_tag.lower().strip()
+    purpose_clean = f"{req_occ} {custom_purpose}".lower().strip()
+    tokens = set(re.findall(r"[a-z]+", purpose_clean))
 
-    occasion_matched = False
-    for tok in tokens:
-        if tok in occasions:
-            score += 3.5
-            occasion_matched = True
-            reasons.append(f"fits {tok}")
-        if tok in ("office", "interview", "formal", "seminar", "work") and tone == "Neutral":
-            score += 1.5
-            reasons.append("clean neutral tone for work/formal setting")
-        if tok in ("wedding", "party", "festive", "celebration", "night") and tone in ("Warm", "Cool"):
-            score += 1.5
-            reasons.append(f"{tone.lower()} palette stands out for events")
-        if tok in ("college", "casual", "daily", "outing", "travel") and ai_meta.get("garment_type") in ("Casual Top / Outfit", "Dress", "Ethnic Wear"):
-            score += 1.2
-            reasons.append("comfortable everyday silhouette")
+    # Strong match if occasion matches item's occasion or inferred occasions
+    if req_occ and (req_occ in occasions or req_occ == item_primary_occ):
+        score += 4.5
+        reasons.append(f"matches {occasion_tag}")
+    elif any(tok in occasions for tok in tokens):
+        score += 3.0
+        reasons.append("fits described purpose")
 
-    if not occasion_matched and purpose_clean:
-        score += 0.5
+    # Penalize wedding/bridal wear when user asks for casual, college, or office
+    is_wedding_item = (
+        garment_type == "Wedding / Bridal Wear"
+        or item_primary_occ == "wedding"
+        or "wedding" in (item.get("filename") or "").lower()
+    )
+    if is_wedding_item and any(k in tokens for k in ["casual", "college", "office", "daily", "gym", "lecture"]):
+        score -= 6.0
+        reasons.append("too dressy/wedding-specific for everyday/college wear")
 
-    # Slight boost for items with rich detected colors
-    colors = ai_meta.get("dominant_colors", [])
-    if colors:
-        score += 0.5
+    # Penalize casual/college-only items when user asks for wedding
+    if "wedding" in tokens and not is_wedding_item and "wedding" not in occasions:
+        score -= 2.5
+
+    if any(k in tokens for k in ["office", "interview", "formal", "seminar", "work"]) and tone == "Neutral":
+        score += 1.5
+        reasons.append("clean neutral tone")
+
+    if any(k in tokens for k in ["college", "casual", "daily", "outing"]) and garment_type in ("Casual Top / Outfit", "Dress", "Ethnic Wear") and not is_wedding_item:
+        score += 1.2
+        reasons.append("comfortable fit")
 
     return round(score, 2), reasons
 
@@ -223,11 +260,9 @@ async def upload_clothing(
         raise HTTPException(status_code=400, detail="Uploaded file is empty.")
 
     try:
-        ai_tags = analyze_clothing_image(raw_bytes, season, file.filename or "item.jpg")
-        # Include user-selected occasion at the front of inferred_occasions
-        existing_occ = ai_tags.get("inferred_occasions", [])
-        merged_occ = [occasion] + [o for o in existing_occ if o.lower() != occasion.lower()]
-        ai_tags["inferred_occasions"] = merged_occ
+        ai_tags, image_data_uri = analyze_clothing_image(
+            raw_bytes, season, occasion, file.filename or "item.jpg"
+        )
     except Exception as exc:
         raise HTTPException(status_code=400, detail=f"Could not process image: {exc}")
 
@@ -236,6 +271,7 @@ async def upload_clothing(
         "filename": file.filename,
         "season": season.strip(),
         "occasion": occasion.strip(),
+        "image_url": image_data_uri,
         "ai_tags": ai_tags,
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
@@ -298,14 +334,16 @@ async def recommend_outfit(req: OutfitRequest):
             "selected_items": [],
         }
 
-    combined_purpose = f"{req.occasion} {req.custom_purpose}".strip()
     scored = []
     for item in all_items:
-        pts, reasons = score_item_for_context(item, req.season, combined_purpose)
+        pts, reasons = score_item_for_context(item, req.season, req.occasion, req.custom_purpose)
         scored.append((pts, reasons, item))
 
     scored.sort(key=lambda x: x[0], reverse=True)
-    top_picks = scored[: min(3, len(scored))]
+
+    # Filter out strongly mismatched items if we have better-scoring items
+    positive_or_best = [entry for entry in scored if entry[0] > 0]
+    top_picks = (positive_or_best if positive_or_best else scored)[: min(3, len(scored))]
 
     selected_summary = []
     for pts, reasons, item in top_picks:
@@ -316,6 +354,7 @@ async def recommend_outfit(req: OutfitRequest):
         selected_summary.append({
             "id": item["_id"],
             "filename": item.get("filename"),
+            "image_url": item.get("image_url", ""),
             "garment_type": g_type,
             "colors": colors_str,
             "tone": ai_meta.get("color_tone", "Neutral"),
@@ -323,7 +362,9 @@ async def recommend_outfit(req: OutfitRequest):
             "why": reason_str,
         })
 
-    purpose_label = f"{req.occasion}" + (f" — \"{req.custom_purpose.strip()}\"" if req.custom_purpose.strip() else "")
+    purpose_label = f"{req.occasion}" + (
+        f" — \"{req.custom_purpose.strip()}\"" if req.custom_purpose.strip() else ""
+    )
     lines = [
         f"AI/ML Outfit Plan for {req.season} ({purpose_label}):",
         "",
