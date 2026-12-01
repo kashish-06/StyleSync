@@ -87,9 +87,9 @@ def rgb_to_color_name(r: int, g: int, b: int) -> str:
 
 
 def create_thumbnail_data_uri(img: Image.Image) -> str:
-    """Resize image reasonably so it can be stored cleanly in MongoDB and rendered in browsers."""
+    """Create a lightweight JPEG data URI so dress photos render directly on Wardrobe and Outfit pages."""
     preview = img.copy()
-    preview.thumbnail((600, 600))
+    preview.thumbnail((500, 500))
     buf = io.BytesIO()
     preview.save(buf, format="JPEG", quality=75)
     b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
@@ -135,9 +135,11 @@ def analyze_clothing_image(
         tone = "Neutral"
 
     lower_name = filename.lower()
-    is_wedding_hint = any(k in lower_name for k in ["wed", "wedding", "bridal", "lehenga", "sherwani", "gown"])
+    is_wedding_hint = any(
+        k in lower_name for k in ["wed", "wedding", "bridal", "lehenga", "sherwani", "gown"]
+    )
 
-    if is_wedding_hint or occasion.lower() == "wedding":
+    if is_wedding_hint or occasion.strip().lower() == "wedding":
         garment_type = "Wedding / Bridal Wear"
     elif any(k in lower_name for k in ["kurti", "kurta", "saree", "ethnic", "anarkali"]):
         garment_type = "Ethnic Wear"
@@ -150,17 +152,16 @@ def analyze_clothing_image(
     else:
         garment_type = "Casual Top / Outfit"
 
-    # Build occasions without forcing College/Casual onto wedding wear
+    # Keep Wedding wear strictly separate from Casual and College tags
     occasions = []
     chosen_occ = occasion.strip()
     if chosen_occ:
         occasions.append(chosen_occ)
 
     if garment_type == "Wedding / Bridal Wear":
-        if "Wedding" not in [o.title() for o in occasions]:
-            occasions.append("Wedding")
-        if "Party" not in [o.title() for o in occasions]:
-            occasions.append("Party")
+        for tag in ["Wedding", "Party"]:
+            if tag.lower() not in [o.lower() for o in occasions]:
+                occasions.append(tag)
     elif garment_type == "Formal / Smart Wear":
         for tag in ["Office", "College"]:
             if tag.lower() not in [o.lower() for o in occasions]:
@@ -185,7 +186,9 @@ def analyze_clothing_image(
     return tags, image_data_uri
 
 
-def score_item_for_context(item: dict, season: str, occasion_tag: str, custom_purpose: str) -> tuple[float, list[str]]:
+def score_item_for_context(
+    item: dict, season: str, occasion_tag: str, custom_purpose: str
+) -> tuple[float, list[str]]:
     score = 0.0
     reasons = []
 
@@ -202,12 +205,25 @@ def score_item_for_context(item: dict, season: str, occasion_tag: str, custom_pu
     occasions = [o.lower() for o in ai_meta.get("inferred_occasions", [])]
     item_primary_occ = (item.get("occasion") or "").lower()
     tone = ai_meta.get("color_tone", "Neutral")
+    filename_lower = (item.get("filename") or "").lower()
 
     req_occ = occasion_tag.lower().strip()
     purpose_clean = f"{req_occ} {custom_purpose}".lower().strip()
     tokens = set(re.findall(r"[a-z]+", purpose_clean))
 
-    # Strong match if occasion matches item's occasion or inferred occasions
+    is_wedding_item = (
+        garment_type == "Wedding / Bridal Wear"
+        or item_primary_occ == "wedding"
+        or any(k in filename_lower for k in ["wed", "wedding", "bridal", "lehenga"])
+    )
+
+    if is_wedding_item and any(
+        k in tokens for k in ["casual", "college", "office", "daily", "gym", "lecture"]
+    ):
+        score -= 8.0
+        reasons.append("wedding/bridal wear excluded from casual/college/office wear")
+        return round(score, 2), reasons
+
     if req_occ and (req_occ in occasions or req_occ == item_primary_occ):
         score += 4.5
         reasons.append(f"matches {occasion_tag}")
@@ -215,34 +231,27 @@ def score_item_for_context(item: dict, season: str, occasion_tag: str, custom_pu
         score += 3.0
         reasons.append("fits described purpose")
 
-    # Penalize wedding/bridal wear when user asks for casual, college, or office
-    is_wedding_item = (
-        garment_type == "Wedding / Bridal Wear"
-        or item_primary_occ == "wedding"
-        or "wedding" in (item.get("filename") or "").lower()
-    )
-    if is_wedding_item and any(k in tokens for k in ["casual", "college", "office", "daily", "gym", "lecture"]):
-        score -= 6.0
-        reasons.append("too dressy/wedding-specific for everyday/college wear")
-
-    # Penalize casual/college-only items when user asks for wedding
     if "wedding" in tokens and not is_wedding_item and "wedding" not in occasions:
-        score -= 2.5
+        score -= 3.0
 
     if any(k in tokens for k in ["office", "interview", "formal", "seminar", "work"]) and tone == "Neutral":
         score += 1.5
         reasons.append("clean neutral tone")
 
-    if any(k in tokens for k in ["college", "casual", "daily", "outing"]) and garment_type in ("Casual Top / Outfit", "Dress", "Ethnic Wear") and not is_wedding_item:
+    if (
+        any(k in tokens for k in ["college", "casual", "daily", "outing"])
+        and garment_type in ("Casual Top / Outfit", "Dress", "Ethnic Wear")
+        and not is_wedding_item
+    ):
         score += 1.2
-        reasons.append("comfortable fit")
+        reasons.append("comfortable everyday fit")
 
     return round(score, 2), reasons
 
 
 @app.get("/")
 async def root():
-    return {"status": "ok", "service": "StyleSync AI/ML Backend"}
+    return {"status": "ok", "service": "StyleSync AI/ML Backend", "version": "2.0-images"}
 
 
 @app.post("/api/upload-clothing")
@@ -341,9 +350,15 @@ async def recommend_outfit(req: OutfitRequest):
 
     scored.sort(key=lambda x: x[0], reverse=True)
 
-    # Filter out strongly mismatched items if we have better-scoring items
-    positive_or_best = [entry for entry in scored if entry[0] > 0]
-    top_picks = (positive_or_best if positive_or_best else scored)[: min(3, len(scored))]
+    # Only pick items with a positive match score
+    matching_items = [entry for entry in scored if entry[0] > 0]
+    if not matching_items:
+        return {
+            "recommendation": f"No suitable items found in your wardrobe for {req.season} ({req.occasion}). Try uploading an outfit for this occasion or selecting 'All Seasons'.",
+            "selected_items": [],
+        }
+
+    top_picks = matching_items[: min(3, len(matching_items))]
 
     selected_summary = []
     for pts, reasons, item in top_picks:
