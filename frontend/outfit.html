@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StyleSync — Smart Outfit Idea</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+  <!-- Shared Top Navigation -->
+  <header class="bg-indigo-600 text-white shadow">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <a href="index.html" class="text-xl font-bold tracking-wide flex items-center gap-2">
+        <span>StyleSync</span>
+        <span class="text-xs bg-indigo-500 px-2 py-0.5 rounded-full font-medium">AI / ML</span>
+      </a>
+      <nav class="flex items-center gap-2 text-sm font-medium">
+        <a href="index.html" class="bg-indigo-500 hover:bg-indigo-400 text-white px-3.5 py-1.5 rounded-lg transition">
+          1. Upload Clothing
+        </a>
+        <a href="wardrobe.html" class="bg-indigo-500 hover:bg-indigo-400 text-white px-3.5 py-1.5 rounded-lg transition">
+          2. Digital Wardrobe
+        </a>
+        <a href="outfit.html" class="bg-white text-indigo-700 px-3.5 py-1.5 rounded-lg shadow-sm">
+          3. Outfit Idea
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">Smart Outfit Recommendation</h1>
+          <p class="text-sm text-slate-500 mt-1">
+            Select a season in the popup and describe where you are wearing the outfit (casual, wedding, party, college, office, etc.).
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="openSeasonPopup()"
+          class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2.5 rounded-xl transition cursor-pointer"
+        >
+          Select Season &amp; Occasion Popup
+        </button>
+      </div>
+
+      <!-- Current Selection Summary -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm">
+        <div>
+          <span class="text-slate-500 block text-xs uppercase font-semibold">User ID</span>
+          <input
+            type="text"
+            id="outfitUserId"
+            value="user_id1"
+            class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm"
+          />
+        </div>
+        <div>
+          <span class="text-slate-500 block text-xs uppercase font-semibold">Selected Season</span>
+          <span id="selectedSeasonDisplay" class="mt-1 inline-block font-semibold text-indigo-700">Summer Wear</span>
+        </div>
+        <div>
+          <span class="text-slate-500 block text-xs uppercase font-semibold">Occasion / Purpose</span>
+          <span id="selectedOccasionDisplay" class="mt-1 inline-block font-semibold text-emerald-700">College</span>
+        </div>
+      </div>
+
+      <div id="recommendationBox" class="rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-700 whitespace-pre-line">
+        Click "Select Season &amp; Occasion Popup" to pick your season and describe your event or purpose.
+      </div>
+    </div>
+  </main>
+
+  <!-- Season Selection & Purpose Modal Popup -->
+  <div id="seasonModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h2 class="text-lg font-bold text-slate-900">Choose Season &amp; Purpose</h2>
+        <button onclick="closeSeasonPopup()" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
+      </div>
+
+      <!-- Season Selection -->
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-2">1. Select Season</label>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="seasonOptions">
+          <button type="button" data-season="Summer Wear" onclick="pickSeason(this)" class="season-btn border border-indigo-600 bg-indigo-50 text-indigo-800 font-medium py-2 px-3 rounded-lg text-sm cursor-pointer">Summer Wear</button>
+          <button type="button" data-season="Winter Wear" onclick="pickSeason(this)" class="season-btn border border-slate-300 bg-white text-slate-700 font-medium py-2 px-3 rounded-lg text-sm cursor-pointer">Winter Wear</button>
+          <button type="button" data-season="Monsoon Wear" onclick="pickSeason(this)" class="season-btn border border-slate-300 bg-white text-slate-700 font-medium py-2 px-3 rounded-lg text-sm cursor-pointer">Monsoon Wear</button>
+          <button type="button" data-season="Spring / Autumn" onclick="pickSeason(this)" class="season-btn border border-slate-300 bg-white text-slate-700 font-medium py-2 px-3 rounded-lg text-sm cursor-pointer">Spring / Autumn</button>
+          <button type="button" data-season="All Seasons" onclick="pickSeason(this)" class="season-btn border border-slate-300 bg-white text-slate-700 font-medium py-2 px-3 rounded-lg text-sm cursor-pointer">All Seasons</button>
+        </div>
+      </div>
+
+      <!-- Occasion Quick Chips -->
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-2">2. Select Occasion</label>
+        <div class="flex flex-wrap gap-2" id="occasionChips">
+          <button type="button" data-occ="Casual" onclick="pickOccasion(this)" class="occ-btn border border-slate-300 bg-white text-slate-700 py-1.5 px-3 rounded-full text-xs font-semibold cursor-pointer">Casual</button>
+          <button type="button" data-occ="College" onclick="pickOccasion(this)" class="occ-btn border border-emerald-600 bg-emerald-50 text-emerald-800 py-1.5 px-3 rounded-full text-xs font-semibold cursor-pointer">College</button>
+          <button type="button" data-occ="Office" onclick="pickOccasion(this)" class="occ-btn border border-slate-300 bg-white text-slate-700 py-1.5 px-3 rounded-full text-xs font-semibold cursor-pointer">Office</button>
+          <button type="button" data-occ="Party" onclick="pickOccasion(this)" class="occ-btn border border-slate-300 bg-white text-slate-700 py-1.5 px-3 rounded-full text-xs font-semibold cursor-pointer">Party</button>
+          <button type="button" data-occ="Wedding" onclick="pickOccasion(this)" class="occ-btn border border-slate-300 bg-white text-slate-700 py-1.5 px-3 rounded-full text-xs font-semibold cursor-pointer">Wedding</button>
+        </div>
+      </div>
+
+      <!-- Custom Purpose Description -->
+      <div>
+        <label for="customPurposeInput" class="block text-sm font-semibold text-slate-700 mb-1">
+          3. Describe Purpose / Event Details (Optional)
+        </label>
+        <input
+          type="text"
+          id="customPurposeInput"
+          placeholder="e.g., Cousin's wedding evening function, morning college lecture, client meeting..."
+          class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        />
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeSeasonPopup()" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" onclick="submitOutfitPopup()" class="px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold cursor-pointer">
+          Generate AI/ML Outfit Idea
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://stylesync-backend-zsrg.onrender.com";
+    let currentSeason = "Summer Wear";
+    let currentOccasion = "College";
+
+    const savedUser = localStorage.getItem("stylesync_user_id");
+    if (savedUser) {
+      document.getElementById("outfitUserId").value = savedUser;
+    }
+
+    function openSeasonPopup() {
+      const modal = document.getElementById("seasonModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeSeasonPopup() {
+      const modal = document.getElementById("seasonModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function pickSeason(btn) {
+      currentSeason = btn.getAttribute("data-season");
+      document.querySelectorAll(".season-btn").forEach((el) => {
+        el.className = "season-btn border border-slate-300 bg-white text-slate-700 font-medium py-2 px-3 rounded-lg text-sm cursor-pointer";
+      });
+      btn.className = "season-btn border border-indigo-600 bg-indigo-50 text-indigo-800 font-medium py-2 px-3 rounded-lg text-sm cursor-pointer";
+    }
+
+    function pickOccasion(btn) {
+      currentOccasion = btn.getAttribute("data-occ");
+      document.querySelectorAll(".occ-btn").forEach((el) => {
+        el.className = "occ-btn border border-slate-300 bg-white text-slate-700 py-1.5 px-3 rounded-full text-xs font-semibold cursor-pointer";
+      });
+      btn.className = "occ-btn border border-emerald-600 bg-emerald-50 text-emerald-800 py-1.5 px-3 rounded-full text-xs font-semibold cursor-pointer";
+    }
+
+    async function submitOutfitPopup() {
+      const userId = document.getElementById("outfitUserId").value.trim() || "user_id1";
+      const customPurpose = document.getElementById("customPurposeInput").value.trim();
+      const box = document.getElementById("recommendationBox");
+
+      localStorage.setItem("stylesync_user_id", userId);
+      document.getElementById("selectedSeasonDisplay").textContent = currentSeason;
+      document.getElementById("selectedOccasionDisplay").textContent =
+        customPurpose ? `${currentOccasion} (${customPurpose})` : currentOccasion;
+
+      closeSeasonPopup();
+      box.textContent = "Running AI/ML recommendation across your wardrobe...";
+
+      try {
+        const res = await fetch(`${API_URL}/api/recommend-outfit`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            user_id: userId,
+            season: currentSeason,
+            occasion: currentOccasion,
+            custom_purpose: customPurpose,
+          }),
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.detail || "Failed to generate recommendation.");
+        }
+
+        box.textContent = data.recommendation || "No outfit suggestion returned.";
+      } catch (err) {
+        box.innerHTML = `<span class="text-red-600 font-medium">Failed to generate recommendation: ${err.message}</span>`;
+      }
+    }
+  </script>
+</body>
+</html>
