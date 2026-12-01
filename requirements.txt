@@ -1,7 +1,8 @@
 fastapi
-uvicorn
+uvicorn[standard]
 python-multipart
 motor
+pymongo
 pillow
-python-dotenv
-certifi
+numpy
+scikit-learn
