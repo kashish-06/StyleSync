@@ -3,73 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StyleSync — Welcome &amp; Login</title>
+  <title>StyleSync — Welcome</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; transition: background 0.3s ease, color 0.3s ease; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
     .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
 
-    body.vibe-dreamy {
-      background: radial-gradient(circle at top left, #fce7f3 0%, #faf5ff 48%, #fff1f2 100%);
-      color: #2e1065;
+    /* Neutral pre-login welcome palette */
+    body.mode-neutral {
+      background: linear-gradient(145deg, #f5f3ef 0%, #ebe7e0 55%, #f2efe9 100%);
+      color: #1c1917;
     }
-    body.vibe-classy {
-      background: radial-gradient(circle at top left, #0f172a 0%, #1e293b 55%, #090d16 100%);
-      color: #f8fafc;
+
+    /* Female post-login look */
+    body.mode-female {
+      background: radial-gradient(circle at top left, #fdf2f8 0%, #f5f3ff 52%, #fff1f2 100%);
+      color: #3b0764;
+    }
+
+    /* Male post-login look */
+    body.mode-male {
+      background: radial-gradient(circle at top left, #0f172a 0%, #18181b 58%, #09090b 100%);
+      color: #f4f4f5;
     }
   </style>
 </head>
-<body class="min-h-screen vibe-dreamy flex flex-col justify-between">
-  <header class="w-full border-b border-black/10 backdrop-blur-md sticky top-0 z-30 bg-white/75">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+<body class="min-h-screen mode-neutral flex flex-col justify-between">
+  <header id="siteHeader" class="w-full border-b border-stone-300/70 bg-[#f5f3ef]/85 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3">
-        <span id="brandMark" class="w-9 h-9 rounded-full bg-rose-900 text-white flex items-center justify-center font-editorial italic text-xl font-bold shadow-sm">
+        <span id="brandMark" class="w-9 h-9 rounded-full bg-stone-800 text-[#f5f3ef] flex items-center justify-center font-editorial italic text-xl font-bold shadow-xs">
           S
         </span>
-        <div class="leading-tight">
-          <span class="font-editorial text-2xl font-bold tracking-tight text-stone-900">StyleSync</span>
-          <span id="vibePill" class="ml-2 text-[10px] uppercase tracking-[0.18em] font-bold px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-900 border border-pink-200">
-            Dreamy
-          </span>
-        </div>
+        <span id="brandTitle" class="font-editorial text-2xl font-bold tracking-tight text-stone-900">
+          StyleSync
+        </span>
       </a>
 
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="setVibe('dreamy')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-pink-100 text-pink-950 hover:bg-pink-200 transition cursor-pointer">
-          Girl &bull; Dreamy
-        </button>
-        <button type="button" onclick="setVibe('classy')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-amber-300 hover:bg-slate-800 transition cursor-pointer">
-          Boy &bull; Cool &amp; Classy
-        </button>
-      </div>
+      <nav id="topNav" class="hidden sm:flex items-center gap-6 text-xs uppercase tracking-[0.16em] font-semibold text-stone-600">
+        <a href="index.html" id="navHome" class="text-stone-900 border-b-2 border-stone-900 pb-1">Home</a>
+        <a href="upload.html" class="hover:opacity-80 transition">Add Pictures</a>
+        <a href="wardrobe.html" class="hover:opacity-80 transition">Wardrobe</a>
+        <a href="outfit.html" class="hover:opacity-80 transition">Outfit Idea</a>
+      </nav>
     </div>
   </header>
 
   <main class="max-w-5xl mx-auto w-full px-5 sm:px-8 py-10 sm:py-14">
-    <!-- VIEW 1: LOGIN -->
+    <!-- STEP 1: NEUTRAL WELCOME & LOGIN -->
     <section id="loginView" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-6 space-y-5">
-        <div id="heroBadge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-pink-200 text-xs font-semibold text-pink-950 shadow-2xs">
-          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-          <span>AI &amp; Machine Learning Digital Wardrobe</span>
-        </div>
-
-        <h1 id="heroHeadline" class="font-editorial text-5xl sm:text-6xl font-bold leading-[1.05] tracking-tight text-stone-900">
+        <h1 class="font-editorial text-5xl sm:text-6xl font-bold leading-[1.06] tracking-tight text-stone-900">
           Welcome, user. <br />
-          <span class="italic text-rose-800">Please log in</span> to your style space.
+          <span class="italic font-normal text-stone-700">Please log in</span> to continue.
         </h1>
 
-        <p id="heroDesc" class="text-sm sm:text-base leading-relaxed max-w-md text-stone-700">
-          Enter your name and wardrobe ID to unlock your personal closet, upload dress photos, and get smart season &amp; occasion outfit ideas.
+        <p class="text-sm sm:text-base text-stone-600 leading-relaxed max-w-md">
+          Enter your name, wardrobe ID, and gender to open your digital wardrobe, upload clothing photos, and get outfit ideas tailored to your season and occasion.
         </p>
       </div>
 
       <div class="lg:col-span-6">
-        <div id="loginCard" class="rounded-3xl bg-white/95 border border-pink-200/80 shadow-xl p-7 sm:p-9 text-stone-900">
+        <div class="rounded-3xl bg-white/90 border border-stone-200/90 shadow-lg shadow-stone-300/30 p-7 sm:p-9 text-stone-900">
           <div class="mb-6">
-            <p class="text-[11px] uppercase tracking-[0.2em] font-bold text-rose-800">Member Login</p>
-            <h2 class="font-editorial text-3xl font-bold mt-0.5">Your Details</h2>
+            <h2 class="font-editorial text-3xl font-bold text-stone-900">Account Details</h2>
           </div>
 
           <form id="loginForm" class="space-y-4">
@@ -80,9 +81,9 @@
               <input
                 type="text"
                 id="displayNameInput"
-                placeholder="e.g., Kashish or Aarav"
+                placeholder="Enter your name"
                 required
-                class="login-step w-full rounded-2xl border border-stone-300 bg-stone-50 focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                class="login-step w-full rounded-2xl border border-stone-300 bg-[#faf9f7] focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-700"
               />
             </div>
 
@@ -95,28 +96,29 @@
                 id="wardrobeIdInput"
                 placeholder="e.g., user_id1"
                 required
-                class="login-step w-full rounded-2xl border border-stone-300 bg-stone-50 focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                class="login-step w-full rounded-2xl border border-stone-300 bg-[#faf9f7] focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-700"
               />
             </div>
 
             <div>
-              <label for="vibeSelect" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
-                Style Look
+              <label for="genderInput" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+                Gender *
               </label>
               <select
-                id="vibeSelect"
-                onchange="setVibe(this.value)"
-                class="login-step w-full rounded-2xl border border-stone-300 bg-stone-50 focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                id="genderInput"
+                required
+                class="login-step w-full rounded-2xl border border-stone-300 bg-[#faf9f7] focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-700"
               >
-                <option value="dreamy">Girl — Dreamy (Soft Blush &amp; Lavender)</option>
-                <option value="classy">Boy — Cool &amp; Classy (Midnight &amp; Gold)</option>
+                <option value="" disabled selected>Select gender</option>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
               </select>
             </div>
 
             <button
               type="submit"
-              id="loginSubmitBtn"
-              class="w-full mt-2 py-3.5 px-5 rounded-2xl bg-rose-900 hover:bg-rose-950 text-white font-bold text-sm tracking-wide shadow-md transition cursor-pointer"
+              id="loginBtn"
+              class="w-full mt-2 py-3.5 px-5 rounded-2xl bg-stone-800 hover:bg-stone-900 text-[#f5f3ef] font-semibold text-sm tracking-wide shadow-sm transition cursor-pointer"
             >
               Log In &rarr;
             </button>
@@ -125,30 +127,24 @@
       </div>
     </section>
 
-    <!-- VIEW 2: WELCOME <USERNAME> PAGE -->
+    <!-- STEP 2: POST-LOGIN WELCOME <USERNAME> -->
     <section id="welcomeHubView" class="hidden">
-      <div id="hubCard" class="rounded-3xl bg-white/95 border border-pink-200/80 shadow-xl p-8 sm:p-12 text-center max-w-3xl mx-auto space-y-7 text-stone-900">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100 text-pink-950 border border-pink-200 text-xs font-bold uppercase tracking-[0.18em]">
-          Profile Active
-        </div>
-
+      <div id="hubCard" class="rounded-3xl p-8 sm:p-12 text-center max-w-3xl mx-auto space-y-7 shadow-xl">
         <div class="space-y-2">
-          <h1 class="font-editorial text-5xl sm:text-6xl font-bold tracking-tight">
-            Welcome, <span id="heroUserName" class="italic text-rose-800">User</span>
+          <h1 id="welcomeUserTitle" class="font-editorial text-5xl sm:text-6xl font-bold tracking-tight">
+            Welcome, <span id="heroUserName" class="italic">User</span>
           </h1>
-          <p class="text-sm sm:text-base text-stone-600">
-            Wardrobe ID: <strong id="heroWardrobeId" class="text-stone-900">user_id1</strong> &bull; Look: <strong id="heroVibeLabel" class="text-rose-800">Dreamy</strong>
+          <p id="welcomeSubText" class="text-sm sm:text-base opacity-80">
+            Wardrobe ID: <strong id="heroWardrobeId">user_id1</strong>
           </p>
         </div>
 
-        <div class="pt-5 border-t border-stone-100 space-y-4">
-          <p class="text-xs font-bold uppercase tracking-[0.2em] text-stone-400">Choose Your Next Step</p>
-
+        <div class="pt-6 border-t border-current/10 space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto">
             <a
               href="wardrobe.html"
-              id="goWardrobeBtn"
-              class="py-4 px-6 rounded-2xl bg-rose-900 hover:bg-rose-950 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2"
+              id="primaryActionBtn"
+              class="py-4 px-6 rounded-2xl font-bold text-sm shadow-md transition flex items-center justify-center gap-2"
             >
               <span>Go to Your Wardrobe</span>
               <span>&rarr;</span>
@@ -156,23 +152,23 @@
 
             <a
               href="upload.html"
-              id="addPicturesBtn"
-              class="py-4 px-6 rounded-2xl bg-pink-100 hover:bg-pink-200 text-pink-950 border border-pink-300 font-bold text-sm transition flex items-center justify-center gap-2"
+              id="secondaryActionBtn"
+              class="py-4 px-6 rounded-2xl font-bold text-sm transition flex items-center justify-center gap-2"
             >
               <span>Add Pictures in Your Wardrobe</span>
             </a>
           </div>
 
-          <div class="pt-2 flex flex-wrap items-center justify-center gap-5 text-xs font-semibold">
-            <a href="outfit.html" class="text-stone-700 hover:text-rose-900 underline underline-offset-4">
-              Get Season &amp; Occasion Outfit Idea &rarr;
+          <div class="pt-2 flex flex-wrap items-center justify-center gap-6 text-xs font-semibold">
+            <a href="outfit.html" class="underline underline-offset-4 opacity-85 hover:opacity-100">
+              Outfit Idea &rarr;
             </a>
             <button
               type="button"
               onclick="logoutUser()"
-              class="text-rose-700 hover:text-rose-900 underline underline-offset-4 cursor-pointer"
+              class="underline underline-offset-4 opacity-75 hover:opacity-100 cursor-pointer"
             >
-              Log out / Switch user
+              Log out
             </button>
           </div>
         </div>
@@ -180,62 +176,47 @@
     </section>
   </main>
 
-  <footer class="border-t border-black/10 py-5 text-center text-xs opacity-70">
-    StyleSync &bull; AI &amp; Machine Learning Digital Wardrobe
+  <footer class="border-t border-current/10 py-5 text-center text-xs opacity-60">
+    StyleSync
   </footer>
 
   <script>
-    function applyVibeStyles(vibe) {
-      const isClassy = vibe === "classy";
-      document.body.classList.toggle("vibe-classy", isClassy);
-      document.body.classList.toggle("vibe-dreamy", !isClassy);
+    function applyLoggedInTheme(gender) {
+      const isFemale = gender === "female";
+      document.body.classList.remove("mode-neutral", "mode-female", "mode-male");
+      document.body.classList.add(isFemale ? "mode-female" : "mode-male");
 
-      const vibePill = document.getElementById("vibePill");
-      const heroHeadline = document.getElementById("heroHeadline");
-      const heroDesc = document.getElementById("heroDesc");
-      const heroUserName = document.getElementById("heroUserName");
-      const heroVibeLabel = document.getElementById("heroVibeLabel");
-      const loginBtn = document.getElementById("loginSubmitBtn");
-      const goWardrobeBtn = document.getElementById("goWardrobeBtn");
-      const addPicturesBtn = document.getElementById("addPicturesBtn");
+      const header = document.getElementById("siteHeader");
+      const brandMark = document.getElementById("brandMark");
+      const brandTitle = document.getElementById("brandTitle");
+      const topNav = document.getElementById("topNav");
+      const hubCard = document.getElementById("hubCard");
+      const primaryBtn = document.getElementById("primaryActionBtn");
+      const secondaryBtn = document.getElementById("secondaryActionBtn");
 
-      if (vibePill) vibePill.textContent = isClassy ? "Cool & Classy" : "Dreamy";
-      if (heroVibeLabel) heroVibeLabel.textContent = isClassy ? "Cool & Classy" : "Dreamy";
-
-      if (isClassy) {
-        if (heroHeadline) {
-          heroHeadline.className = "font-editorial text-5xl sm:text-6xl font-bold leading-[1.05] tracking-tight text-white";
-          heroHeadline.innerHTML = 'Welcome, user. <br /><span class="italic text-amber-400">Cool &amp; classy</span> styling awaits.';
-        }
-        if (heroDesc) heroDesc.className = "text-sm sm:text-base leading-relaxed max-w-md text-slate-300";
-        if (heroUserName) heroUserName.className = "italic text-amber-500";
-        if (loginBtn) loginBtn.className = "w-full mt-2 py-3.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-400/40 font-bold text-sm tracking-wide shadow-md transition cursor-pointer";
-        if (goWardrobeBtn) goWardrobeBtn.className = "py-4 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-400/40 font-bold text-sm shadow-md transition flex items-center justify-center gap-2";
-        if (addPicturesBtn) addPicturesBtn.className = "py-4 px-6 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition flex items-center justify-center gap-2";
+      if (isFemale) {
+        header.className = "w-full border-b border-pink-200/80 bg-white/75 backdrop-blur-md sticky top-0 z-30";
+        brandMark.className = "w-9 h-9 rounded-full bg-rose-400/90 text-white flex items-center justify-center font-editorial italic text-xl font-bold shadow-xs";
+        brandTitle.className = "font-editorial text-2xl font-bold tracking-tight text-purple-950";
+        topNav.className = "hidden sm:flex items-center gap-6 text-xs uppercase tracking-[0.16em] font-semibold text-purple-900/75";
+        hubCard.className = "rounded-3xl bg-white/85 backdrop-blur-xs border border-pink-200/90 shadow-xl shadow-pink-200/40 p-8 sm:p-12 text-center max-w-3xl mx-auto space-y-7 text-purple-950";
+        primaryBtn.className = "py-4 px-6 rounded-2xl bg-rose-400 hover:bg-rose-500 text-white font-bold text-sm shadow-md shadow-rose-200 transition flex items-center justify-center gap-2";
+        secondaryBtn.className = "py-4 px-6 rounded-2xl bg-purple-100/90 hover:bg-purple-200/80 text-purple-950 border border-purple-200 font-bold text-sm transition flex items-center justify-center gap-2";
       } else {
-        if (heroHeadline) {
-          heroHeadline.className = "font-editorial text-5xl sm:text-6xl font-bold leading-[1.05] tracking-tight text-stone-900";
-          heroHeadline.innerHTML = 'Welcome, user. <br /><span class="italic text-rose-800">Please log in</span> to your dreamy closet.';
-        }
-        if (heroDesc) heroDesc.className = "text-sm sm:text-base leading-relaxed max-w-md text-stone-700";
-        if (heroUserName) heroUserName.className = "italic text-rose-800";
-        if (loginBtn) loginBtn.className = "w-full mt-2 py-3.5 px-5 rounded-2xl bg-rose-900 hover:bg-rose-950 text-white font-bold text-sm tracking-wide shadow-md transition cursor-pointer";
-        if (goWardrobeBtn) goWardrobeBtn.className = "py-4 px-6 rounded-2xl bg-rose-900 hover:bg-rose-950 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2";
-        if (addPicturesBtn) addPicturesBtn.className = "py-4 px-6 rounded-2xl bg-pink-100 hover:bg-pink-200 text-pink-950 border border-pink-300 font-bold text-sm transition flex items-center justify-center gap-2";
+        header.className = "w-full border-b border-zinc-800 bg-zinc-950/85 backdrop-blur-md sticky top-0 z-30";
+        brandMark.className = "w-9 h-9 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center font-editorial italic text-xl font-bold shadow-xs";
+        brandTitle.className = "font-editorial text-2xl font-bold tracking-tight text-zinc-100";
+        topNav.className = "hidden sm:flex items-center gap-6 text-xs uppercase tracking-[0.16em] font-semibold text-zinc-400";
+        hubCard.className = "rounded-3xl bg-zinc-900/95 border border-zinc-800 shadow-2xl shadow-black/60 p-8 sm:p-12 text-center max-w-3xl mx-auto space-y-7 text-zinc-100";
+        primaryBtn.className = "py-4 px-6 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm shadow-md transition flex items-center justify-center gap-2";
+        secondaryBtn.className = "py-4 px-6 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 font-bold text-sm transition flex items-center justify-center gap-2";
       }
     }
 
-    function setVibe(vibe) {
-      localStorage.setItem("stylesync_vibe", vibe);
-      const sel = document.getElementById("vibeSelect");
-      if (sel) sel.value = vibe;
-      applyVibeStyles(vibe);
-    }
-
-    function showWelcomeHub(displayName, wardrobeId, vibe) {
+    function showWelcomeHub(displayName, wardrobeId, gender) {
       document.getElementById("heroUserName").textContent = displayName;
       document.getElementById("heroWardrobeId").textContent = wardrobeId;
-      applyVibeStyles(vibe || "dreamy");
+      applyLoggedInTheme(gender);
       document.getElementById("loginView").classList.add("hidden");
       document.getElementById("welcomeHubView").classList.remove("hidden");
     }
@@ -243,8 +224,14 @@
     function logoutUser() {
       localStorage.removeItem("stylesync_display_name");
       localStorage.removeItem("stylesync_user_id");
+      localStorage.removeItem("stylesync_gender");
+
+      document.body.classList.remove("mode-female", "mode-male");
+      document.body.classList.add("mode-neutral");
       document.getElementById("displayNameInput").value = "";
       document.getElementById("wardrobeIdInput").value = "";
+      document.getElementById("genderInput").value = "";
+
       document.getElementById("welcomeHubView").classList.add("hidden");
       document.getElementById("loginView").classList.remove("hidden");
       document.getElementById("displayNameInput").focus();
@@ -264,23 +251,22 @@
       e.preventDefault();
       const displayName = document.getElementById("displayNameInput").value.trim();
       const wardrobeId = document.getElementById("wardrobeIdInput").value.trim();
-      const vibe = document.getElementById("vibeSelect").value || "dreamy";
-      if (!displayName || !wardrobeId) return;
+      const gender = document.getElementById("genderInput").value;
+      if (!displayName || !wardrobeId || !gender) return;
 
       localStorage.setItem("stylesync_display_name", displayName);
       localStorage.setItem("stylesync_user_id", wardrobeId);
-      localStorage.setItem("stylesync_vibe", vibe);
-      showWelcomeHub(displayName, wardrobeId, vibe);
+      localStorage.setItem("stylesync_gender", gender);
+      showWelcomeHub(displayName, wardrobeId, gender);
     });
 
     window.addEventListener("DOMContentLoaded", function () {
-      const savedVibe = localStorage.getItem("stylesync_vibe") || "dreamy";
-      setVibe(savedVibe);
-
       const existingName = localStorage.getItem("stylesync_display_name");
       const existingId = localStorage.getItem("stylesync_user_id");
-      if (existingName && existingId) {
-        showWelcomeHub(existingName, existingId, savedVibe);
+      const existingGender = localStorage.getItem("stylesync_gender");
+
+      if (existingName && existingId && existingGender) {
+        showWelcomeHub(existingName, existingId, existingGender);
       } else {
         document.getElementById("displayNameInput").focus();
       }
