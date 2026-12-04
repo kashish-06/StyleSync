@@ -6,88 +6,90 @@
   <title>StyleSync — Digital Wardrobe</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-    body { font-family: 'Plus Jakarta+Sans', system-ui, -apple-system, sans-serif; }
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background-color: #FAF8F5; }
+    .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
   </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-indigo-50/70 via-white to-pink-50/60 text-slate-800">
-  <!-- Navbar -->
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 border-b border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 text-white flex items-center justify-center font-extrabold shadow-md shadow-indigo-200">
+<body class="min-h-screen text-stone-900">
+  <!-- Editorial Navbar -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-[#FAF8F5]/90 border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-full bg-stone-900 text-[#FAF8F5] flex items-center justify-center font-editorial italic text-xl font-bold">
           S
-        </div>
+        </span>
         <div>
-          <span class="text-lg font-extrabold tracking-tight bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-600 bg-clip-text text-transparent">
-            StyleSync
-          </span>
-          <span class="ml-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
-            AI / ML Studio
+          <span class="font-editorial text-2xl font-bold tracking-tight text-stone-900">StyleSync</span>
+          <span id="navUserBadge" class="ml-2 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100/80 text-amber-900 border border-amber-300/70">
+            Welcome
           </span>
         </div>
       </a>
 
-      <nav class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold">
-        <a href="index.html" class="px-3.5 py-2 rounded-xl text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/80 transition">
+      <nav class="flex items-center gap-1.5 sm:gap-2 text-xs font-semibold">
+        <a href="index.html" class="px-3.5 py-2 rounded-full text-stone-600 hover:bg-stone-200/60 transition">
+          Home
+        </a>
+        <a href="upload.html" class="px-3.5 py-2 rounded-full text-stone-600 hover:bg-stone-200/60 transition">
           1. Upload
         </a>
-        <a href="wardrobe.html" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-sm shadow-indigo-200">
+        <a href="wardrobe.html" class="px-3.5 py-2 rounded-full bg-stone-900 text-[#FAF8F5] shadow-xs">
           2. Wardrobe
         </a>
-        <a href="outfit.html" class="px-3.5 py-2 rounded-xl text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/80 transition">
+        <a href="outfit.html" class="px-3.5 py-2 rounded-full text-stone-600 hover:bg-stone-200/60 transition">
           3. Outfit Idea
         </a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+  <main class="max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
       <div>
-        <p class="text-xs font-bold uppercase tracking-widest text-indigo-600 mb-1">Personal Closet</p>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">My Digital Wardrobe</h1>
-        <p class="text-sm text-slate-500 mt-0.5">Browse all saved dresses with AI/ML color palettes and occasion tags.</p>
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-800 mb-1">Curated Lookbook</p>
+        <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-stone-900 tracking-tight">My Digital Wardrobe</h1>
+        <p class="text-sm text-stone-600 mt-1">Every saved outfit organized by season, color harmony, and wear occasion.</p>
       </div>
       <div class="flex items-center gap-2.5">
         <a
-          href="index.html"
-          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition"
+          href="upload.html"
+          class="px-4 py-2.5 rounded-full text-xs font-bold text-stone-800 bg-white hover:bg-stone-100 border border-stone-300 transition"
         >
           + Add Dress
         </a>
         <button
           id="refreshBtn"
           onclick="loadWardrobe()"
-          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-95 shadow-md shadow-indigo-200/70 transition cursor-pointer"
+          class="px-5 py-2.5 rounded-full text-xs font-bold text-[#FAF8F5] bg-stone-900 hover:bg-stone-800 shadow-xs transition cursor-pointer"
         >
-          Refresh Wardrobe
+          Refresh Closet
         </button>
       </div>
     </div>
 
-    <!-- Filter Bar -->
-    <div class="bg-white/95 rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5 mb-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <!-- Filter Strip -->
+    <div class="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-5 mb-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
       <div>
-        <label for="filterUserId" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-          User ID (Enter to refresh)
+        <label for="filterUserId" class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1">
+          Wardrobe ID (Enter to refresh)
         </label>
         <input
           type="text"
           id="filterUserId"
           value="user_id1"
           onkeydown="if(event.key==='Enter'){event.preventDefault();loadWardrobe();}"
-          class="w-full rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white px-3.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          class="w-full rounded-xl border border-stone-300 bg-[#FAF8F5] focus:bg-white px-3.5 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-stone-900"
         />
       </div>
       <div>
-        <label for="filterSeason" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-          Season Filter
+        <label for="filterSeason" class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1">
+          Season
         </label>
         <select
           id="filterSeason"
           onchange="loadWardrobe()"
-          class="w-full rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white px-3.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          class="w-full rounded-xl border border-stone-300 bg-[#FAF8F5] focus:bg-white px-3.5 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-stone-900"
         >
           <option value="All">All Seasons</option>
           <option value="Summer Wear">Summer Wear</option>
@@ -98,13 +100,13 @@
         </select>
       </div>
       <div>
-        <label for="filterOccasion" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-          Occasion Filter
+        <label for="filterOccasion" class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1">
+          Occasion
         </label>
         <select
           id="filterOccasion"
           onchange="loadWardrobe()"
-          class="w-full rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white px-3.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          class="w-full rounded-xl border border-stone-300 bg-[#FAF8F5] focus:bg-white px-3.5 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-stone-900"
         >
           <option value="All">All Occasions</option>
           <option value="Casual">Casual</option>
@@ -116,7 +118,7 @@
       </div>
     </div>
 
-    <div id="wardrobeStatus" class="text-xs sm:text-sm font-medium text-slate-500 mb-4"></div>
+    <div id="wardrobeStatus" class="text-xs font-semibold text-stone-500 mb-4"></div>
     <div id="wardrobeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </main>
 
@@ -126,6 +128,7 @@
     const savedUser = localStorage.getItem("stylesync_user_id");
     if (savedUser) {
       document.getElementById("filterUserId").value = savedUser;
+      document.getElementById("navUserBadge").textContent = "Welcome, " + savedUser;
     }
 
     async function loadWardrobe() {
@@ -136,7 +139,8 @@
       const gridEl = document.getElementById("wardrobeGrid");
 
       localStorage.setItem("stylesync_user_id", userId);
-      statusEl.textContent = "Loading your digital wardrobe...";
+      document.getElementById("navUserBadge").textContent = "Welcome, " + userId;
+      statusEl.textContent = "Loading wardrobe collection...";
       gridEl.innerHTML = "";
 
       try {
@@ -144,7 +148,7 @@
         if (season !== "All") params.append("season", season);
         if (occasion !== "All") params.append("occasion", occasion);
 
-        const url = `${API_URL}/api/wardrobe/${encodeURIComponent(userId)}?${params.toString()}`;
+        const url = API_URL + "/api/wardrobe/" + encodeURIComponent(userId) + "?" + params.toString();
         const res = await fetch(url);
         const data = await res.json();
 
@@ -153,73 +157,68 @@
         }
 
         const items = data.items || [];
-        statusEl.textContent = `Showing ${items.length} item(s) for "${userId}".`;
+        statusEl.textContent = "Showing " + items.length + ' piece(s) in "' + userId + '" closet.';
 
         if (items.length === 0) {
-          gridEl.innerHTML = `
-            <div class="col-span-full p-10 rounded-3xl bg-white/90 border border-dashed border-slate-300 text-center space-y-2">
-              <p class="font-semibold text-slate-700">No dresses match the selected filters.</p>
-              <p class="text-xs text-slate-500">
-                <a href="index.html" class="text-indigo-600 font-bold hover:underline">Upload a new dress</a> or switch filters to All.
-              </p>
-            </div>
-          `;
+          gridEl.innerHTML =
+            '<div class="col-span-full p-12 rounded-3xl bg-white border border-dashed border-stone-300 text-center space-y-2">' +
+              '<p class="font-editorial text-2xl font-bold text-stone-800">No dresses match this filter</p>' +
+              '<p class="text-xs text-stone-500"><a href="upload.html" class="text-amber-800 font-bold underline">Upload a new outfit</a> or reset filters to All.</p>' +
+            '</div>';
           return;
         }
 
-        gridEl.innerHTML = items.map((item) => {
+        gridEl.innerHTML = items.map(function (item) {
           const ai = item.ai_tags || {};
           const colors = (ai.dominant_colors || []).join(", ") || "N/A";
           const occasions = (ai.inferred_occasions || []).join(", ") || item.occasion || "Casual";
           const swatches = (ai.palette_hex || [])
-            .map((hex) => `<span class="inline-block w-4 h-4 rounded-full ring-2 ring-white shadow-xs border border-slate-200" style="background:${hex}" title="${hex}"></span>`)
+            .map(function (hex) {
+              return '<span class="inline-block w-4 h-4 rounded-full ring-2 ring-white border border-stone-300" style="background:' + hex + '" title="' + hex + '"></span>';
+            })
             .join(" ");
 
           const photoBlock = item.image_url
-            ? `<img src="${item.image_url}" alt="${item.filename || "Dress"}" class="w-full h-56 object-cover rounded-2xl bg-slate-100" />`
-            : `<div class="w-full h-56 rounded-2xl bg-slate-100 flex items-center justify-center text-xs text-slate-400">No photo saved (re-upload)</div>`;
+            ? '<img src="' + item.image_url + '" alt="' + (item.filename || "Dress") + '" class="w-full h-64 object-cover rounded-2xl bg-stone-100" />'
+            : '<div class="w-full h-64 rounded-2xl bg-stone-100 flex items-center justify-center text-xs text-stone-400">No photo saved (re-upload)</div>';
 
-          return `
-            <article class="group rounded-3xl bg-white border border-slate-200/80 shadow-md shadow-slate-200/50 hover:shadow-xl hover:-translate-y-0.5 transition p-4 flex flex-col justify-between gap-4">
-              <div>
-                <div class="relative overflow-hidden rounded-2xl mb-3.5">
-                  ${photoBlock}
-                  <span class="absolute top-2.5 right-2.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-xs text-indigo-700 shadow-xs">
-                    ${item.season || "Season"}
-                  </span>
-                </div>
-                <h2 class="font-bold text-slate-900 text-sm truncate" title="${item.filename || "Clothing Item"}">
-                  ${item.filename || "Clothing Item"}
-                </h2>
-                <p class="text-xs font-semibold text-purple-600 mt-0.5">${ai.garment_type || "Outfit"}</p>
-                <div class="mt-2.5 space-y-1 text-xs text-slate-600">
-                  <p><strong class="text-slate-800">Tone:</strong> ${ai.color_tone || "Neutral"}</p>
-                  <p><strong class="text-slate-800">Colors:</strong> ${colors}</p>
-                  <p><strong class="text-slate-800">Occasions:</strong> ${occasions}</p>
-                </div>
-                <div class="mt-3 flex items-center gap-1.5">${swatches}</div>
-              </div>
-
-              <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-                <span class="text-[11px] text-slate-400 font-medium">${item.occasion || "Tagged"}</span>
-                <button
-                  onclick="deleteItem('${item._id}')"
-                  class="text-xs font-bold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 px-3 py-1 rounded-lg transition cursor-pointer"
-                >
-                  Remove
-                </button>
-              </div>
-            </article>
-          `;
+          return (
+            '<article class="rounded-3xl bg-white border border-stone-200/90 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition p-4 flex flex-col justify-between gap-4">' +
+              '<div>' +
+                '<div class="relative overflow-hidden rounded-2xl mb-3.5">' +
+                  photoBlock +
+                  '<span class="absolute top-3 right-3 text-[11px] font-bold px-3 py-1 rounded-full bg-[#FAF8F5]/95 text-stone-900 border border-stone-200/80 shadow-2xs">' +
+                    (item.season || "Season") +
+                  '</span>' +
+                '</div>' +
+                '<h2 class="font-bold text-stone-900 text-sm truncate" title="' + (item.filename || "Clothing Item") + '">' +
+                  (item.filename || "Clothing Item") +
+                '</h2>' +
+                '<p class="text-xs font-bold text-amber-800 mt-0.5">' + (ai.garment_type || "Outfit") + '</p>' +
+                '<div class="mt-2.5 space-y-1 text-xs text-stone-600">' +
+                  '<p><strong class="text-stone-800">Tone:</strong> ' + (ai.color_tone || "Neutral") + '</p>' +
+                  '<p><strong class="text-stone-800">Colors:</strong> ' + colors + '</p>' +
+                  '<p><strong class="text-stone-800">Occasions:</strong> ' + occasions + '</p>' +
+                '</div>' +
+                '<div class="mt-3 flex items-center gap-1.5">' + swatches + '</div>' +
+              '</div>' +
+              '<div class="pt-3 border-t border-stone-100 flex items-center justify-between">' +
+                '<span class="text-[11px] text-stone-400 font-semibold uppercase tracking-wider">' + (item.occasion || "Tagged") + '</span>' +
+                '<button onclick="deleteItem(\'' + item._id + '\')" class="text-xs font-bold text-rose-700 hover:bg-rose-50 px-3 py-1 rounded-full transition cursor-pointer">' +
+                  'Remove' +
+                '</button>' +
+              '</div>' +
+            '</article>'
+          );
         }).join("");
       } catch (err) {
-        statusEl.innerHTML = `<span class="text-rose-600 font-semibold">Failed to load wardrobe: ${err.message}</span>`;
+        statusEl.innerHTML = '<span class="text-rose-700 font-semibold">Failed to load wardrobe: ' + err.message + '</span>';
       }
     }
 
     async function deleteItem(id) {
       try {
-        const res = await fetch(`${API_URL}/api/clothing/${id}`, { method: "DELETE" });
+        const res = await fetch(API_URL + "/api/clothing/" + id, { method: "DELETE" });
         if (res.ok) {
           loadWardrobe();
         }
