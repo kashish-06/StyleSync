@@ -25,11 +25,17 @@
       from { opacity: 0; transform: scale(0.95) translateY(10px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
-    @keyframes dealShuffle {
-      0% { transform: translateY(0) rotate(0deg) scale(1); }
-      33% { transform: translateY(-8px) rotate(-2.5deg) scale(0.96); }
-      66% { transform: translateY(6px) rotate(2.5deg) scale(0.96); }
-      100% { transform: translateY(0) rotate(0deg) scale(1); }
+    @keyframes rollPhotos {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes toyBounce {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+    @keyframes chatDot {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
     }
     @keyframes outfitPopUp {
       0% {
@@ -48,7 +54,16 @@
 
     .anim-fade-up { animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .anim-modal-pop { animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .anim-deal-shuffle { animation: dealShuffle 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+    .roll-track {
+      display: flex;
+      width: max-content;
+      animation: rollPhotos 5s linear infinite;
+    }
+    .toy-bob { animation: toyBounce 1.8s ease-in-out infinite; }
+    .dot-1 { animation: chatDot 1.2s infinite 0s; }
+    .dot-2 { animation: chatDot 1.2s infinite 0.2s; }
+    .dot-3 { animation: chatDot 1.2s infinite 0.4s; }
+
     .anim-outfit-popup {
       animation: outfitPopUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
@@ -60,7 +75,7 @@
     .anim-btn:hover { transform: translateY(-2px); }
 
     @media (prefers-reduced-motion: reduce) {
-      .anim-fade-up, .anim-modal-pop, .anim-deal-shuffle, .anim-outfit-popup, .anim-outfit-popup img, .anim-btn {
+      .anim-fade-up, .anim-modal-pop, .roll-track, .toy-bob, .dot-1, .dot-2, .dot-3, .anim-outfit-popup, .anim-outfit-popup img, .anim-btn {
         animation: none !important;
         transition: none !important;
         transform: none !important;
@@ -118,6 +133,25 @@
         <div>
           <span class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">Occasion &amp; Purpose</span>
           <span id="selectedOccasionDisplay" class="mt-1.5 inline-block text-sm font-bold text-stone-800">College</span>
+        </div>
+      </div>
+
+      <!-- ROLLING PHOTO REEL + SOFT TOY + CHAT STATUS BUBBLE -->
+      <div id="outfitRollingStage" class="hidden mb-6 rounded-3xl bg-stone-50 border border-stone-200 p-5 space-y-4 overflow-hidden">
+        <div class="flex items-center gap-3.5">
+          <div id="outfitToySlot" class="toy-bob shrink-0"></div>
+          <div class="rounded-2xl rounded-bl-xs bg-white border border-stone-200 px-4 py-2.5 text-xs sm:text-sm font-semibold text-stone-800 flex items-center gap-2.5 shadow-2xs">
+            <span>Wait a minute, it's analyzing &amp; processing your outfit...</span>
+            <span class="inline-flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-stone-600 dot-1"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-stone-600 dot-2"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-stone-600 dot-3"></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="overflow-hidden rounded-2xl bg-white border border-stone-200/80 py-2.5">
+          <div id="outfitRollingTrack" class="roll-track gap-3 px-3"></div>
         </div>
       </div>
 
@@ -184,6 +218,49 @@
     document.getElementById("navUserBadge").textContent = "Welcome, " + friendlyName;
     if (savedUser) document.getElementById("outfitUserId").value = savedUser;
 
+    function renderToySvg(gender) {
+      if (gender === "female") {
+        return (
+          '<svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+            '<ellipse cx="22" cy="16" rx="6" ry="13" transform="rotate(-10 22 16)" fill="#fbcfe8" stroke="#ec4899" stroke-width="2"/>' +
+            '<ellipse cx="42" cy="16" rx="6" ry="13" transform="rotate(10 42 16)" fill="#fbcfe8" stroke="#ec4899" stroke-width="2"/>' +
+            '<circle cx="32" cy="38" r="17" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>' +
+            '<circle cx="26" cy="36" r="2.3" fill="#4a044e"/>' +
+            '<circle cx="38" cy="36" r="2.3" fill="#4a044e"/>' +
+            '<circle cx="22" cy="41" r="3" fill="#f9a8d4" opacity="0.8"/>' +
+            '<circle cx="42" cy="41" r="3" fill="#f9a8d4" opacity="0.8"/>' +
+            '<path d="M29 41.5C30.5 43.5 33.5 43.5 35 41.5" stroke="#831843" stroke-width="2" stroke-linecap="round"/>' +
+          '</svg>'
+        );
+      }
+      if (gender === "male") {
+        return (
+          '<svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+            '<circle cx="17" cy="24" r="6.5" fill="#d97706" stroke="#fbbf24" stroke-width="2"/>' +
+            '<circle cx="47" cy="24" r="6.5" fill="#d97706" stroke="#fbbf24" stroke-width="2"/>' +
+            '<circle cx="32" cy="36" r="17" fill="#f59e0b" stroke="#fde68a" stroke-width="2"/>' +
+            '<path d="M16 29C18 19 46 19 48 29H16Z" fill="#18181b" stroke="#fbbf24" stroke-width="1.5"/>' +
+            '<circle cx="26" cy="37" r="2.3" fill="#09090b"/>' +
+            '<circle cx="38" cy="37" r="2.3" fill="#09090b"/>' +
+            '<ellipse cx="32" cy="42" rx="4.5" ry="3" fill="#fef3c7"/>' +
+            '<path d="M29.5 43C31 44.5 33 44.5 34.5 43" stroke="#18181b" stroke-width="1.8" stroke-linecap="round"/>' +
+          '</svg>'
+        );
+      }
+      return (
+        '<svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<circle cx="17" cy="23" r="6" fill="#e7e5e4" stroke="#78716c" stroke-width="2"/>' +
+          '<circle cx="47" cy="23" r="6" fill="#e7e5e4" stroke="#78716c" stroke-width="2"/>' +
+          '<circle cx="32" cy="36" r="17" fill="#f5f5f4" stroke="#78716c" stroke-width="2"/>' +
+          '<circle cx="26" cy="35" r="2.2" fill="#292524"/>' +
+          '<circle cx="38" cy="35" r="2.2" fill="#292524"/>' +
+          '<path d="M29 41C30.5 42.8 33.5 42.8 35 41" stroke="#44403c" stroke-width="2" stroke-linecap="round"/>' +
+        '</svg>'
+      );
+    }
+
+    document.getElementById("outfitToySlot").innerHTML = renderToySvg(savedGender);
+
     if (savedGender) {
       const isFemale = savedGender === "female";
       document.body.classList.remove("mode-neutral", "mode-female", "mode-male");
@@ -232,11 +309,35 @@
       btn.className = "occ-btn border-2 border-stone-900 bg-stone-200/80 text-stone-900 py-1.5 px-3.5 rounded-full text-xs font-bold transition cursor-pointer";
     }
 
+    async function showOutfitRollingStage(userId) {
+      const stage = document.getElementById("outfitRollingStage");
+      const track = document.getElementById("outfitRollingTrack");
+      let urls = [];
+
+      try {
+        const res = await fetch(API_URL + "/api/wardrobe/" + encodeURIComponent(userId));
+        const d = await res.json();
+        urls = (d.items || []).map(function (it) { return it.image_url; }).filter(Boolean);
+      } catch (_) {}
+
+      const slides = urls.length > 0
+        ? urls.map(function (u) {
+            return '<img src="' + u + '" alt="" class="w-20 h-24 object-cover rounded-xl border border-stone-200 shrink-0" />';
+          })
+        : [0, 1, 2, 3, 4, 5].map(function () {
+            return '<div class="w-20 h-24 rounded-xl bg-stone-200/80 border border-stone-300 shrink-0"></div>';
+          });
+
+      track.innerHTML = slides.concat(slides).join("");
+      stage.classList.remove("hidden");
+    }
+
     async function submitOutfitPopup() {
       const userId = (document.getElementById("outfitUserId").value || "user_id1").trim();
       const customPurpose = document.getElementById("customPurposeInput").value.trim();
       const box = document.getElementById("recommendationBox");
       const cardsEl = document.getElementById("recommendationCards");
+      const stage = document.getElementById("outfitRollingStage");
 
       localStorage.setItem("stylesync_user_id", userId);
       document.getElementById("selectedSeasonDisplay").textContent = currentSeason;
@@ -244,16 +345,9 @@
         customPurpose ? currentOccasion + " (" + customPurpose + ")" : currentOccasion;
 
       closeSeasonPopup();
-      box.textContent = "Shuffling wardrobe picks for your look...";
-
-      // Show a 3-card shuffle sweep before popping up the selected outfits
-      cardsEl.innerHTML = [0, 1, 2].map(function (i) {
-        return (
-          '<div style="animation-delay:' + (i * 80) + 'ms" class="anim-deal-shuffle rounded-3xl border border-stone-200 bg-stone-100/80 p-4 h-72 flex items-center justify-center text-xs font-bold text-stone-400">' +
-            'Curating...' +
-          '</div>'
-        );
-      }).join("");
+      cardsEl.innerHTML = "";
+      box.textContent = "Wait a minute, it's analyzing & processing your outfit...";
+      await showOutfitRollingStage(userId);
 
       try {
         const res = await fetch(API_URL + "/api/recommend-outfit", {
@@ -269,7 +363,8 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Failed to generate recommendation.");
 
-        await wait(320);
+        await wait(850);
+        stage.classList.add("hidden");
 
         const picked = data.selected_items || [];
         cardsEl.innerHTML = picked.map(function (entry, idx) {
@@ -293,6 +388,7 @@
 
         box.textContent = data.recommendation || "No outfit suggestion returned.";
       } catch (err) {
+        stage.classList.add("hidden");
         cardsEl.innerHTML = "";
         box.innerHTML = '<span class="text-rose-600 font-bold">Error: ' + err.message + '</span>';
       }
