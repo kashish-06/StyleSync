@@ -9,19 +9,48 @@
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      transition: background 0.35s ease, color 0.35s ease;
+      transition: background 0.45s ease, color 0.35s ease;
     }
     .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
+
     body.mode-neutral { background: #f5f3ef; color: #1c1917; }
     body.mode-female { background: radial-gradient(circle at top left, #fdf2f8 0%, #f5f3ff 52%, #fff1f2 100%); color: #3b0764; }
     body.mode-male { background: radial-gradient(circle at top left, #0f172a 0%, #18181b 58%, #09090b 100%); color: #f4f4f5; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .anim-fade-up { animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-modal-pop { animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-card {
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .anim-card:hover { transform: translateY(-4px); }
+    .anim-card img { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-card:hover img { transform: scale(1.04); }
+    .anim-btn { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease; }
+    .anim-btn:hover { transform: translateY(-2px); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-fade-up, .anim-modal-pop, .anim-card, .anim-card img, .anim-btn {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen mode-neutral">
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 border-b border-stone-200/80">
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 border-b border-stone-200/80 transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3">
-        <span id="brandMark" class="w-9 h-9 rounded-full bg-stone-800 text-white flex items-center justify-center font-editorial italic text-xl font-bold">S</span>
+      <a href="index.html" class="flex items-center gap-3 group">
+        <span id="brandMark" class="w-9 h-9 rounded-full bg-stone-800 text-white flex items-center justify-center font-editorial italic text-xl font-bold transition-transform duration-300 group-hover:scale-105">S</span>
         <div>
           <span class="font-editorial text-2xl font-bold tracking-tight text-stone-900">StyleSync</span>
           <span id="navUserBadge" class="ml-2 text-xs font-semibold px-3 py-0.5 rounded-full bg-stone-100 text-stone-800 border border-stone-200">
@@ -40,7 +69,7 @@
   </header>
 
   <main class="max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-10">
-    <div class="rounded-3xl bg-white/95 border border-stone-200/90 shadow-xl p-6 sm:p-9 text-stone-900">
+    <div class="anim-fade-up rounded-3xl bg-white/95 border border-stone-200/90 shadow-xl p-6 sm:p-9 text-stone-900">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
         <div>
           <h1 class="font-editorial text-4xl sm:text-5xl font-bold tracking-tight leading-none">
@@ -50,7 +79,7 @@
             Pick a season in the popup and describe where you are wearing the outfit.
           </p>
         </div>
-        <button type="button" id="openPopupBtn" onclick="openSeasonPopup()" class="px-6 py-3.5 rounded-full font-bold text-xs sm:text-sm bg-stone-900 hover:bg-stone-800 text-white shadow-md transition cursor-pointer shrink-0">
+        <button type="button" id="openPopupBtn" onclick="openSeasonPopup()" class="anim-btn px-6 py-3.5 rounded-full font-bold text-xs sm:text-sm bg-stone-900 hover:bg-stone-800 text-white shadow-md cursor-pointer shrink-0">
           Select Season &amp; Occasion
         </button>
       </div>
@@ -77,32 +106,32 @@
     </div>
   </main>
 
-  <div id="seasonModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-stone-200 space-y-5 text-stone-900">
+  <div id="seasonModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-xs p-4">
+    <div class="anim-modal-pop bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-stone-200 space-y-5 text-stone-900">
       <div class="flex items-center justify-between border-b border-stone-100 pb-3">
         <h2 class="font-editorial text-2xl font-bold">Season &amp; Occasion Popup</h2>
-        <button onclick="closeSeasonPopup()" class="w-8 h-8 rounded-full bg-stone-100 font-bold cursor-pointer">&times;</button>
+        <button onclick="closeSeasonPopup()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 font-bold transition cursor-pointer">&times;</button>
       </div>
 
       <div>
         <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">1. Select Season</label>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-          <button type="button" data-season="Summer Wear" onclick="pickSeason(this)" class="season-btn border-2 border-stone-900 bg-stone-900 text-white font-semibold py-2 px-3 rounded-xl text-xs sm:text-sm cursor-pointer">Summer Wear</button>
-          <button type="button" data-season="Winter Wear" onclick="pickSeason(this)" class="season-btn border border-stone-300 bg-white text-stone-700 font-semibold py-2 px-3 rounded-xl text-xs sm:text-sm cursor-pointer">Winter Wear</button>
-          <button type="button" data-season="Monsoon Wear" onclick="pickSeason(this)" class="season-btn border border-stone-300 bg-white text-stone-700 font-semibold py-2 px-3 rounded-xl text-xs sm:text-sm cursor-pointer">Monsoon Wear</button>
-          <button type="button" data-season="Spring / Autumn" onclick="pickSeason(this)" class="season-btn border border-stone-300 bg-white text-stone-700 font-semibold py-2 px-3 rounded-xl text-xs sm:text-sm cursor-pointer">Spring / Autumn</button>
-          <button type="button" data-season="All Seasons" onclick="pickSeason(this)" class="season-btn border border-stone-300 bg-white text-stone-700 font-semibold py-2 px-3 rounded-xl text-xs sm:text-sm cursor-pointer">All Seasons</button>
+          <button type="button" data-season="Summer Wear" onclick="pickSeason(this)" class="season-btn border-2 border-stone-900 bg-stone-900 text-white font-semibold py-2 px-3 rounded-xl text-xs sm:text-sm transition cursor-pointer">Summer Wear</button>
+          <button type="button" data-season="Winter Wear" onclick="pickSeason(this)" class="season-btn border border-stone-300 bg-white text-stone-700 font-semibold py-2 px-3 rounded-xl text-xs sm:text-sm transition cursor-pointer">Winter Wear</button>
+          <button type="button" data-season="Monsoon Wear" onclick="pickSeason(this)" class="season-btn border border-stone-300 bg-white text-stone-700 font-semibold py-2 px-3 rounded-xl text-xs sm:text-sm transition cursor-pointer">Monsoon Wear</button>
+          <button type="button" data-season="Spring / Autumn" onclick="pickSeason(this)" class="season-btn border border-stone-300 bg-white text-stone-700 font-semibold py-2 px-3 rounded-xl text-xs sm:text-sm transition cursor-pointer">Spring / Autumn</button>
+          <button type="button" data-season="All Seasons" onclick="pickSeason(this)" class="season-btn border border-stone-300 bg-white text-stone-700 font-semibold py-2 px-3 rounded-xl text-xs sm:text-sm transition cursor-pointer">All Seasons</button>
         </div>
       </div>
 
       <div>
         <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">2. Select Occasion</label>
         <div class="flex flex-wrap gap-2">
-          <button type="button" data-occ="Casual" onclick="pickOccasion(this)" class="occ-btn border border-stone-300 bg-white text-stone-700 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer">Casual</button>
-          <button type="button" data-occ="College" onclick="pickOccasion(this)" class="occ-btn border-2 border-stone-900 bg-stone-200/80 text-stone-900 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer">College</button>
-          <button type="button" data-occ="Office" onclick="pickOccasion(this)" class="occ-btn border border-stone-300 bg-white text-stone-700 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer">Office</button>
-          <button type="button" data-occ="Party" onclick="pickOccasion(this)" class="occ-btn border border-stone-300 bg-white text-stone-700 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer">Party</button>
-          <button type="button" data-occ="Wedding" onclick="pickOccasion(this)" class="occ-btn border border-stone-300 bg-white text-stone-700 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer">Wedding</button>
+          <button type="button" data-occ="Casual" onclick="pickOccasion(this)" class="occ-btn border border-stone-300 bg-white text-stone-700 py-1.5 px-3.5 rounded-full text-xs font-bold transition cursor-pointer">Casual</button>
+          <button type="button" data-occ="College" onclick="pickOccasion(this)" class="occ-btn border-2 border-stone-900 bg-stone-200/80 text-stone-900 py-1.5 px-3.5 rounded-full text-xs font-bold transition cursor-pointer">College</button>
+          <button type="button" data-occ="Office" onclick="pickOccasion(this)" class="occ-btn border border-stone-300 bg-white text-stone-700 py-1.5 px-3.5 rounded-full text-xs font-bold transition cursor-pointer">Office</button>
+          <button type="button" data-occ="Party" onclick="pickOccasion(this)" class="occ-btn border border-stone-300 bg-white text-stone-700 py-1.5 px-3.5 rounded-full text-xs font-bold transition cursor-pointer">Party</button>
+          <button type="button" data-occ="Wedding" onclick="pickOccasion(this)" class="occ-btn border border-stone-300 bg-white text-stone-700 py-1.5 px-3.5 rounded-full text-xs font-bold transition cursor-pointer">Wedding</button>
         </div>
       </div>
 
@@ -114,8 +143,8 @@
       </div>
 
       <div class="flex justify-end gap-2 pt-2">
-        <button type="button" onclick="closeSeasonPopup()" class="px-4 py-2.5 rounded-full border border-stone-300 text-xs font-bold cursor-pointer">Cancel</button>
-        <button type="button" onclick="submitOutfitPopup()" class="px-6 py-2.5 rounded-full bg-stone-900 text-white text-xs font-bold cursor-pointer">Generate Outfit Idea</button>
+        <button type="button" onclick="closeSeasonPopup()" class="px-4 py-2.5 rounded-full border border-stone-300 text-xs font-bold hover:bg-stone-100 transition cursor-pointer">Cancel</button>
+        <button type="button" onclick="submitOutfitPopup()" class="anim-btn px-6 py-2.5 rounded-full bg-stone-900 text-white text-xs font-bold cursor-pointer">Generate Outfit Idea</button>
       </div>
     </div>
   </div>
@@ -138,14 +167,14 @@
       document.body.classList.remove("mode-neutral", "mode-female", "mode-male");
       document.body.classList.add(isFemale ? "mode-female" : "mode-male");
       document.getElementById("brandMark").className = isFemale
-        ? "w-9 h-9 rounded-full bg-rose-400 text-white flex items-center justify-center font-editorial italic text-xl font-bold"
-        : "w-9 h-9 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center font-editorial italic text-xl font-bold";
+        ? "w-9 h-9 rounded-full bg-rose-400 text-white flex items-center justify-center font-editorial italic text-xl font-bold transition-transform duration-300 group-hover:scale-105"
+        : "w-9 h-9 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center font-editorial italic text-xl font-bold transition-transform duration-300 group-hover:scale-105";
       document.getElementById("navOutfitActive").className = isFemale
         ? "px-4 py-2 rounded-full bg-rose-400 text-white"
         : "px-4 py-2 rounded-full bg-amber-500 text-zinc-950";
       document.getElementById("openPopupBtn").className = isFemale
-        ? "px-6 py-3.5 rounded-full font-bold text-xs sm:text-sm bg-rose-400 hover:bg-rose-500 text-white shadow-md transition cursor-pointer shrink-0"
-        : "px-6 py-3.5 rounded-full font-bold text-xs sm:text-sm bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-md transition cursor-pointer shrink-0";
+        ? "anim-btn px-6 py-3.5 rounded-full font-bold text-xs sm:text-sm bg-rose-400 hover:bg-rose-500 text-white shadow-md cursor-pointer shrink-0"
+        : "anim-btn px-6 py-3.5 rounded-full font-bold text-xs sm:text-sm bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-md cursor-pointer shrink-0";
     }
 
     function openSeasonPopup() {
@@ -164,17 +193,17 @@
     function pickSeason(btn) {
       currentSeason = btn.getAttribute("data-season");
       document.querySelectorAll(".season-btn").forEach(function (el) {
-        el.className = "season-btn border border-stone-300 bg-white text-stone-700 font-semibold py-2 px-3 rounded-xl text-xs sm:text-sm cursor-pointer";
+        el.className = "season-btn border border-stone-300 bg-white text-stone-700 font-semibold py-2 px-3 rounded-xl text-xs sm:text-sm transition cursor-pointer";
       });
-      btn.className = "season-btn border-2 border-stone-900 bg-stone-900 text-white font-semibold py-2 px-3 rounded-xl text-xs sm:text-sm cursor-pointer";
+      btn.className = "season-btn border-2 border-stone-900 bg-stone-900 text-white font-semibold py-2 px-3 rounded-xl text-xs sm:text-sm transition cursor-pointer";
     }
 
     function pickOccasion(btn) {
       currentOccasion = btn.getAttribute("data-occ");
       document.querySelectorAll(".occ-btn").forEach(function (el) {
-        el.className = "occ-btn border border-stone-300 bg-white text-stone-700 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer";
+        el.className = "occ-btn border border-stone-300 bg-white text-stone-700 py-1.5 px-3.5 rounded-full text-xs font-bold transition cursor-pointer";
       });
-      btn.className = "occ-btn border-2 border-stone-900 bg-stone-200/80 text-stone-900 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer";
+      btn.className = "occ-btn border-2 border-stone-900 bg-stone-200/80 text-stone-900 py-1.5 px-3.5 rounded-full text-xs font-bold transition cursor-pointer";
     }
 
     async function submitOutfitPopup() {
@@ -207,13 +236,15 @@
         if (!res.ok) throw new Error(data.detail || "Failed to generate recommendation.");
 
         const picked = data.selected_items || [];
-        cardsEl.innerHTML = picked.map(function (entry) {
+        cardsEl.innerHTML = picked.map(function (entry, idx) {
           const imgTag = entry.image_url
-            ? '<img src="' + entry.image_url + '" alt="' + (entry.filename || "Outfit") + '" class="w-full h-56 object-cover rounded-2xl mb-3 bg-stone-100" />'
+            ? '<div class="overflow-hidden rounded-2xl mb-3 bg-stone-100"><img src="' + entry.image_url + '" alt="' + (entry.filename || "Outfit") + '" class="w-full h-56 object-cover" /></div>'
             : '<div class="w-full h-56 rounded-2xl mb-3 bg-stone-100 flex items-center justify-center text-xs text-stone-400">Re-upload item to save image</div>';
 
+          const delay = idx * 80;
+
           return (
-            '<div class="rounded-3xl border border-stone-200 bg-stone-50 p-3.5">' +
+            '<div style="animation-delay:' + delay + 'ms" class="anim-card rounded-3xl border border-stone-200 bg-stone-50 p-3.5 shadow-xs hover:shadow-md">' +
               imgTag +
               '<p class="font-bold text-sm truncate">' + (entry.filename || "Outfit") + '</p>' +
               '<p class="text-xs font-semibold opacity-75 mt-0.5">' + (entry.garment_type || "Outfit") + ' &bull; Score ' + entry.score + '</p>' +
