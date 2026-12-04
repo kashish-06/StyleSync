@@ -3,37 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StyleSync — AI Outfit Idea</title>
+  <title>StyleSync — Outfit Idea</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; transition: background 0.3s ease; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
     .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
-    body.vibe-dreamy { background: radial-gradient(circle at top left, #f3e8ff 0%, #faf8f5 45%, #fce7f3 100%); }
-    body.vibe-classy { background: radial-gradient(circle at top left, #0f172a 0%, #1e293b 55%, #090d16 100%); }
+    body.mode-neutral { background: #f5f3ef; color: #1c1917; }
+    body.mode-female { background: radial-gradient(circle at top left, #fdf2f8 0%, #f5f3ff 52%, #fff1f2 100%); color: #3b0764; }
+    body.mode-male { background: radial-gradient(circle at top left, #0f172a 0%, #18181b 58%, #09090b 100%); color: #f4f4f5; }
   </style>
 </head>
-<body class="min-h-screen vibe-dreamy text-stone-900">
+<body class="min-h-screen mode-neutral">
   <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 border-b border-stone-200/80">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
       <a href="index.html" class="flex items-center gap-3">
-        <span class="w-9 h-9 rounded-full bg-stone-900 text-white flex items-center justify-center font-editorial italic text-xl font-bold">S</span>
+        <span id="brandMark" class="w-9 h-9 rounded-full bg-stone-800 text-white flex items-center justify-center font-editorial italic text-xl font-bold">S</span>
         <div>
           <span class="font-editorial text-2xl font-bold tracking-tight text-stone-900">StyleSync</span>
-          <span id="navUserBadge" class="ml-2 text-xs font-semibold px-3 py-0.5 rounded-full bg-pink-100 text-pink-950 border border-pink-200">
-            Welcome, Guest
+          <span id="navUserBadge" class="ml-2 text-xs font-semibold px-3 py-0.5 rounded-full bg-stone-100 text-stone-800 border border-stone-200">
+            Welcome, User
           </span>
         </div>
       </a>
 
       <nav class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
-        <a href="index.html" class="px-3 py-2 rounded-full text-stone-600 hover:bg-stone-100 transition">Home</a>
-        <a href="upload.html" class="px-3 py-2 rounded-full text-stone-600 hover:bg-stone-100 transition">1. Add Pictures</a>
-        <a href="wardrobe.html" class="px-3 py-2 rounded-full text-stone-600 hover:bg-stone-100 transition">2. Wardrobe</a>
-        <a href="outfit.html" id="navOutfitActive" class="px-3.5 py-2 rounded-full bg-rose-900 text-white">3. Outfit Idea</a>
-        <button type="button" onclick="toggleVibe()" id="vibeToggleBtn" class="ml-1 px-3 py-1.5 rounded-full bg-stone-900 text-amber-300 cursor-pointer">
-          Cool &amp; Classy
-        </button>
+        <a href="index.html" class="px-3.5 py-2 rounded-full opacity-80 hover:opacity-100 transition">Home</a>
+        <a href="upload.html" class="px-3.5 py-2 rounded-full opacity-80 hover:opacity-100 transition">1. Add Pictures</a>
+        <a href="wardrobe.html" class="px-3.5 py-2 rounded-full opacity-80 hover:opacity-100 transition">2. Wardrobe</a>
+        <a href="outfit.html" id="navOutfitActive" class="px-4 py-2 rounded-full bg-stone-900 text-white">3. Outfit Idea</a>
       </nav>
     </div>
   </header>
@@ -42,12 +43,14 @@
     <div class="rounded-3xl bg-white/95 border border-stone-200/90 shadow-xl p-6 sm:p-9 text-stone-900">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
         <div>
-          <p id="outfitGreeting" class="text-xs font-bold uppercase tracking-[0.2em] text-rose-800 mb-1">Welcome, Guest &bull; Outfit Idea</p>
-          <h1 id="pageTitle" class="font-editorial text-4xl sm:text-5xl font-bold tracking-tight leading-none text-stone-900">
-            Smart Outfit Idea
+          <h1 class="font-editorial text-4xl sm:text-5xl font-bold tracking-tight leading-none">
+            Outfit Idea
           </h1>
+          <p class="text-sm text-stone-600 mt-2">
+            Pick a season in the popup and describe where you are wearing the outfit.
+          </p>
         </div>
-        <button type="button" id="openPopupBtn" onclick="openSeasonPopup()" class="px-6 py-3.5 rounded-full font-bold text-xs sm:text-sm bg-rose-900 hover:bg-rose-950 text-white shadow-md transition cursor-pointer shrink-0">
+        <button type="button" id="openPopupBtn" onclick="openSeasonPopup()" class="px-6 py-3.5 rounded-full font-bold text-xs sm:text-sm bg-stone-900 hover:bg-stone-800 text-white shadow-md transition cursor-pointer shrink-0">
           Select Season &amp; Occasion
         </button>
       </div>
@@ -63,7 +66,7 @@
         </div>
         <div>
           <span class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">Occasion &amp; Purpose</span>
-          <span id="selectedOccasionDisplay" class="mt-1.5 inline-block text-sm font-bold text-rose-900">College</span>
+          <span id="selectedOccasionDisplay" class="mt-1.5 inline-block text-sm font-bold text-stone-800">College</span>
         </div>
       </div>
 
@@ -96,7 +99,7 @@
         <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">2. Select Occasion</label>
         <div class="flex flex-wrap gap-2">
           <button type="button" data-occ="Casual" onclick="pickOccasion(this)" class="occ-btn border border-stone-300 bg-white text-stone-700 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer">Casual</button>
-          <button type="button" data-occ="College" onclick="pickOccasion(this)" class="occ-btn border-2 border-rose-800 bg-rose-100 text-rose-950 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer">College</button>
+          <button type="button" data-occ="College" onclick="pickOccasion(this)" class="occ-btn border-2 border-stone-900 bg-stone-200/80 text-stone-900 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer">College</button>
           <button type="button" data-occ="Office" onclick="pickOccasion(this)" class="occ-btn border border-stone-300 bg-white text-stone-700 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer">Office</button>
           <button type="button" data-occ="Party" onclick="pickOccasion(this)" class="occ-btn border border-stone-300 bg-white text-stone-700 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer">Party</button>
           <button type="button" data-occ="Wedding" onclick="pickOccasion(this)" class="occ-btn border border-stone-300 bg-white text-stone-700 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer">Wedding</button>
@@ -124,35 +127,26 @@
 
     const savedDisplayName = localStorage.getItem("stylesync_display_name");
     const savedUser = localStorage.getItem("stylesync_user_id");
-    const friendlyName = savedDisplayName || savedUser || "Guest";
+    const savedGender = localStorage.getItem("stylesync_gender");
+    const friendlyName = savedDisplayName || savedUser || "User";
 
     document.getElementById("navUserBadge").textContent = "Welcome, " + friendlyName;
-    document.getElementById("outfitGreeting").textContent = "Welcome, " + friendlyName + " • Outfit Idea";
     if (savedUser) document.getElementById("outfitUserId").value = savedUser;
 
-    function syncVibeUI() {
-      const isClassy = (localStorage.getItem("stylesync_vibe") || "dreamy") === "classy";
-      document.body.classList.toggle("vibe-classy", isClassy);
-      document.body.classList.toggle("vibe-dreamy", !isClassy);
-      document.getElementById("pageTitle").className = isClassy
-        ? "font-editorial text-4xl sm:text-5xl font-bold tracking-tight leading-none text-white"
-        : "font-editorial text-4xl sm:text-5xl font-bold tracking-tight leading-none text-stone-900";
-      document.getElementById("navOutfitActive").className = isClassy
-        ? "px-3.5 py-2 rounded-full bg-slate-900 text-amber-300"
-        : "px-3.5 py-2 rounded-full bg-rose-900 text-white";
-      document.getElementById("openPopupBtn").className = isClassy
-        ? "px-6 py-3.5 rounded-full font-bold text-xs sm:text-sm bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-400/40 shadow-md transition cursor-pointer shrink-0"
-        : "px-6 py-3.5 rounded-full font-bold text-xs sm:text-sm bg-rose-900 hover:bg-rose-950 text-white shadow-md transition cursor-pointer shrink-0";
-      document.getElementById("vibeToggleBtn").textContent = isClassy ? "Dreamy Look" : "Cool & Classy";
+    if (savedGender) {
+      const isFemale = savedGender === "female";
+      document.body.classList.remove("mode-neutral", "mode-female", "mode-male");
+      document.body.classList.add(isFemale ? "mode-female" : "mode-male");
+      document.getElementById("brandMark").className = isFemale
+        ? "w-9 h-9 rounded-full bg-rose-400 text-white flex items-center justify-center font-editorial italic text-xl font-bold"
+        : "w-9 h-9 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center font-editorial italic text-xl font-bold";
+      document.getElementById("navOutfitActive").className = isFemale
+        ? "px-4 py-2 rounded-full bg-rose-400 text-white"
+        : "px-4 py-2 rounded-full bg-amber-500 text-zinc-950";
+      document.getElementById("openPopupBtn").className = isFemale
+        ? "px-6 py-3.5 rounded-full font-bold text-xs sm:text-sm bg-rose-400 hover:bg-rose-500 text-white shadow-md transition cursor-pointer shrink-0"
+        : "px-6 py-3.5 rounded-full font-bold text-xs sm:text-sm bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-md transition cursor-pointer shrink-0";
     }
-
-    function toggleVibe() {
-      const next = (localStorage.getItem("stylesync_vibe") || "dreamy") === "dreamy" ? "classy" : "dreamy";
-      localStorage.setItem("stylesync_vibe", next);
-      syncVibeUI();
-    }
-
-    syncVibeUI();
 
     function openSeasonPopup() {
       const modal = document.getElementById("seasonModal");
@@ -180,7 +174,7 @@
       document.querySelectorAll(".occ-btn").forEach(function (el) {
         el.className = "occ-btn border border-stone-300 bg-white text-stone-700 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer";
       });
-      btn.className = "occ-btn border-2 border-rose-800 bg-rose-100 text-rose-950 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer";
+      btn.className = "occ-btn border-2 border-stone-900 bg-stone-200/80 text-stone-900 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer";
     }
 
     async function submitOutfitPopup() {
@@ -196,7 +190,7 @@
 
       closeSeasonPopup();
       cardsEl.innerHTML = "";
-      box.textContent = "Matching outfits for " + friendlyName + "...";
+      box.textContent = "Matching outfits...";
 
       try {
         const res = await fetch(API_URL + "/api/recommend-outfit", {
@@ -222,7 +216,7 @@
             '<div class="rounded-3xl border border-stone-200 bg-stone-50 p-3.5">' +
               imgTag +
               '<p class="font-bold text-sm truncate">' + (entry.filename || "Outfit") + '</p>' +
-              '<p class="text-xs font-bold text-rose-800 mt-0.5">' + (entry.garment_type || "Outfit") + ' &bull; Score ' + entry.score + '</p>' +
+              '<p class="text-xs font-semibold opacity-75 mt-0.5">' + (entry.garment_type || "Outfit") + ' &bull; Score ' + entry.score + '</p>' +
               '<p class="text-xs text-stone-600 mt-1"><strong>Colors:</strong> ' + (entry.colors || "N/A") + '</p>' +
               '<p class="text-xs text-stone-700 mt-0.5">' + (entry.why || "") + '</p>' +
             '</div>'
