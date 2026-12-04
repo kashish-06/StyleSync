@@ -180,7 +180,6 @@ def season_matches(item_season: str, req_season: str, filename_lower: str) -> bo
     if "all seasons" in s_item:
         return True
 
-    # Explicit season keywords in requested season
     if "winter" in s_req:
         if "summer" in s_item and "winter" not in s_item:
             return False
@@ -248,149 +247,8 @@ def score_item_for_context(
 
 @app.get("/")
 async def root():
-    return {"status": "ok", "service": "StyleSync AI/ML Backend", "version": "2.3-exact"}
+    return {"status": "ok", "service": "StyleSync AI/ML Backend", "version": "2.4-multi-occasion"}
 
 
 @app.post("/api/upload-clothing")
 async def upload_clothing(
-    user_id: str = Form(...),
-    season: str = Form(...),
-    occasion: str = Form("Casual"),
-    file: UploadFile = File(...),
-):
-    if wardrobe_collection is None:
-        raise HTTPException(status_code=500, detail="Database not initialized.")
-
-    raw_bytes = await file.read()
-    if not raw_bytes:
-        raise HTTPException(status_code=400, detail="Uploaded file is empty.")
-
-    try:
-        ai_tags, image_data_uri = analyze_clothing_image(
-            raw_bytes, season, occasion, file.filename or "item.jpg"
-        )
-    except Exception as exc:
-        raise HTTPException(status_code=400, detail=f"Could not process image: {exc}")
-
-    doc = {
-        "user_id": user_id.strip(),
-        "filename": file.filename,
-        "season": season.strip(),
-        "occasion": occasion.strip(),
-        "image_url": image_data_uri,
-        "ai_tags": ai_tags,
-        "created_at": datetime.now(timezone.utc).isoformat(),
-    }
-    result = await wardrobe_collection.insert_one(doc)
-    doc["_id"] = str(result.inserted_id)
-
-    return {"message": "Clothing uploaded and analyzed with AI/ML.", "item": doc}
-
-
-@app.get("/api/wardrobe/{user_id}")
-async def get_wardrobe(user_id: str, season: Optional[str] = None, occasion: Optional[str] = None):
-    if wardrobe_collection is None:
-        raise HTTPException(status_code=500, detail="Database not initialized.")
-
-    query = {"user_id": user_id.strip()}
-    cursor = wardrobe_collection.find(query).sort("created_at", -1)
-    items = []
-    async for doc in cursor:
-        doc["_id"] = str(doc["_id"])
-        filename_lower = (doc.get("filename") or "").lower()
-        if season and not season_matches(doc.get("season", ""), season, filename_lower):
-            continue
-        if occasion and not occasion_matches(doc, occasion, ""):
-            continue
-        items.append(doc)
-
-    return {"user_id": user_id, "count": len(items), "items": items}
-
-
-@app.delete("/api/clothing/{item_id}")
-async def delete_clothing(item_id: str):
-    if wardrobe_collection is None:
-        raise HTTPException(status_code=500, detail="Database not initialized.")
-    if not ObjectId.is_valid(item_id):
-        raise HTTPException(status_code=400, detail="Invalid item ID.")
-
-    deleted = await wardrobe_collection.delete_one({"_id": ObjectId(item_id)})
-    if deleted.deleted_count == 0:
-        raise HTTPException(status_code=404, detail="Item not found.")
-
-    return {"message": "Clothing item removed from wardrobe.", "id": item_id}
-
-
-@app.post("/api/recommend-outfit")
-async def recommend_outfit(req: OutfitRequest):
-    if wardrobe_collection is None:
-        raise HTTPException(status_code=500, detail="Database not initialized.")
-
-    cursor = wardrobe_collection.find({"user_id": req.user_id.strip()})
-    all_items = []
-    async for doc in cursor:
-        doc["_id"] = str(doc["_id"])
-        all_items.append(doc)
-
-    if not all_items:
-        return {
-            "recommendation": "Your digital wardrobe is currently empty. Add pictures first to get AI/ML outfit suggestions.",
-            "selected_items": [],
-        }
-
-    exact_matches = []
-    for item in all_items:
-        pts, reasons, is_exact = score_item_for_context(
-            item, req.season, req.occasion, req.custom_purpose
-        )
-        if is_exact:
-            exact_matches.append((pts, reasons, item))
-
-    exact_matches.sort(key=lambda x: x[0], reverse=True)
-
-    if not exact_matches:
-        return {
-            "recommendation": f"No outfits in your wardrobe match both {req.season} and {req.occasion}. Try adding a picture tagged for {req.season} and {req.occasion}.",
-            "selected_items": [],
-        }
-
-    top_picks = exact_matches[: min(3, len(exact_matches))]
-
-    selected_summary = []
-    for pts, reasons, item in top_picks:
-        ai_meta = item.get("ai_tags", {})
-        colors_str = ", ".join(ai_meta.get("dominant_colors", [])) or "Assorted"
-        g_type = ai_meta.get("garment_type", "Outfit")
-        reason_str = "; ".join(dict.fromkeys(reasons)) if reasons else "matched wardrobe piece"
-        selected_summary.append({
-            "id": item["_id"],
-            "filename": item.get("filename"),
-            "image_url": item.get("image_url", ""),
-            "garment_type": g_type,
-            "colors": colors_str,
-            "tone": ai_meta.get("color_tone", "Neutral"),
-            "score": pts,
-            "why": reason_str,
-        })
-
-    purpose_label = f"{req.occasion}" + (
-        f" — \"{req.custom_purpose.strip()}\"" if req.custom_purpose.strip() else ""
-    )
-    lines = [
-        f"AI/ML Outfit Plan for {req.season} ({purpose_label}):",
-        "",
-    ]
-    for idx, entry in enumerate(selected_summary, start=1):
-        lines.append(
-            f"{idx}. {entry['filename']} ({entry['garment_type']} · {entry['colors']} · {entry['tone']} tone) — Score {entry['score']}: {entry['why']}."
-        )
-
-    lines.append("")
-    lines.append(
-        "Styling Tip: Pair bold or patterned pieces with neutral accessories and footwear suitable for the venue and weather."
-    )
-
-    return {
-        "recommendation": "\n".join(lines),
-        "selected_items": selected_summary,
-    }
