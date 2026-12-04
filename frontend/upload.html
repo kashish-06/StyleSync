@@ -7,33 +7,34 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; transition: background 0.3s ease; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
     .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
-    body.vibe-dreamy { background: radial-gradient(circle at top left, #fce7f3 0%, #faf5ff 48%, #fff1f2 100%); }
-    body.vibe-classy { background: radial-gradient(circle at top left, #0f172a 0%, #1e293b 55%, #090d16 100%); }
+    body.mode-neutral { background: #f5f3ef; color: #1c1917; }
+    body.mode-female { background: radial-gradient(circle at top left, #fdf2f8 0%, #f5f3ff 52%, #fff1f2 100%); color: #3b0764; }
+    body.mode-male { background: radial-gradient(circle at top left, #0f172a 0%, #18181b 58%, #09090b 100%); color: #f4f4f5; }
   </style>
 </head>
-<body class="min-h-screen vibe-dreamy text-stone-900">
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 border-b border-stone-200/80">
+<body class="min-h-screen mode-neutral">
+  <header id="siteHeader" class="sticky top-0 z-30 backdrop-blur-md bg-white/85 border-b border-stone-200/80">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
       <a href="index.html" class="flex items-center gap-3">
-        <span class="w-9 h-9 rounded-full bg-stone-900 text-white flex items-center justify-center font-editorial italic text-xl font-bold">S</span>
+        <span id="brandMark" class="w-9 h-9 rounded-full bg-stone-800 text-white flex items-center justify-center font-editorial italic text-xl font-bold">S</span>
         <div>
-          <span class="font-editorial text-2xl font-bold tracking-tight text-stone-900">StyleSync</span>
-          <span id="navUserBadge" class="ml-2 text-xs font-semibold px-3 py-0.5 rounded-full bg-pink-100 text-pink-950 border border-pink-200">
-            Welcome, Guest
+          <span id="brandTitle" class="font-editorial text-2xl font-bold tracking-tight text-stone-900">StyleSync</span>
+          <span id="navUserBadge" class="ml-2 text-xs font-semibold px-3 py-0.5 rounded-full bg-stone-100 text-stone-800 border border-stone-200">
+            Welcome, User
           </span>
         </div>
       </a>
 
       <nav class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
-        <a href="index.html" class="px-3 py-2 rounded-full text-stone-600 hover:bg-stone-100 transition">Home</a>
-        <a href="upload.html" id="navUploadActive" class="px-3.5 py-2 rounded-full bg-rose-900 text-white">1. Add Pictures</a>
-        <a href="wardrobe.html" class="px-3 py-2 rounded-full text-stone-600 hover:bg-stone-100 transition">2. Wardrobe</a>
-        <a href="outfit.html" class="px-3 py-2 rounded-full text-stone-600 hover:bg-stone-100 transition">3. Outfit Idea</a>
-        <button type="button" onclick="toggleVibe()" id="vibeToggleBtn" class="ml-1 px-3 py-1.5 rounded-full bg-stone-900 text-amber-300 cursor-pointer">
-          Cool &amp; Classy
-        </button>
+        <a href="index.html" class="px-3.5 py-2 rounded-full opacity-80 hover:opacity-100 transition">Home</a>
+        <a href="upload.html" id="navUploadActive" class="px-4 py-2 rounded-full bg-stone-900 text-white">1. Add Pictures</a>
+        <a href="wardrobe.html" class="px-3.5 py-2 rounded-full opacity-80 hover:opacity-100 transition">2. Wardrobe</a>
+        <a href="outfit.html" class="px-3.5 py-2 rounded-full opacity-80 hover:opacity-100 transition">3. Outfit Idea</a>
       </nav>
     </div>
   </header>
@@ -41,21 +42,23 @@
   <main class="max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-10">
     <div class="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div>
-        <p id="greetingSub" class="text-xs font-bold uppercase tracking-[0.2em] text-rose-800 mb-1">Welcome, Guest &bull; Add Pictures</p>
-        <h1 id="pageTitle" class="font-editorial text-4xl sm:text-5xl font-bold tracking-tight leading-none text-stone-900">
-          Add Pictures to Your Wardrobe
+        <h1 id="pageTitle" class="font-editorial text-4xl sm:text-5xl font-bold tracking-tight leading-none">
+          Add Pictures to Wardrobe
         </h1>
+        <p id="pageSub" class="text-sm opacity-75 mt-2">
+          Choose a dress photo, set season and primary occasion, and save it to your wardrobe.
+        </p>
       </div>
-      <div class="text-xs font-medium bg-white/90 text-stone-700 px-4 py-2 rounded-full border border-stone-200">
-        Press <strong>Enter</strong> to step or upload
+      <div class="text-xs font-medium px-4 py-2 rounded-full bg-white/90 text-stone-700 border border-stone-200">
+        Press <strong>Enter</strong> to step or submit
       </div>
     </div>
 
-    <div class="rounded-3xl bg-white/95 border border-stone-200/90 shadow-xl overflow-hidden text-stone-900">
+    <div id="mainCard" class="rounded-3xl bg-white/95 border border-stone-200/90 shadow-xl overflow-hidden text-stone-900">
       <form id="uploadForm" class="p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div class="lg:col-span-5 flex flex-col space-y-3.5">
           <label for="clothingFile" class="block text-xs font-bold uppercase tracking-wider text-stone-600">
-            1. Choose Dress Photo *
+            1. Clothing Photo *
           </label>
           <input
             type="file"
@@ -82,7 +85,7 @@
                 id="userId"
                 value="user_id1"
                 required
-                class="step-input w-full rounded-2xl border border-stone-300 bg-stone-50 focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                class="step-input w-full rounded-2xl border border-stone-300 bg-stone-50 focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-700"
               />
             </div>
 
@@ -119,14 +122,14 @@
             <button
               type="submit"
               id="uploadBtn"
-              class="w-full py-3.5 px-6 rounded-2xl font-bold text-sm tracking-wide text-white bg-rose-900 hover:bg-rose-950 shadow-md transition cursor-pointer"
+              class="w-full py-3.5 px-6 rounded-2xl font-bold text-sm tracking-wide text-white bg-stone-900 hover:bg-stone-800 shadow-md transition cursor-pointer"
             >
-              Save to Wardrobe &amp; Run AI/ML Tagging
+              Save to Wardrobe
             </button>
 
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold pt-1 text-stone-600">
               <a href="wardrobe.html" class="underline underline-offset-4 hover:text-stone-900">Go to Your Wardrobe &rarr;</a>
-              <a href="outfit.html" class="underline underline-offset-4 hover:text-stone-900">Get Outfit Idea &rarr;</a>
+              <a href="outfit.html" class="underline underline-offset-4 hover:text-stone-900">Outfit Idea &rarr;</a>
             </div>
           </div>
         </div>
@@ -140,42 +143,37 @@
     const API_URL = "https://stylesync-backend-zsrg.onrender.com";
     const savedDisplayName = localStorage.getItem("stylesync_display_name");
     const savedUser = localStorage.getItem("stylesync_user_id");
-    const friendlyName = savedDisplayName || savedUser || "Guest";
+    const savedGender = localStorage.getItem("stylesync_gender");
+    const friendlyName = savedDisplayName || savedUser || "User";
 
     document.getElementById("navUserBadge").textContent = "Welcome, " + friendlyName;
-    document.getElementById("greetingSub").textContent = "Welcome, " + friendlyName + " • Add Pictures";
     if (savedUser) document.getElementById("userId").value = savedUser;
 
-    function syncVibeUI() {
-      const vibe = localStorage.getItem("stylesync_vibe") || "dreamy";
-      const isClassy = vibe === "classy";
-      document.body.classList.toggle("vibe-classy", isClassy);
-      document.body.classList.toggle("vibe-dreamy", !isClassy);
+    function applyGenderTheme() {
+      if (!savedGender) return;
+      const isFemale = savedGender === "female";
+      document.body.classList.remove("mode-neutral", "mode-female", "mode-male");
+      document.body.classList.add(isFemale ? "mode-female" : "mode-male");
 
-      const pageTitle = document.getElementById("pageTitle");
-      const uploadBtn = document.getElementById("uploadBtn");
+      const brandMark = document.getElementById("brandMark");
       const navActive = document.getElementById("navUploadActive");
-      const toggleBtn = document.getElementById("vibeToggleBtn");
+      const uploadBtn = document.getElementById("uploadBtn");
+      const badge = document.getElementById("navUserBadge");
 
-      if (pageTitle) pageTitle.className = isClassy
-        ? "font-editorial text-4xl sm:text-5xl font-bold tracking-tight leading-none text-white"
-        : "font-editorial text-4xl sm:text-5xl font-bold tracking-tight leading-none text-stone-900";
-      if (uploadBtn) uploadBtn.className = isClassy
-        ? "w-full py-3.5 px-6 rounded-2xl font-bold text-sm tracking-wide bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-400/40 shadow-md transition cursor-pointer"
-        : "w-full py-3.5 px-6 rounded-2xl font-bold text-sm tracking-wide text-white bg-rose-900 hover:bg-rose-950 shadow-md transition cursor-pointer";
-      if (navActive) navActive.className = isClassy
-        ? "px-3.5 py-2 rounded-full bg-slate-900 text-amber-300"
-        : "px-3.5 py-2 rounded-full bg-rose-900 text-white";
-      if (toggleBtn) toggleBtn.textContent = isClassy ? "Dreamy Look" : "Cool & Classy";
+      if (isFemale) {
+        brandMark.className = "w-9 h-9 rounded-full bg-rose-400 text-white flex items-center justify-center font-editorial italic text-xl font-bold";
+        navActive.className = "px-4 py-2 rounded-full bg-rose-400 text-white";
+        uploadBtn.className = "w-full py-3.5 px-6 rounded-2xl font-bold text-sm tracking-wide text-white bg-rose-400 hover:bg-rose-500 shadow-md transition cursor-pointer";
+        badge.className = "ml-2 text-xs font-semibold px-3 py-0.5 rounded-full bg-pink-100 text-purple-950 border border-pink-200";
+      } else {
+        brandMark.className = "w-9 h-9 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center font-editorial italic text-xl font-bold";
+        navActive.className = "px-4 py-2 rounded-full bg-amber-500 text-zinc-950";
+        uploadBtn.className = "w-full py-3.5 px-6 rounded-2xl font-bold text-sm tracking-wide text-zinc-950 bg-amber-500 hover:bg-amber-400 shadow-md transition cursor-pointer";
+        badge.className = "ml-2 text-xs font-semibold px-3 py-0.5 rounded-full bg-zinc-800 text-amber-400 border border-zinc-700";
+      }
     }
 
-    function toggleVibe() {
-      const next = (localStorage.getItem("stylesync_vibe") || "dreamy") === "dreamy" ? "classy" : "dreamy";
-      localStorage.setItem("stylesync_vibe", next);
-      syncVibeUI();
-    }
-
-    syncVibeUI();
+    applyGenderTheme();
 
     const form = document.getElementById("uploadForm");
     const steps = Array.from(document.querySelectorAll(".step-input"));
@@ -226,7 +224,7 @@
       const btn = document.getElementById("uploadBtn");
 
       if (!fileInput) {
-        resultDiv.innerHTML = '<div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 text-xs font-bold">Please choose a dress picture first.</div>';
+        resultDiv.innerHTML = '<div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 text-xs font-bold">Please choose a picture first.</div>';
         fileInputEl.click();
         return;
       }
@@ -240,8 +238,8 @@
       formData.append("file", fileInput, fileInput.name);
 
       btn.disabled = true;
-      btn.textContent = "Uploading & Analyzing...";
-      resultDiv.innerHTML = '<div class="p-4 rounded-2xl bg-stone-100 text-stone-700 text-xs font-semibold">Sending picture to backend and extracting color clusters...</div>';
+      btn.textContent = "Uploading...";
+      resultDiv.innerHTML = '<div class="p-4 rounded-2xl bg-stone-100 text-stone-700 text-xs font-semibold">Uploading and analyzing picture...</div>';
 
       try {
         const res = await fetch(API_URL + "/api/upload-clothing", {
@@ -268,9 +266,9 @@
           '<div class="p-5 rounded-2xl bg-stone-50 border border-stone-200 flex flex-col sm:flex-row gap-4 items-start">' +
             imgHtml +
             '<div class="space-y-1 text-xs sm:text-sm flex-1">' +
-              '<p class="font-bold text-stone-900">Picture Saved for ' + friendlyName + ': ' + (item.filename || fileInput.name) + '</p>' +
-              '<p class="text-xs text-stone-600"><strong>Type:</strong> ' + (ai.garment_type || "Outfit") + ' &bull; <strong>Tone:</strong> ' + (ai.color_tone || "Neutral") + '</p>' +
-              '<p class="text-xs text-stone-600"><strong>Colors:</strong> ' + colors + ' &bull; <strong>Occasions:</strong> ' + occs + '</p>' +
+              '<p class="font-bold text-stone-900">Saved: ' + (item.filename || fileInput.name) + '</p>' +
+              '<p class="text-xs text-stone-600"><strong>Type:</strong> ' + (ai.garment_type || "Outfit") + ' &bull; <strong>Colors:</strong> ' + colors + '</p>' +
+              '<p class="text-xs text-stone-600"><strong>Occasions:</strong> ' + occs + '</p>' +
             '</div>' +
           '</div>';
 
@@ -279,10 +277,10 @@
         previewImg.classList.add("hidden");
         previewPlaceholder.classList.remove("hidden");
       } catch (err) {
-        resultDiv.innerHTML = '<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold">Could not save picture: ' + err.message + '</div>';
+        resultDiv.innerHTML = '<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold">Upload failed: ' + err.message + '</div>';
       } finally {
         btn.disabled = false;
-        btn.textContent = "Save to Wardrobe & Run AI/ML Tagging";
+        btn.textContent = "Save to Wardrobe";
       }
     });
   </script>
