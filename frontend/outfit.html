@@ -25,57 +25,35 @@
       from { opacity: 0; transform: scale(0.95) translateY(10px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
-    @keyframes rollPhotos {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
     @keyframes toyBounce {
       0%, 100% { transform: translateY(0px) rotate(-2deg); }
-      50% { transform: translateY(-7px) rotate(2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
     }
     @keyframes chatDot {
       0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
       40% { transform: scale(1); opacity: 1; }
     }
-    @keyframes outfitPopUp {
-      0% {
-        opacity: 0;
-        transform: scale(0.84) translateY(22px);
-      }
-      65% {
-        opacity: 1;
-        transform: scale(1.04) translateY(-4px);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
+    @keyframes cardAppear {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .anim-fade-up { animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .anim-modal-pop { animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .roll-track {
-      display: flex;
-      width: max-content;
-      animation: rollPhotos 5s linear infinite;
-    }
     .toy-bob { animation: toyBounce 1.8s ease-in-out infinite; }
     .dot-1 { animation: chatDot 1.2s infinite 0s; }
     .dot-2 { animation: chatDot 1.2s infinite 0.2s; }
     .dot-3 { animation: chatDot 1.2s infinite 0.4s; }
-
-    .anim-outfit-popup {
-      animation: outfitPopUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    .anim-card-appear {
+      animation: cardAppear 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .anim-outfit-popup:hover { transform: translateY(-5px); }
-    .anim-outfit-popup img { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
-    .anim-outfit-popup:hover img { transform: scale(1.04); }
+    .anim-card-appear:hover { transform: translateY(-4px); }
     .anim-btn { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease; }
     .anim-btn:hover { transform: translateY(-2px); }
 
     @media (prefers-reduced-motion: reduce) {
-      .anim-fade-up, .anim-modal-pop, .roll-track, .toy-bob, .dot-1, .dot-2, .dot-3, .anim-outfit-popup, .anim-outfit-popup img, .anim-btn {
+      .anim-fade-up, .anim-modal-pop, .toy-bob, .dot-1, .dot-2, .dot-3, .anim-card-appear, .anim-btn {
         animation: none !important;
         transition: none !important;
         transform: none !important;
@@ -136,22 +114,16 @@
         </div>
       </div>
 
-      <!-- ROLLING PHOTO REEL + SOFT TOY + CHAT STATUS BUBBLE -->
-      <div id="outfitRollingStage" class="hidden mb-6 rounded-3xl bg-stone-50 border border-stone-200 p-5 space-y-4 overflow-hidden">
-        <div class="flex items-center gap-3.5">
-          <div id="outfitToySlot" class="toy-bob shrink-0"></div>
-          <div class="rounded-2xl rounded-bl-xs bg-white border border-stone-200 px-4 py-2.5 text-xs sm:text-sm font-semibold text-stone-800 flex items-center gap-2.5 shadow-2xs">
-            <span>Wait a minute, it's analyzing &amp; processing your outfit...</span>
-            <span class="inline-flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-stone-600 dot-1"></span>
-              <span class="w-1.5 h-1.5 rounded-full bg-stone-600 dot-2"></span>
-              <span class="w-1.5 h-1.5 rounded-full bg-stone-600 dot-3"></span>
-            </span>
-          </div>
-        </div>
-
-        <div class="overflow-hidden rounded-2xl bg-white border border-stone-200/80 py-2.5">
-          <div id="outfitRollingTrack" class="roll-track gap-3 px-3"></div>
+      <!-- SOFT TOY + CHAT STATUS BUBBLE WHILE PROCESSING -->
+      <div id="outfitProcessingBubble" class="hidden mb-6 rounded-2xl bg-stone-50 border border-stone-200 px-5 py-4 flex items-center gap-3.5">
+        <div id="outfitToySlot" class="toy-bob shrink-0"></div>
+        <div class="rounded-2xl rounded-bl-xs bg-white border border-stone-200 px-4 py-2.5 text-xs sm:text-sm font-semibold text-stone-800 flex items-center gap-2.5 shadow-2xs">
+          <span>Wait a minute, it's analyzing &amp; processing your outfit...</span>
+          <span class="inline-flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-stone-600 dot-1"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-stone-600 dot-2"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-stone-600 dot-3"></span>
+          </span>
         </div>
       </div>
 
@@ -221,7 +193,7 @@
     function renderToySvg(gender) {
       if (gender === "female") {
         return (
-          '<svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">' +
             '<ellipse cx="22" cy="16" rx="6" ry="13" transform="rotate(-10 22 16)" fill="#fbcfe8" stroke="#ec4899" stroke-width="2"/>' +
             '<ellipse cx="42" cy="16" rx="6" ry="13" transform="rotate(10 42 16)" fill="#fbcfe8" stroke="#ec4899" stroke-width="2"/>' +
             '<circle cx="32" cy="38" r="17" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>' +
@@ -235,7 +207,7 @@
       }
       if (gender === "male") {
         return (
-          '<svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">' +
             '<circle cx="17" cy="24" r="6.5" fill="#d97706" stroke="#fbbf24" stroke-width="2"/>' +
             '<circle cx="47" cy="24" r="6.5" fill="#d97706" stroke="#fbbf24" stroke-width="2"/>' +
             '<circle cx="32" cy="36" r="17" fill="#f59e0b" stroke="#fde68a" stroke-width="2"/>' +
@@ -248,7 +220,7 @@
         );
       }
       return (
-        '<svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        '<svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">' +
           '<circle cx="17" cy="23" r="6" fill="#e7e5e4" stroke="#78716c" stroke-width="2"/>' +
           '<circle cx="47" cy="23" r="6" fill="#e7e5e4" stroke="#78716c" stroke-width="2"/>' +
           '<circle cx="32" cy="36" r="17" fill="#f5f5f4" stroke="#78716c" stroke-width="2"/>' +
@@ -309,35 +281,12 @@
       btn.className = "occ-btn border-2 border-stone-900 bg-stone-200/80 text-stone-900 py-1.5 px-3.5 rounded-full text-xs font-bold transition cursor-pointer";
     }
 
-    async function showOutfitRollingStage(userId) {
-      const stage = document.getElementById("outfitRollingStage");
-      const track = document.getElementById("outfitRollingTrack");
-      let urls = [];
-
-      try {
-        const res = await fetch(API_URL + "/api/wardrobe/" + encodeURIComponent(userId));
-        const d = await res.json();
-        urls = (d.items || []).map(function (it) { return it.image_url; }).filter(Boolean);
-      } catch (_) {}
-
-      const slides = urls.length > 0
-        ? urls.map(function (u) {
-            return '<img src="' + u + '" alt="" class="w-20 h-24 object-cover rounded-xl border border-stone-200 shrink-0" />';
-          })
-        : [0, 1, 2, 3, 4, 5].map(function () {
-            return '<div class="w-20 h-24 rounded-xl bg-stone-200/80 border border-stone-300 shrink-0"></div>';
-          });
-
-      track.innerHTML = slides.concat(slides).join("");
-      stage.classList.remove("hidden");
-    }
-
     async function submitOutfitPopup() {
       const userId = (document.getElementById("outfitUserId").value || "user_id1").trim();
       const customPurpose = document.getElementById("customPurposeInput").value.trim();
       const box = document.getElementById("recommendationBox");
       const cardsEl = document.getElementById("recommendationCards");
-      const stage = document.getElementById("outfitRollingStage");
+      const bubble = document.getElementById("outfitProcessingBubble");
 
       localStorage.setItem("stylesync_user_id", userId);
       document.getElementById("selectedSeasonDisplay").textContent = currentSeason;
@@ -346,8 +295,8 @@
 
       closeSeasonPopup();
       cardsEl.innerHTML = "";
-      box.textContent = "Wait a minute, it's analyzing & processing your outfit...";
-      await showOutfitRollingStage(userId);
+      box.textContent = "Just a minute, it is providing your best outfit...";
+      bubble.classList.remove("hidden");
 
       try {
         const res = await fetch(API_URL + "/api/recommend-outfit", {
@@ -363,20 +312,19 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Failed to generate recommendation.");
 
-        await wait(850);
-        stage.classList.add("hidden");
+        await wait(700);
+        bubble.classList.add("hidden");
 
         const picked = data.selected_items || [];
         cardsEl.innerHTML = picked.map(function (entry, idx) {
           const imgTag = entry.image_url
-            ? '<div class="overflow-hidden rounded-2xl mb-3 bg-stone-100"><img src="' + entry.image_url + '" alt="' + (entry.filename || "Outfit") + '" class="w-full h-56 object-cover" /></div>'
+            ? '<img src="' + entry.image_url + '" alt="' + (entry.filename || "Outfit") + '" class="w-full h-56 object-cover rounded-2xl mb-3 bg-stone-100" />'
             : '<div class="w-full h-56 rounded-2xl mb-3 bg-stone-100 flex items-center justify-center text-xs text-stone-400">Re-upload item to save image</div>';
 
-          const delay = idx * 120;
-          const topRing = idx === 0 ? " ring-2 ring-amber-400/80 shadow-lg" : " shadow-xs hover:shadow-md";
+          const delay = idx * 100;
 
           return (
-            '<div style="animation-delay:' + delay + 'ms" class="anim-outfit-popup rounded-3xl border border-stone-200 bg-stone-50 p-3.5' + topRing + '">' +
+            '<div style="animation-delay:' + delay + 'ms" class="anim-card-appear rounded-3xl border border-stone-200 bg-stone-50 p-3.5 shadow-xs hover:shadow-md">' +
               imgTag +
               '<p class="font-bold text-sm truncate">' + (entry.filename || "Outfit") + '</p>' +
               '<p class="text-xs font-semibold opacity-75 mt-0.5">' + (entry.garment_type || "Outfit") + ' &bull; Score ' + entry.score + '</p>' +
@@ -388,7 +336,7 @@
 
         box.textContent = data.recommendation || "No outfit suggestion returned.";
       } catch (err) {
-        stage.classList.add("hidden");
+        bubble.classList.add("hidden");
         cardsEl.innerHTML = "";
         box.innerHTML = '<span class="text-rose-600 font-bold">Error: ' + err.message + '</span>';
       }
