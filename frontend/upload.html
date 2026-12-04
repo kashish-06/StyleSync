@@ -12,9 +12,19 @@
       transition: background 0.35s ease, color 0.35s ease;
     }
     .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
-    body.mode-neutral { background: #f5f3ef; color: #1c1917; }
-    body.mode-female { background: radial-gradient(circle at top left, #fdf2f8 0%, #f5f3ff 52%, #fff1f2 100%); color: #3b0764; }
-    body.mode-male { background: radial-gradient(circle at top left, #0f172a 0%, #18181b 58%, #09090b 100%); color: #f4f4f5; }
+
+    body.mode-neutral {
+      background: linear-gradient(145deg, #f5f3ef 0%, #ebe7e0 60%, #f2efe9 100%);
+      color: #1c1917;
+    }
+    body.mode-female {
+      background: radial-gradient(circle at top left, #fce7f3 0%, #f3e8ff 48%, #ffe4e6 100%);
+      color: #3b0764;
+    }
+    body.mode-male {
+      background: radial-gradient(circle at top left, #0f172a 0%, #18181b 58%, #09090b 100%);
+      color: #f4f4f5;
+    }
   </style>
 </head>
 <body class="min-h-screen mode-neutral">
@@ -40,7 +50,8 @@
   </header>
 
   <main class="max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-10">
-    <div class="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <!-- Top Title & Quick Name/Gender Sync -->
+    <div class="mb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
       <div>
         <h1 id="pageTitle" class="font-editorial text-4xl sm:text-5xl font-bold tracking-tight leading-none">
           Add Pictures to Wardrobe
@@ -49,8 +60,24 @@
           Choose a dress photo, set season and one or more occasions, and save it to your wardrobe.
         </p>
       </div>
-      <div class="text-xs font-medium px-4 py-2 rounded-full bg-white/90 text-stone-700 border border-stone-200">
-        Press <strong>Enter</strong> to step or submit
+
+      <div class="flex flex-wrap items-center gap-2 bg-white/90 text-stone-900 p-2 rounded-2xl border border-stone-200 shadow-2xs">
+        <input
+          type="text"
+          id="quickNameInput"
+          placeholder="Your name"
+          oninput="syncProfileFromInputs()"
+          class="rounded-xl border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-semibold w-32 focus:outline-none focus:ring-2 focus:ring-stone-700"
+        />
+        <select
+          id="quickGenderSelect"
+          onchange="syncProfileFromInputs()"
+          class="rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-stone-700"
+        >
+          <option value="">Gender</option>
+          <option value="female">Female</option>
+          <option value="male">Male</option>
+        </select>
       </div>
     </div>
 
@@ -66,208 +93,4 @@
             accept="image/*"
             class="step-input block w-full text-xs sm:text-sm text-stone-700 bg-stone-50 rounded-2xl border border-stone-300 p-2.5 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-stone-900 file:text-white cursor-pointer"
           />
-          <div class="h-60 rounded-2xl border border-dashed border-stone-300 bg-stone-50 flex items-center justify-center overflow-hidden">
-            <img id="livePreviewImg" src="" alt="Preview" class="hidden w-full h-full object-cover" />
-            <span id="previewPlaceholder" class="text-xs font-medium text-stone-400 px-5 text-center">
-              Photo preview appears here once chosen
-            </span>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
-          <div class="space-y-4">
-            <div>
-              <label for="userId" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
-                2. Wardrobe ID
-              </label>
-              <input
-                type="text"
-                id="userId"
-                value="user_id1"
-                required
-                class="step-input w-full rounded-2xl border border-stone-300 bg-stone-50 focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-700"
-              />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="clothingSeason" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
-                  3. Season
-                </label>
-                <select id="clothingSeason" class="step-input w-full rounded-2xl border border-stone-300 bg-stone-50 focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900">
-                  <option value="Summer Wear">Summer Wear</option>
-                  <option value="Winter Wear">Winter Wear</option>
-                  <option value="Monsoon Wear">Monsoon Wear</option>
-                  <option value="Spring / Autumn">Spring / Autumn</option>
-                  <option value="All Seasons">All Seasons</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="clothingOccasion" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
-                  4. Primary Occasion
-                </label>
-                <select id="clothingOccasion" class="step-input w-full rounded-2xl border border-stone-300 bg-stone-50 focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900">
-                  <option value="Casual">Casual</option>
-                  <option value="College">College</option>
-                  <option value="Office">Office</option>
-                  <option value="Party">Party</option>
-                  <option value="Wedding">Wedding</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <span class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-2">
-                5. Or Select Multiple Occasions for This Outfit
-              </span>
-              <div id="multiOccasionBox" class="flex flex-wrap gap-2">
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-stone-300 bg-stone-50 text-xs font-semibold text-stone-800 cursor-pointer hover:bg-stone-100">
-                  <input type="checkbox" value="Casual" class="occ-checkbox accent-stone-900" />
-                  <span>Casual</span>
-                </label>
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-stone-300 bg-stone-50 text-xs font-semibold text-stone-800 cursor-pointer hover:bg-stone-100">
-                  <input type="checkbox" value="College" class="occ-checkbox accent-stone-900" />
-                  <span>College</span>
-                </label>
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-stone-300 bg-stone-50 text-xs font-semibold text-stone-800 cursor-pointer hover:bg-stone-100">
-                  <input type="checkbox" value="Office" class="occ-checkbox accent-stone-900" />
-                  <span>Office</span>
-                </label>
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-stone-300 bg-stone-50 text-xs font-semibold text-stone-800 cursor-pointer hover:bg-stone-100">
-                  <input type="checkbox" value="Party" class="occ-checkbox accent-stone-900" />
-                  <span>Party</span>
-                </label>
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-stone-300 bg-stone-50 text-xs font-semibold text-stone-800 cursor-pointer hover:bg-stone-100">
-                  <input type="checkbox" value="Wedding" class="occ-checkbox accent-stone-900" />
-                  <span>Wedding</span>
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <div class="space-y-3 pt-2">
-            <button
-              type="submit"
-              id="uploadBtn"
-              class="w-full py-3.5 px-6 rounded-2xl font-bold text-sm tracking-wide text-white bg-stone-900 hover:bg-stone-800 shadow-md transition cursor-pointer"
-            >
-              Save to Wardrobe
-            </button>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold pt-1 text-stone-600">
-              <a href="wardrobe.html" class="underline underline-offset-4 hover:text-stone-900">Go to Your Wardrobe &rarr;</a>
-              <a href="outfit.html" class="underline underline-offset-4 hover:text-stone-900">Outfit Idea &rarr;</a>
-            </div>
-          </div>
-        </div>
-      </form>
-
-      <div id="uploadResult" class="px-6 sm:px-9 pb-8"></div>
-    </div>
-  </main>
-
-  <script>
-    const API_URL = "https://stylesync-backend-zsrg.onrender.com";
-    const savedDisplayName = localStorage.getItem("stylesync_display_name");
-    const savedUser = localStorage.getItem("stylesync_user_id");
-    const savedGender = localStorage.getItem("stylesync_gender");
-    const friendlyName = savedDisplayName || savedUser || "User";
-
-    document.getElementById("navUserBadge").textContent = "Welcome, " + friendlyName;
-    if (savedUser) document.getElementById("userId").value = savedUser;
-
-    function applyGenderTheme() {
-      if (!savedGender) return;
-      const isFemale = savedGender === "female";
-      document.body.classList.remove("mode-neutral", "mode-female", "mode-male");
-      document.body.classList.add(isFemale ? "mode-female" : "mode-male");
-
-      const brandMark = document.getElementById("brandMark");
-      const navActive = document.getElementById("navUploadActive");
-      const uploadBtn = document.getElementById("uploadBtn");
-      const badge = document.getElementById("navUserBadge");
-
-      if (isFemale) {
-        brandMark.className = "w-9 h-9 rounded-full bg-rose-400 text-white flex items-center justify-center font-editorial italic text-xl font-bold";
-        navActive.className = "px-4 py-2 rounded-full bg-rose-400 text-white";
-        uploadBtn.className = "w-full py-3.5 px-6 rounded-2xl font-bold text-sm tracking-wide text-white bg-rose-400 hover:bg-rose-500 shadow-md transition cursor-pointer";
-        badge.className = "ml-2 text-xs font-semibold px-3 py-0.5 rounded-full bg-pink-100 text-purple-950 border border-pink-200";
-      } else {
-        brandMark.className = "w-9 h-9 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center font-editorial italic text-xl font-bold";
-        navActive.className = "px-4 py-2 rounded-full bg-amber-500 text-zinc-950";
-        uploadBtn.className = "w-full py-3.5 px-6 rounded-2xl font-bold text-sm tracking-wide text-zinc-950 bg-amber-500 hover:bg-amber-400 shadow-md transition cursor-pointer";
-        badge.className = "ml-2 text-xs font-semibold px-3 py-0.5 rounded-full bg-zinc-800 text-amber-400 border border-zinc-700";
-      }
-    }
-
-    applyGenderTheme();
-
-    const form = document.getElementById("uploadForm");
-    const steps = Array.from(document.querySelectorAll(".step-input"));
-    const fileInputEl = document.getElementById("clothingFile");
-    const previewImg = document.getElementById("livePreviewImg");
-    const previewPlaceholder = document.getElementById("previewPlaceholder");
-    const resultDiv = document.getElementById("uploadResult");
-
-    fileInputEl.addEventListener("change", function () {
-      const f = fileInputEl.files && fileInputEl.files[0];
-      if (f) {
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          previewImg.src = ev.target.result;
-          previewImg.classList.remove("hidden");
-          previewPlaceholder.classList.add("hidden");
-        };
-        reader.readAsDataURL(f);
-      } else {
-        previewImg.src = "";
-        previewImg.classList.add("hidden");
-        previewPlaceholder.classList.remove("hidden");
-      }
-    });
-
-    steps.forEach(function (el, idx) {
-      el.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") {
-          const hasFile = fileInputEl.files && fileInputEl.files.length > 0;
-          if (el !== fileInputEl && idx < steps.length - 1) {
-            e.preventDefault();
-            steps[idx + 1].focus();
-          } else if (hasFile) {
-            e.preventDefault();
-            form.requestSubmit();
-          }
-        }
-      });
-    });
-
-    form.addEventListener("submit", async function (e) {
-      e.preventDefault();
-
-      const userId = (document.getElementById("userId").value || "user_id1").trim();
-      const season = document.getElementById("clothingSeason").value;
-      const occasion = document.getElementById("clothingOccasion").value;
-      const checkedOccs = Array.from(document.querySelectorAll(".occ-checkbox:checked")).map(function (cb) {
-        return cb.value;
-      });
-      const occasionsPayload = checkedOccs.length > 0 ? checkedOccs.join(",") : occasion;
-      const primaryOccPayload = checkedOccs.length > 0 ? checkedOccs[0] : occasion;
-
-      const fileInput = fileInputEl.files && fileInputEl.files[0];
-      const btn = document.getElementById("uploadBtn");
-
-      if (!fileInput) {
-        resultDiv.innerHTML = '<div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 text-xs font-bold">Please choose a picture first.</div>';
-        fileInputEl.click();
-        return;
-      }
-
-      localStorage.setItem("stylesync_user_id", userId);
-
-      const formData = new FormData();
-      formData.append("user_id", userId);
-      formData.append("season", season);
-      formData.append("occasion", primaryOccPayload);
-      formData.append("occasions", occasionsPayload);
-      formData.append("file", fileInput, file
+          <div id="previewBox" class="h-60 rounded-2xl border border-dashed border-stone-300 bg-stone-50 flex items-center justify-
