@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StyleSync — Your AI Wardrobe Atelier</title>
+  <title>StyleSync — Welcome &amp; Login</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
@@ -12,7 +12,7 @@
   </style>
 </head>
 <body class="min-h-screen text-stone-900 flex flex-col justify-between selection:bg-amber-200/60">
-  <!-- Minimal Top Bar -->
+  <!-- Top Bar -->
   <header class="w-full border-b border-stone-200/80 bg-[#FAF8F5]/90 backdrop-blur-md sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3">
@@ -27,104 +27,153 @@
         </div>
       </a>
 
-      <nav class="hidden sm:flex items-center gap-6 text-xs uppercase tracking-[0.15em] font-semibold text-stone-500">
+      <nav id="topNavLinks" class="hidden sm:flex items-center gap-5 text-xs uppercase tracking-[0.14em] font-semibold text-stone-500">
         <a href="index.html" class="text-stone-900 border-b-2 border-stone-900 pb-1">Home</a>
-        <a href="upload.html" class="hover:text-stone-900 transition">Upload</a>
+        <a href="upload.html" class="hover:text-stone-900 transition">Add Pictures</a>
         <a href="wardrobe.html" class="hover:text-stone-900 transition">Wardrobe</a>
         <a href="outfit.html" class="hover:text-stone-900 transition">Outfit Idea</a>
       </nav>
     </div>
   </header>
 
-  <!-- Main Welcome Hero -->
-  <main class="max-w-6xl mx-auto w-full px-5 sm:px-8 py-10 sm:py-16">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <!-- Left Editorial Copy -->
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-stone-200 shadow-2xs text-xs font-medium text-stone-600">
+  <main class="max-w-5xl mx-auto w-full px-5 sm:px-8 py-10 sm:py-14">
+    <!-- VIEW 1: LOGIN FORM (Shown when not logged in) -->
+    <section id="loginView" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-stone-200 text-xs font-medium text-stone-600">
           <span class="w-2 h-2 rounded-full bg-amber-600"></span>
-          <span>K-Means Color Intelligence &bull; Season &amp; Occasion Styling</span>
+          <span>AI &amp; Machine Learning Wardrobe Studio</span>
         </div>
 
-        <h1 class="font-editorial text-5xl sm:text-6xl lg:text-[64px] font-bold text-stone-900 leading-[1.05] tracking-tight">
-          Welcome to your <span class="italic font-semibold text-amber-800">personal</span> digital wardrobe.
+        <h1 class="font-editorial text-5xl sm:text-6xl font-bold text-stone-900 leading-[1.06] tracking-tight">
+          Welcome, User. <br />
+          <span class="italic font-semibold text-amber-800">Please log in</span> to begin.
         </h1>
 
-        <p class="text-base sm:text-lg text-stone-600 max-w-xl leading-relaxed">
-          Digitize every outfit, extract dominant color palettes automatically, and get tailored looks for college, casual days, office, parties, or weddings.
+        <p class="text-sm sm:text-base text-stone-600 leading-relaxed max-w-md">
+          Sign in with your details to access your personal digital wardrobe, upload dress photos for K-Means color tagging, and curate outfits for every season and occasion.
         </p>
-
-        <!-- Feature Pills -->
-        <div class="grid grid-cols-3 gap-3 pt-2 max-w-lg">
-          <div class="p-3.5 rounded-2xl bg-white border border-stone-200/80">
-            <p class="font-editorial text-2xl font-bold text-stone-900">01</p>
-            <p class="text-xs font-semibold text-stone-700 mt-0.5">AI Auto-Tagging</p>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-white border border-stone-200/80">
-            <p class="font-editorial text-2xl font-bold text-stone-900">02</p>
-            <p class="text-xs font-semibold text-stone-700 mt-0.5">Smart Closet</p>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-white border border-stone-200/80">
-            <p class="font-editorial text-2xl font-bold text-stone-900">03</p>
-            <p class="text-xs font-semibold text-stone-700 mt-0.5">Occasion Stylist</p>
-          </div>
-        </div>
       </div>
 
-      <!-- Right Welcome Profile Card -->
-      <div class="lg:col-span-5">
-        <div class="rounded-3xl bg-white border border-stone-200/90 shadow-xl shadow-stone-200/50 p-7 sm:p-9 space-y-6">
-          <div class="space-y-1.5">
-            <p class="text-[11px] uppercase tracking-[0.2em] font-bold text-amber-800">Step Into Your Closet</p>
-            <h2 id="welcomeHeading" class="font-editorial text-3xl font-bold text-stone-900">
-              Welcome, Stylist
-            </h2>
-            <p class="text-xs sm:text-sm text-stone-500">
-              Enter your name or Wardrobe ID to open your saved dresses and recommendations.
-            </p>
+      <div class="lg:col-span-6">
+        <div class="rounded-3xl bg-white border border-stone-200/90 shadow-xl shadow-stone-200/50 p-7 sm:p-9">
+          <div class="mb-6">
+            <p class="text-[11px] uppercase tracking-[0.2em] font-bold text-amber-800">Member Sign In</p>
+            <h2 class="font-editorial text-3xl font-bold text-stone-900 mt-0.5">Enter Your Details</h2>
           </div>
 
-          <form id="welcomeForm" class="space-y-4">
+          <form id="loginForm" class="space-y-4">
             <div>
-              <label for="welcomeUsername" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
-                Your Name / Wardrobe ID
+              <label for="displayNameInput" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+                Full Name / Display Name *
               </label>
               <input
                 type="text"
-                id="welcomeUsername"
-                placeholder="e.g., Kashish or user_id1"
+                id="displayNameInput"
+                placeholder="e.g., Kashish Goswami"
                 required
-                class="w-full rounded-2xl border border-stone-300 bg-[#FAF8F5] focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900 transition"
+                class="login-step w-full rounded-2xl border border-stone-300 bg-[#FAF8F5] focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900 transition"
               />
+            </div>
+
+            <div>
+              <label for="wardrobeIdInput" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+                Wardrobe ID / Username *
+              </label>
+              <input
+                type="text"
+                id="wardrobeIdInput"
+                placeholder="e.g., user_id1 or kashish_closet"
+                required
+                class="login-step w-full rounded-2xl border border-stone-300 bg-[#FAF8F5] focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900 transition"
+              />
+              <p class="text-[11px] text-stone-400 mt-1">
+                Tip: Use <code class="text-stone-600 font-semibold">user_id1</code> to view existing sample dresses, or enter your own unique ID.
+              </p>
+            </div>
+
+            <div>
+              <label for="stylePrefInput" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
+                Preferred Style Focus
+              </label>
+              <select
+                id="stylePrefInput"
+                class="login-step w-full rounded-2xl border border-stone-300 bg-[#FAF8F5] focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900 transition"
+              >
+                <option value="All-Rounder Wardrobe">All-Rounder Wardrobe</option>
+                <option value="College & Casual Everyday">College &amp; Casual Everyday</option>
+                <option value="Ethnic, Festive & Wedding">Ethnic, Festive &amp; Wedding</option>
+                <option value="Smart Office & Formal">Smart Office &amp; Formal</option>
+              </select>
             </div>
 
             <button
               type="submit"
-              class="w-full py-3.5 px-5 rounded-2xl bg-stone-900 hover:bg-stone-800 text-[#FAF8F5] font-semibold text-sm tracking-wide shadow-md transition cursor-pointer flex items-center justify-center gap-2"
+              class="w-full mt-2 py-3.5 px-5 rounded-2xl bg-stone-900 hover:bg-stone-800 text-[#FAF8F5] font-semibold text-sm tracking-wide shadow-md transition cursor-pointer"
             >
-              <span>Enter My Wardrobe</span>
-              <span>&rarr;</span>
+              Log In &rarr;
             </button>
           </form>
+        </div>
+      </div>
+    </section>
 
-          <!-- Quick Jump Links -->
-          <div class="pt-4 border-t border-stone-100 space-y-2">
-            <p class="text-[11px] uppercase tracking-wider font-bold text-stone-400">Direct Shortcuts</p>
-            <div class="grid grid-cols-3 gap-2 text-center text-xs font-semibold">
-              <button type="button" onclick="enterStudio('upload.html')" class="py-2 px-2 rounded-xl bg-stone-100 hover:bg-amber-100/70 text-stone-800 transition cursor-pointer">
-                + Upload
-              </button>
-              <button type="button" onclick="enterStudio('wardrobe.html')" class="py-2 px-2 rounded-xl bg-stone-100 hover:bg-amber-100/70 text-stone-800 transition cursor-pointer">
-                Wardrobe
-              </button>
-              <button type="button" onclick="enterStudio('outfit.html')" class="py-2 px-2 rounded-xl bg-stone-100 hover:bg-amber-100/70 text-stone-800 transition cursor-pointer">
-                Outfit Idea
-              </button>
-            </div>
+    <!-- VIEW 2: PERSONALIZED WELCOME PAGE (Shown right after login) -->
+    <section id="welcomeHubView" class="hidden">
+      <div class="rounded-3xl bg-white border border-stone-200/90 shadow-xl shadow-stone-200/50 p-8 sm:p-12 text-center max-w-3xl mx-auto space-y-7">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100/70 border border-amber-300/70 text-xs font-bold uppercase tracking-[0.18em] text-amber-900">
+          Signed In &bull; Wardrobe Ready
+        </div>
+
+        <div class="space-y-3">
+          <h1 class="font-editorial text-5xl sm:text-6xl font-bold text-stone-900 tracking-tight">
+            Welcome, <span id="heroUserName" class="italic text-amber-800">User</span>
+          </h1>
+          <p class="text-sm sm:text-base text-stone-600 max-w-xl mx-auto leading-relaxed">
+            Your personal AI closet is unlocked for Wardrobe ID
+            <span id="heroWardrobeId" class="font-bold text-stone-900 underline decoration-amber-400 underline-offset-4">user_id1</span>
+            (<span id="heroStylePref" class="font-medium text-stone-800">All-Rounder Wardrobe</span>).
+          </p>
+        </div>
+
+        <!-- Primary Bottom Action Buttons -->
+        <div class="pt-4 border-t border-stone-100 space-y-4">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-stone-400">
+            What would you like to do next?
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto">
+            <a
+              href="wardrobe.html"
+              class="py-4 px-6 rounded-2xl bg-stone-900 hover:bg-stone-800 text-[#FAF8F5] font-semibold text-sm shadow-md transition flex items-center justify-center gap-2"
+            >
+              <span>Go to Your Wardrobe</span>
+              <span>&rarr;</span>
+            </a>
+
+            <a
+              href="upload.html"
+              class="py-4 px-6 rounded-2xl bg-amber-100/80 hover:bg-amber-200/80 text-amber-950 border border-amber-300 font-bold text-sm transition flex items-center justify-center gap-2"
+            >
+              <span>+ Add Pictures in Your Wardrobe</span>
+            </a>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-center gap-5 text-xs font-semibold">
+            <a href="outfit.html" class="text-stone-700 hover:text-amber-800 underline underline-offset-4">
+              Or open AI Outfit Idea Stylist &rarr;
+            </a>
+            <button
+              type="button"
+              onclick="logoutUser()"
+              class="text-rose-700 hover:text-rose-900 underline underline-offset-4 cursor-pointer"
+            >
+              Log out / Switch user
+            </button>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   </main>
 
   <footer class="border-t border-stone-200/70 py-5 text-center text-xs text-stone-400">
@@ -132,33 +181,67 @@
   </footer>
 
   <script>
-    const inputEl = document.getElementById("welcomeUsername");
-    const headingEl = document.getElementById("welcomeHeading");
+    const loginView = document.getElementById("loginView");
+    const welcomeHubView = document.getElementById("welcomeHubView");
+    const loginSteps = Array.from(document.querySelectorAll(".login-step"));
 
-    const savedUser = localStorage.getItem("stylesync_user_id");
-    if (savedUser) {
-      inputEl.value = savedUser;
-      headingEl.textContent = "Welcome back, " + savedUser;
-    }
-
-    inputEl.addEventListener("input", function () {
-      const val = inputEl.value.trim();
-      headingEl.textContent = val ? "Welcome, " + val : "Welcome, Stylist";
+    // Keyboard Enter navigation through login fields
+    loginSteps.forEach(function (el, idx) {
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && idx < loginSteps.length - 1) {
+          e.preventDefault();
+          loginSteps[idx + 1].focus();
+        }
+      });
     });
 
-    function enterStudio(targetPage) {
-      const val = inputEl.value.trim() || "user_id1";
-      localStorage.setItem("stylesync_user_id", val);
-      window.location.href = targetPage;
+    function showWelcomeHub(displayName, wardrobeId, stylePref) {
+      document.getElementById("heroUserName").textContent = displayName;
+      document.getElementById("heroWardrobeId").textContent = wardrobeId;
+      document.getElementById("heroStylePref").textContent = stylePref || "All-Rounder Wardrobe";
+
+      loginView.classList.add("hidden");
+      welcomeHubView.classList.remove("hidden");
     }
 
-    document.getElementById("welcomeForm").addEventListener("submit", function (e) {
+    function logoutUser() {
+      localStorage.removeItem("stylesync_display_name");
+      localStorage.removeItem("stylesync_user_id");
+      localStorage.removeItem("stylesync_style_pref");
+
+      document.getElementById("displayNameInput").value = "";
+      document.getElementById("wardrobeIdInput").value = "";
+      welcomeHubView.classList.add("hidden");
+      loginView.classList.remove("hidden");
+      document.getElementById("displayNameInput").focus();
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      enterStudio("wardrobe.html");
+      const displayName = document.getElementById("displayNameInput").value.trim();
+      const wardrobeId = document.getElementById("wardrobeIdInput").value.trim();
+      const stylePref = document.getElementById("stylePrefInput").value;
+
+      if (!displayName || !wardrobeId) return;
+
+      localStorage.setItem("stylesync_display_name", displayName);
+      localStorage.setItem("stylesync_user_id", wardrobeId);
+      localStorage.setItem("stylesync_style_pref", stylePref);
+
+      showWelcomeHub(displayName, wardrobeId, stylePref);
     });
 
+    // Check if user already logged in
     window.addEventListener("DOMContentLoaded", function () {
-      inputEl.focus();
+      const existingName = localStorage.getItem("stylesync_display_name");
+      const existingId = localStorage.getItem("stylesync_user_id");
+      const existingPref = localStorage.getItem("stylesync_style_pref");
+
+      if (existingName && existingId) {
+        showWelcomeHub(existingName, existingId, existingPref);
+      } else {
+        document.getElementById("displayNameInput").focus();
+      }
     });
   </script>
 </body>
