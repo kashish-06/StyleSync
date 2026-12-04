@@ -3,300 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StyleSync — Upload Studio</title>
+  <title>StyleSync — Add Pictures to Wardrobe</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background-color: #FAF8F5; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top left, #fdf2f8 0%, #faf8f5 45%, #f3e8ff 100%);
+      min-height: 100vh;
+    }
     .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
   </style>
 </head>
-<body class="min-h-screen text-stone-900">
-  <!-- Editorial Navbar -->
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-[#FAF8F5]/90 border-b border-stone-200/80">
+<body class="text-stone-900 selection:bg-rose-200/70">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/80 border-b border-stone-200/80">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
       <a href="index.html" class="flex items-center gap-3">
-        <span class="w-9 h-9 rounded-full bg-stone-900 text-[#FAF8F5] flex items-center justify-center font-editorial italic text-xl font-bold">
+        <span class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-900 via-stone-900 to-amber-800 text-[#FAF8F5] flex items-center justify-center font-editorial italic text-2xl font-bold shadow-sm">
           S
         </span>
         <div>
           <span class="font-editorial text-2xl font-bold tracking-tight text-stone-900">StyleSync</span>
-          <span id="navUserBadge" class="ml-2 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100/80 text-amber-900 border border-amber-300/70">
-            Welcome
+          <span id="navUserBadge" class="ml-2 text-xs font-semibold px-3 py-0.5 rounded-full bg-rose-100/80 text-rose-950 border border-rose-200/90">
+            Welcome, Guest
           </span>
         </div>
       </a>
 
       <nav class="flex items-center gap-1.5 sm:gap-2 text-xs font-semibold">
-        <a href="index.html" class="px-3.5 py-2 rounded-full text-stone-600 hover:bg-stone-200/60 transition">
+        <a href="index.html" class="px-3.5 py-2 rounded-full text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition">
           Home
         </a>
-        <a href="upload.html" class="px-3.5 py-2 rounded-full bg-stone-900 text-[#FAF8F5] shadow-xs">
-          1. Upload
+        <a href="upload.html" class="px-4 py-2 rounded-full bg-stone-900 text-[#FAF8F5] shadow-xs">
+          1. Add Pictures
         </a>
-        <a href="wardrobe.html" class="px-3.5 py-2 rounded-full text-stone-600 hover:bg-stone-200/60 transition">
+        <a href="wardrobe.html" class="px-3.5 py-2 rounded-full text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition">
           2. Wardrobe
         </a>
-        <a href="outfit.html" class="px-3.5 py-2 rounded-full text-stone-600 hover:bg-stone-200/60 transition">
+        <a href="outfit.html" class="px-3.5 py-2 rounded-full text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition">
           3. Outfit Idea
         </a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-10">
+  <main class="max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-11">
+    <!-- Greeting Banner -->
     <div class="mb-7 flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div>
-        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-800 mb-1">Digitize Collection</p>
-        <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-stone-900 tracking-tight">
-          Add a Dress to Your Closet
+        <p id="greetingSub" class="text-xs font-bold uppercase tracking-[0.2em] text-rose-800 mb-1">
+          Welcome, Stylist &bull; Closet Studio
+        </p>
+        <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-stone-900 tracking-tight leading-none">
+          Add Pictures to Your Wardrobe
         </h1>
-        <p class="text-sm text-stone-600 mt-1">
-          Select an image, choose its season and primary occasion, and let AI/ML extract its color palette.
+        <p class="text-sm text-stone-600 mt-2">
+          Upload dress photos to extract color harmony, season tags, and occasion intelligence automatically.
         </p>
       </div>
-      <div class="text-xs text-stone-500 bg-white px-3.5 py-2 rounded-full border border-stone-200">
-        Press <strong>Enter</strong> to step or upload
+      <div class="text-xs font-medium text-stone-600 bg-white/90 px-4 py-2 rounded-full border border-stone-200/90 shadow-2xs">
+        Press <strong class="text-stone-900">Enter</strong> to step or upload
       </div>
     </div>
 
-    <div class="bg-white rounded-3xl shadow-xl shadow-stone-200/50 border border-stone-200/90 overflow-hidden">
+    <!-- Main Studio Card -->
+    <div class="rounded-3xl bg-white/90 backdrop-blur-xs border border-stone-200/90 shadow-xl shadow-rose-950/5 overflow-hidden">
+      <div class="h-1.5 w-full bg-gradient-to-r from-rose-800 via-amber-700 to-purple-900"></div>
+
       <form id="uploadForm" class="p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <!-- Left: File Input + Live Preview -->
+        <!-- Photo Picker & Preview -->
         <div class="lg:col-span-5 flex flex-col space-y-3.5">
-          <label for="clothingFile" class="block text-xs font-bold uppercase tracking-wider text-stone-600">
-            1. Clothing Photo *
-          </label>
-
-          <input
-            type="file"
-            id="clothingFile"
-            accept="image/*"
-            required
-            class="step-input block w-full text-xs sm:text-sm text-stone-700 bg-[#FAF8F5] rounded-2xl border border-stone-300 p-2.5 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-stone-900 file:text-[#FAF8F5] hover:file:bg-stone-800 cursor-pointer"
-          />
-
-          <div class="h-60 rounded-2xl border border-dashed border-stone-300 bg-[#FAF8F5] flex items-center justify-center overflow-hidden">
-            <img
-              id="livePreviewImg"
-              src=""
-              alt="Selected dress preview"
-              class="hidden w-full h-full object-cover"
-            />
-            <span id="previewPlaceholder" class="text-xs font-medium text-stone-400 px-5 text-center">
-              Your dress preview will appear here once selected
-            </span>
-          </div>
-        </div>
-
-        <!-- Right: Metadata -->
-        <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
-          <div class="space-y-5">
-            <div>
-              <label for="userId" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
-                2. Wardrobe Owner / User ID
-              </label>
-              <input
-                type="text"
-                id="userId"
-                value="user_id1"
-                required
-                class="step-input w-full rounded-2xl border border-stone-300 bg-[#FAF8F5] focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900"
-              />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="clothingSeason" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
-                  3. Season
-                </label>
-                <select
-                  id="clothingSeason"
-                  class="step-input w-full rounded-2xl border border-stone-300 bg-[#FAF8F5] focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900"
-                >
-                  <option value="Summer Wear">Summer Wear</option>
-                  <option value="Winter Wear">Winter Wear</option>
-                  <option value="Monsoon Wear">Monsoon Wear</option>
-                  <option value="Spring / Autumn">Spring / Autumn</option>
-                  <option value="All Seasons">All Seasons</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="clothingOccasion" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
-                  4. Primary Occasion
-                </label>
-                <select
-                  id="clothingOccasion"
-                  class="step-input w-full rounded-2xl border border-stone-300 bg-[#FAF8F5] focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900"
-                >
-                  <option value="Casual">Casual</option>
-                  <option value="College">College</option>
-                  <option value="Office">Office</option>
-                  <option value="Party">Party</option>
-                  <option value="Wedding">Wedding</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div class="space-y-3 pt-2">
-            <button
-              type="submit"
-              id="uploadBtn"
-              class="w-full py-3.5 px-6 rounded-2xl font-semibold text-sm tracking-wide text-[#FAF8F5] bg-stone-900 hover:bg-stone-800 shadow-md transition cursor-pointer"
-            >
-              Save &amp; Run AI/ML Color Analysis
-            </button>
-
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold pt-1 text-stone-600">
-              <a href="wardrobe.html" class="hover:text-stone-900 underline underline-offset-4">
-                Browse Digital Wardrobe &rarr;
-              </a>
-              <a href="outfit.html" class="hover:text-amber-800 underline underline-offset-4">
-                Generate Outfit Idea &rarr;
-              </a>
-            </div>
-          </div>
-        </div>
-      </form>
-
-      <div id="uploadResult" class="px-6 sm:px-9 pb-8"></div>
-    </div>
-  </main>
-
-  <script>
-    const API_URL = "https://stylesync-backend-zsrg.onrender.com";
-
-    const savedUser = localStorage.getItem("stylesync_user_id");
-    if (savedUser) {
-      document.getElementById("userId").value = savedUser;
-      document.getElementById("navUserBadge").textContent = "Welcome, " + savedUser;
-    }
-
-    const form = document.getElementById("uploadForm");
-    const steps = Array.from(document.querySelectorAll(".step-input"));
-    const fileInputEl = document.getElementById("clothingFile");
-    const previewImg = document.getElementById("livePreviewImg");
-    const previewPlaceholder = document.getElementById("previewPlaceholder");
-
-    fileInputEl.addEventListener("change", function () {
-      const f = fileInputEl.files && fileInputEl.files[0];
-      if (f) {
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          previewImg.src = ev.target.result;
-          previewImg.classList.remove("hidden");
-          previewPlaceholder.classList.add("hidden");
-        };
-        reader.readAsDataURL(f);
-      } else {
-        previewImg.src = "";
-        previewImg.classList.add("hidden");
-        previewPlaceholder.classList.remove("hidden");
-      }
-    });
-
-    steps.forEach(function (el, idx) {
-      el.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") {
-          const hasFile = fileInputEl.files && fileInputEl.files.length > 0;
-          if (el === fileInputEl && hasFile) {
-            e.preventDefault();
-            form.requestSubmit();
-            return;
-          }
-          if (el !== fileInputEl && idx < steps.length - 1) {
-            e.preventDefault();
-            steps[idx + 1].focus();
-          } else if (hasFile) {
-            e.preventDefault();
-            form.requestSubmit();
-          }
-        }
-      });
-    });
-
-    form.addEventListener("submit", async function (e) {
-      e.preventDefault();
-
-      const userId = document.getElementById("userId").value.trim();
-      const season = document.getElementById("clothingSeason").value;
-      const occasion = document.getElementById("clothingOccasion").value;
-      const fileInput = fileInputEl.files && fileInputEl.files[0];
-      const resultDiv = document.getElementById("uploadResult");
-      const btn = document.getElementById("uploadBtn");
-
-      if (!fileInput) {
-        fileInputEl.click();
-        return;
-      }
-
-      localStorage.setItem("stylesync_user_id", userId);
-      document.getElementById("navUserBadge").textContent = "Welcome, " + userId;
-
-      const formData = new FormData();
-      formData.append("user_id", userId);
-      formData.append("season", season);
-      formData.append("occasion", occasion);
-      formData.append("file", fileInput);
-
-      btn.disabled = true;
-      btn.textContent = "Analyzing Palette & Saving...";
-      resultDiv.innerHTML =
-        '<div class="p-4 rounded-2xl bg-[#FAF8F5] border border-stone-200 text-stone-700 text-sm font-medium">Running K-Means color extraction and saving dress...</div>';
-
-      try {
-        const res = await fetch(API_URL + "/api/upload-clothing", {
-          method: "POST",
-          body: formData
-        });
-        const data = await res.json();
-
-        if (!res.ok) {
-          throw new Error(data.detail || "Upload failed.");
-        }
-
-        const item = data.item || {};
-        const ai = item.ai_tags || {};
-        const colors = (ai.dominant_colors || []).join(", ") || "N/A";
-        const occs = (ai.inferred_occasions || []).join(", ") || occasion;
-        const swatches = (ai.palette_hex || [])
-          .map(function (hex) {
-            return '<span class="inline-block w-5 h-5 rounded-full ring-2 ring-white border border-stone-300" style="background:' + hex + '" title="' + hex + '"></span>';
-          })
-          .join(" ");
-
-        const imgHtml = item.image_url
-          ? '<img src="' + item.image_url + '" alt="' + (item.filename || "Clothing") + '" class="w-24 h-24 object-cover rounded-2xl border border-stone-200 shrink-0" />'
-          : "";
-
-        resultDiv.innerHTML =
-          '<div class="p-5 rounded-2xl bg-[#FAF8F5] border border-amber-300/80 text-stone-800 flex flex-col sm:flex-row gap-4 items-start">' +
-            imgHtml +
-            '<div class="space-y-1.5 text-sm flex-1">' +
-              '<div class="flex flex-wrap items-center justify-between gap-2">' +
-                '<p class="font-bold text-stone-900">Added to Closet: ' + (item.filename || fileInput.name) + '</p>' +
-                '<span class="text-xs font-semibold px-3 py-0.5 rounded-full bg-amber-100 text-amber-900">' + (ai.garment_type || "Outfit") + '</span>' +
-              '</div>' +
-              '<p class="text-xs text-stone-600"><strong>Tone:</strong> ' + (ai.color_tone || "Neutral") + ' &bull; <strong>Colors:</strong> ' + colors + '</p>' +
-              '<p class="text-xs text-stone-600"><strong>Occasions:</strong> ' + occs + '</p>' +
-              '<div class="pt-1 flex items-center gap-2">' + swatches + '</div>' +
-            '</div>' +
-          '</div>';
-
-        fileInputEl.value = "";
-        previewImg.src = "";
-        previewImg.classList.add("hidden");
-        previewPlaceholder.classList.remove("hidden");
-      } catch (err) {
-        resultDiv.innerHTML =
-          '<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-semibold">Upload failed: ' + err.message + '</div>';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Save & Run AI/ML Color Analysis";
-      }
-    });
-  </script>
-</body>
-</html>
+          <label for="clothingFile" class="block text-xs font-bold uppercase tracking-wider text
