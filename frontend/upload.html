@@ -50,7 +50,6 @@
   </header>
 
   <main class="max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-10">
-    <!-- Top Title & Quick Name/Gender Sync -->
     <div class="mb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
       <div>
         <h1 id="pageTitle" class="font-editorial text-4xl sm:text-5xl font-bold tracking-tight leading-none">
@@ -132,7 +131,7 @@
 
               <div>
                 <label for="clothingOccasion" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">
-                  4. Primary Occasion
+                  4. Primary Occasion (used if no boxes checked)
                 </label>
                 <select id="clothingOccasion" class="step-input w-full rounded-2xl border border-stone-300 bg-stone-50 focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900">
                   <option value="Casual">Casual</option>
@@ -146,26 +145,26 @@
 
             <div>
               <span class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-2">
-                5. Or Select Multiple Occasions for This Outfit
+                5. Select Multiple Occasions for This Outfit
               </span>
               <div id="multiOccasionBox" class="flex flex-wrap gap-2">
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-stone-300 bg-stone-50 text-xs font-semibold text-stone-800 cursor-pointer hover:bg-stone-100">
+                <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-stone-300 bg-stone-50 text-xs font-semibold text-stone-800 cursor-pointer hover:bg-stone-100">
                   <input type="checkbox" value="Casual" class="occ-checkbox accent-stone-900" />
                   <span>Casual</span>
                 </label>
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-stone-300 bg-stone-50 text-xs font-semibold text-stone-800 cursor-pointer hover:bg-stone-100">
+                <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-stone-300 bg-stone-50 text-xs font-semibold text-stone-800 cursor-pointer hover:bg-stone-100">
                   <input type="checkbox" value="College" class="occ-checkbox accent-stone-900" />
                   <span>College</span>
                 </label>
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-stone-300 bg-stone-50 text-xs font-semibold text-stone-800 cursor-pointer hover:bg-stone-100">
+                <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-stone-300 bg-stone-50 text-xs font-semibold text-stone-800 cursor-pointer hover:bg-stone-100">
                   <input type="checkbox" value="Office" class="occ-checkbox accent-stone-900" />
                   <span>Office</span>
                 </label>
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-stone-300 bg-stone-50 text-xs font-semibold text-stone-800 cursor-pointer hover:bg-stone-100">
+                <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-stone-300 bg-stone-50 text-xs font-semibold text-stone-800 cursor-pointer hover:bg-stone-100">
                   <input type="checkbox" value="Party" class="occ-checkbox accent-stone-900" />
                   <span>Party</span>
                 </label>
-                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-stone-300 bg-stone-50 text-xs font-semibold text-stone-800 cursor-pointer hover:bg-stone-100">
+                <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-stone-300 bg-stone-50 text-xs font-semibold text-stone-800 cursor-pointer hover:bg-stone-100">
                   <input type="checkbox" value="Wedding" class="occ-checkbox accent-stone-900" />
                   <span>Wedding</span>
                 </label>
@@ -319,9 +318,14 @@
       const userId = (userIdEl.value || "user_id1").trim();
       const season = document.getElementById("clothingSeason").value;
       const occasion = document.getElementById("clothingOccasion").value;
-      const checkedOccs = Array.from(document.querySelectorAll(".occ-checkbox:checked")).map(function (cb) {
-        return cb.value;
+
+      const checkedOccs = [];
+      document.querySelectorAll("#multiOccasionBox input[type='checkbox']:checked").forEach(function (cb) {
+        if (cb.value && checkedOccs.indexOf(cb.value) === -1) {
+          checkedOccs.push(cb.value);
+        }
       });
+
       const occasionsPayload = checkedOccs.length > 0 ? checkedOccs.join(",") : occasion;
       const primaryOccPayload = checkedOccs.length > 0 ? checkedOccs[0] : occasion;
 
@@ -345,7 +349,7 @@
 
       btn.disabled = true;
       btn.textContent = "Uploading...";
-      resultDiv.innerHTML = '<div class="p-4 rounded-2xl bg-stone-100 text-stone-700 text-xs font-semibold">Uploading and analyzing picture...</div>';
+      resultDiv.innerHTML = '<div class="p-4 rounded-2xl bg-stone-100 text-stone-700 text-xs font-semibold">Uploading and saving occasions (' + occasionsPayload + ')...</div>';
 
       try {
         const res = await fetch(API_URL + "/api/upload-clothing", {
@@ -363,7 +367,11 @@
         const item = data.item || {};
         const ai = item.ai_tags || {};
         const colors = (ai.dominant_colors || []).join(", ") || "N/A";
-        const occs = (ai.inferred_occasions || []).join(", ") || occasionsPayload;
+        const savedOccList = (item.occasions && item.occasions.length > 0)
+          ? item.occasions
+          : (ai.inferred_occasions && ai.inferred_occasions.length > 0 ? ai.inferred_occasions : checkedOccs.length > 0 ? checkedOccs : [occasion]);
+        const occsDisplay = savedOccList.join(", ");
+
         const imgHtml = item.image_url
           ? '<img src="' + item.image_url + '" alt="' + (item.filename || "Clothing") + '" class="w-24 h-24 object-cover rounded-2xl border border-stone-200 shrink-0" />'
           : "";
@@ -374,7 +382,7 @@
             '<div class="space-y-1 text-xs sm:text-sm flex-1">' +
               '<p class="font-bold text-stone-900">Saved: ' + (item.filename || fileInput.name) + '</p>' +
               '<p class="text-xs text-stone-600"><strong>Type:</strong> ' + (ai.garment_type || "Outfit") + ' &bull; <strong>Colors:</strong> ' + colors + '</p>' +
-              '<p class="text-xs text-stone-600"><strong>Occasions:</strong> ' + occs + '</p>' +
+              '<p class="text-xs text-stone-700"><strong>Saved Occasions:</strong> ' + occsDisplay + '</p>' +
             '</div>' +
           '</div>';
 
@@ -382,7 +390,7 @@
         previewImg.src = "";
         previewImg.classList.add("hidden");
         previewPlaceholder.classList.remove("hidden");
-        document.querySelectorAll(".occ-checkbox").forEach(function (cb) {
+        document.querySelectorAll("#multiOccasionBox input[type='checkbox']").forEach(function (cb) {
           cb.checked = false;
         });
       } catch (err) {
