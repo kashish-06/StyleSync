@@ -62,22 +62,22 @@
   </style>
 </head>
 <body class="min-h-screen mode-neutral">
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 border-b border-stone-200/80 transition-colors duration-300">
+  <header id="siteHeader" class="sticky top-0 z-30 backdrop-blur-md bg-white/90 border-b border-stone-200/80 transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
       <a href="index.html" class="flex items-center gap-3 group">
         <span id="brandMark" class="w-9 h-9 rounded-full bg-stone-800 text-white flex items-center justify-center font-editorial italic text-xl font-bold transition-transform duration-300 group-hover:scale-105">S</span>
         <div>
-          <span class="font-editorial text-2xl font-bold tracking-tight text-stone-900">StyleSync</span>
+          <span id="brandTitle" class="font-editorial text-2xl font-bold tracking-tight text-stone-900">StyleSync</span>
           <span id="navUserBadge" class="ml-2 text-xs font-semibold px-3 py-0.5 rounded-full bg-stone-100 text-stone-800 border border-stone-200">
             Welcome, User
           </span>
         </div>
       </a>
 
-      <nav class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
-        <a href="index.html" class="px-3.5 py-2 rounded-full opacity-80 hover:opacity-100 transition">Home</a>
-        <a href="upload.html" class="px-3.5 py-2 rounded-full opacity-80 hover:opacity-100 transition">1. Add Pictures</a>
-        <a href="wardrobe.html" class="px-3.5 py-2 rounded-full opacity-80 hover:opacity-100 transition">2. Wardrobe</a>
+      <nav id="topNav" class="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-stone-700">
+        <a href="index.html" class="px-3.5 py-2 rounded-full hover:bg-stone-200/70 transition">Home</a>
+        <a href="upload.html" class="px-3.5 py-2 rounded-full hover:bg-stone-200/70 transition">1. Add Pictures</a>
+        <a href="wardrobe.html" class="px-3.5 py-2 rounded-full hover:bg-stone-200/70 transition">2. Wardrobe</a>
         <a href="outfit.html" id="navOutfitActive" class="px-4 py-2 rounded-full bg-stone-900 text-white">3. Outfit Idea</a>
       </nav>
     </div>
@@ -118,7 +118,7 @@
       <div id="outfitProcessingBubble" class="hidden mb-6 rounded-2xl bg-stone-50 border border-stone-200 px-5 py-4 flex items-center gap-3.5">
         <div id="outfitToySlot" class="toy-bob shrink-0"></div>
         <div class="rounded-2xl rounded-bl-xs bg-white border border-stone-200 px-4 py-2.5 text-xs sm:text-sm font-semibold text-stone-800 flex items-center gap-2.5 shadow-2xs">
-          <span>Just a minute, it is providing your best outfit...</span>
+          <span>Wait a minute, it's analyzing &amp; processing your outfit...</span>
           <span class="inline-flex items-center gap-1">
             <span class="w-1.5 h-1.5 rounded-full bg-stone-600 dot-1"></span>
             <span class="w-1.5 h-1.5 rounded-full bg-stone-600 dot-2"></span>
@@ -237,6 +237,23 @@
       const isFemale = savedGender === "female";
       document.body.classList.remove("mode-neutral", "mode-female", "mode-male");
       document.body.classList.add(isFemale ? "mode-female" : "mode-male");
+      const siteHeader = document.getElementById("siteHeader");
+      const brandTitle = document.getElementById("brandTitle");
+      const topNav = document.getElementById("topNav");
+      const badge = document.getElementById("navUserBadge");
+
+      if (isFemale) {
+        siteHeader.className = "sticky top-0 z-30 backdrop-blur-md bg-white/85 border-b border-pink-200/80 transition-colors duration-300";
+        brandTitle.className = "font-editorial text-2xl font-bold tracking-tight text-purple-950";
+        topNav.className = "flex flex-wrap items-center gap-1.5 text-xs font-semibold text-purple-950";
+        badge.className = "ml-2 text-xs font-semibold px-3 py-0.5 rounded-full bg-pink-100 text-purple-950 border border-pink-200";
+      } else {
+        siteHeader.className = "sticky top-0 z-30 backdrop-blur-md bg-zinc-950/90 border-b border-zinc-800 transition-colors duration-300";
+        brandTitle.className = "font-editorial text-2xl font-bold tracking-tight text-zinc-100";
+        topNav.className = "flex flex-wrap items-center gap-1.5 text-xs font-semibold text-zinc-200";
+        badge.className = "ml-2 text-xs font-semibold px-3 py-0.5 rounded-full bg-zinc-900 text-amber-400 border border-amber-500/30";
+      }
+
       document.getElementById("brandMark").className = isFemale
         ? "w-9 h-9 rounded-full bg-rose-400 text-white flex items-center justify-center font-editorial italic text-xl font-bold transition-transform duration-300 group-hover:scale-105"
         : "w-9 h-9 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center font-editorial italic text-xl font-bold transition-transform duration-300 group-hover:scale-105";
@@ -295,7 +312,7 @@
 
       closeSeasonPopup();
       cardsEl.innerHTML = "";
-      box.textContent = "Just a minute, it is providing your best outfit...";
+      box.textContent = "Wait a minute, it's analyzing & processing your outfit...";
       bubble.classList.remove("hidden");
 
       try {
