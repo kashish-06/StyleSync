@@ -51,7 +51,7 @@
   </style>
 </head>
 <body class="min-h-screen mode-neutral">
-  <header id="siteHeader" class="sticky top-0 z-30 backdrop-blur-md bg-white/85 border-b border-stone-200/80 transition-colors duration-300">
+  <header id="siteHeader" class="sticky top-0 z-30 backdrop-blur-md bg-white/90 border-b border-stone-200/80 transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
       <a href="index.html" class="flex items-center gap-3 group">
         <span id="brandMark" class="w-9 h-9 rounded-full bg-stone-800 text-white flex items-center justify-center font-editorial italic text-xl font-bold transition-transform duration-300 group-hover:scale-105">S</span>
@@ -63,11 +63,11 @@
         </div>
       </a>
 
-      <nav class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
-        <a href="index.html" class="px-3.5 py-2 rounded-full opacity-80 hover:opacity-100 transition">Home</a>
+      <nav id="topNav" class="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-stone-700">
+        <a href="index.html" class="px-3.5 py-2 rounded-full hover:bg-stone-200/70 transition">Home</a>
         <a href="upload.html" id="navUploadActive" class="px-4 py-2 rounded-full bg-stone-900 text-white">1. Add Pictures</a>
-        <a href="wardrobe.html" class="px-3.5 py-2 rounded-full opacity-80 hover:opacity-100 transition">2. Wardrobe</a>
-        <a href="outfit.html" class="px-3.5 py-2 rounded-full opacity-80 hover:opacity-100 transition">3. Outfit Idea</a>
+        <a href="wardrobe.html" class="px-3.5 py-2 rounded-full hover:bg-stone-200/70 transition">2. Wardrobe</a>
+        <a href="outfit.html" class="px-3.5 py-2 rounded-full hover:bg-stone-200/70 transition">3. Outfit Idea</a>
       </nav>
     </div>
   </header>
@@ -225,6 +225,9 @@
     const userIdEl = document.getElementById("userId");
 
     function applyTheme(gender) {
+      const siteHeader = document.getElementById("siteHeader");
+      const brandTitle = document.getElementById("brandTitle");
+      const topNav = document.getElementById("topNav");
       const brandMark = document.getElementById("brandMark");
       const navActive = document.getElementById("navUploadActive");
       const uploadBtn = document.getElementById("uploadBtn");
@@ -235,6 +238,9 @@
 
       if (gender === "female") {
         document.body.classList.add("mode-female");
+        siteHeader.className = "sticky top-0 z-30 backdrop-blur-md bg-white/85 border-b border-pink-200/80 transition-colors duration-300";
+        brandTitle.className = "font-editorial text-2xl font-bold tracking-tight text-purple-950";
+        topNav.className = "flex flex-wrap items-center gap-1.5 text-xs font-semibold text-purple-950";
         brandMark.className = "w-9 h-9 rounded-full bg-rose-400 text-white flex items-center justify-center font-editorial italic text-xl font-bold shadow-xs transition-transform duration-300 group-hover:scale-105";
         navActive.className = "px-4 py-2 rounded-full bg-rose-400 text-white shadow-xs";
         uploadBtn.className = "anim-btn w-full py-3.5 px-6 rounded-2xl font-bold text-sm tracking-wide text-white bg-gradient-to-r from-rose-400 to-purple-400 hover:from-rose-500 hover:to-purple-500 shadow-md cursor-pointer";
@@ -243,6 +249,9 @@
         previewBox.className = "h-60 rounded-2xl border border-dashed border-pink-300 bg-pink-50/50 flex items-center justify-center overflow-hidden transition-colors duration-300";
       } else if (gender === "male") {
         document.body.classList.add("mode-male");
+        siteHeader.className = "sticky top-0 z-30 backdrop-blur-md bg-zinc-950/90 border-b border-zinc-800 transition-colors duration-300";
+        brandTitle.className = "font-editorial text-2xl font-bold tracking-tight text-zinc-100";
+        topNav.className = "flex flex-wrap items-center gap-1.5 text-xs font-semibold text-zinc-200";
         brandMark.className = "w-9 h-9 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center font-editorial italic text-xl font-bold shadow-xs transition-transform duration-300 group-hover:scale-105";
         navActive.className = "px-4 py-2 rounded-full bg-amber-500 text-zinc-950 shadow-xs";
         uploadBtn.className = "anim-btn w-full py-3.5 px-6 rounded-2xl font-bold text-sm tracking-wide text-zinc-950 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 shadow-md cursor-pointer";
@@ -251,6 +260,9 @@
         previewBox.className = "h-60 rounded-2xl border border-dashed border-zinc-700 bg-zinc-950/60 flex items-center justify-center overflow-hidden transition-colors duration-300";
       } else {
         document.body.classList.add("mode-neutral");
+        siteHeader.className = "sticky top-0 z-30 backdrop-blur-md bg-white/90 border-b border-stone-200/80 transition-colors duration-300";
+        brandTitle.className = "font-editorial text-2xl font-bold tracking-tight text-stone-900";
+        topNav.className = "flex flex-wrap items-center gap-1.5 text-xs font-semibold text-stone-700";
         brandMark.className = "w-9 h-9 rounded-full bg-stone-800 text-white flex items-center justify-center font-editorial italic text-xl font-bold transition-transform duration-300 group-hover:scale-105";
         navActive.className = "px-4 py-2 rounded-full bg-stone-900 text-white";
         uploadBtn.className = "anim-btn w-full py-3.5 px-6 rounded-2xl font-bold text-sm tracking-wide text-white bg-stone-900 hover:bg-stone-800 shadow-md cursor-pointer";
