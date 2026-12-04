@@ -143,7 +143,6 @@ def analyze_clothing_image(
         k in lower_name for k in ["party", "club", "cocktail", "festive", "ethnic"]
     )
 
-    # Garment type respects user's chosen occasion first, then filename hints
     if chosen_occ == "Wedding" or is_wedding_hint:
         garment_type = "Wedding / Bridal Wear"
         occasions = ["Wedding"]
@@ -172,95 +171,84 @@ def analyze_clothing_image(
     return tags, image_data_uri
 
 
+def season_matches(item_season: str, req_season: str, filename_lower: str) -> bool:
+    s_req = (req_season or "").strip().lower()
+    if s_req in ("", "all", "all seasons"):
+        return True
+
+    s_item = (item_season or "").strip().lower()
+    if "all seasons" in s_item:
+        return True
+
+    # Explicit season keywords in requested season
+    if "winter" in s_req:
+        if "summer" in s_item and "winter" not in s_item:
+            return False
+        if "summer" in filename_lower and "winter" not in filename_lower:
+            return False
+        return "winter" in s_item or "winter" in filename_lower
+
+    if "summer" in s_req:
+        if "winter" in s_item and "summer" not in s_item:
+            return False
+        if ("winter" in filename_lower or "coat" in filename_lower or "sweater" in filename_lower) and "summer" not in filename_lower:
+            return False
+        return "summer" in s_item or "summer" in filename_lower
+
+    return s_req in s_item or s_item in s_req
+
+
+def occasion_matches(item: dict, req_occ: str, custom_purpose: str) -> bool:
+    o_req = (req_occ or "").strip().lower()
+    if o_req in ("", "all", "all occasions"):
+        return True
+
+    ai_meta = item.get("ai_tags", {})
+    occasions = [o.strip().lower() for o in ai_meta.get("inferred_occasions", [])]
+    primary_occ = (item.get("occasion") or "").strip().lower()
+    purpose_tokens = set(re.findall(r"[a-z]+", (custom_purpose or "").lower()))
+
+    if primary_occ == o_req or o_req in occasions:
+        return True
+
+    if o_req in purpose_tokens:
+        return True
+
+    return False
+
+
 def score_item_for_context(
     item: dict, season: str, occasion_tag: str, custom_purpose: str
-) -> tuple[float, list[str]]:
-    score = 0.0
+) -> tuple[float, list[str], bool]:
     reasons = []
-
-    item_season = (item.get("season") or "").strip().lower()
-    req_season = (season or "").strip().lower()
     filename_lower = (item.get("filename") or "").lower()
+    item_season = (item.get("season") or "").strip()
 
-    # Check if item is explicitly a winter/summer item by tag or filename
-    is_winter_item = (
-        "winter" in item_season
-        or any(k in filename_lower for k in ["winter", "coat", "jacket", "sweater", "hoodie"])
-    )
-    is_summer_item = (
-        "summer" in item_season
-        or any(k in filename_lower for k in ["summer"])
-    )
+    s_ok = season_matches(item_season, season, filename_lower)
+    o_ok = occasion_matches(item, occasion_tag, custom_purpose)
 
-    if req_season in ("", "all", "all seasons"):
-        score += 2.0
-        reasons.append("matches season filter")
-    elif req_season in item_season or item_season in req_season:
+    score = 0.0
+    if s_ok:
         score += 4.0
         reasons.append(f"matches {season}")
     else:
-        score -= 7.0
+        score -= 10.0
         reasons.append(f"not {season}")
-        return round(score, 2), reasons
 
-    # Extra guard if user asks for Summer Wear and item is winter wear
-    if "summer" in req_season and is_winter_item:
-        score -= 8.0
-        reasons.append("winter outfit excluded from summer wear")
-        return round(score, 2), reasons
+    if o_ok:
+        score += 5.0
+        reasons.append(f"matches {occasion_tag}")
+    else:
+        score -= 10.0
+        reasons.append(f"not {occasion_tag}")
 
-    # Extra guard if user asks for Winter Wear and item is summer-only
-    if "winter" in req_season and is_summer_item and "all" not in item_season:
-        score -= 6.0
-        reasons.append("summer outfit excluded from winter wear")
-        return round(score, 2), reasons
-
-    ai_meta = item.get("ai_tags", {})
-    garment_type = ai_meta.get("garment_type", "Outfit")
-    occasions = [o.strip().lower() for o in ai_meta.get("inferred_occasions", [])]
-    item_primary_occ = (item.get("occasion") or "").strip().lower()
-
-    req_occ = (occasion_tag or "").strip().lower()
-    purpose_clean = f"{req_occ} {custom_purpose}".lower().strip()
-    tokens = set(re.findall(r"[a-z]+", purpose_clean))
-
-    is_wedding_item = (
-        garment_type == "Wedding / Bridal Wear"
-        or item_primary_occ == "wedding"
-        or any(k in filename_lower for k in ["wed", "wedding", "bridal", "lehenga"])
-    )
-
-    if is_wedding_item and req_occ != "wedding":
-        score -= 8.0
-        reasons.append("wedding wear excluded")
-        return round(score, 2), reasons
-
-    # Occasion matching
-    matched_occ = False
-    if req_occ and req_occ != "all":
-        if item_primary_occ == req_occ or req_occ in occasions:
-            score += 5.0
-            reasons.append(f"matches {occasion_tag}")
-            matched_occ = True
-        elif req_occ == "college" and ("casual" in occasions or item_primary_occ == "casual"):
-            # Allow casual wear as a secondary backup for college only if needed
-            score += 1.5
-            reasons.append("casual fit for college")
-            matched_occ = True
-        else:
-            score -= 5.0
-            reasons.append(f"not tagged for {occasion_tag}")
-
-    if any(tok in occasions for tok in tokens) and not matched_occ:
-        score += 2.0
-        reasons.append("matches purpose description")
-
-    return round(score, 2), reasons
+    exact_match = s_ok and o_ok
+    return round(score, 2), reasons, exact_match
 
 
 @app.get("/")
 async def root():
-    return {"status": "ok", "service": "StyleSync AI/ML Backend", "version": "2.2-strict"}
+    return {"status": "ok", "service": "StyleSync AI/ML Backend", "version": "2.3-exact"}
 
 
 @app.post("/api/upload-clothing")
@@ -305,19 +293,15 @@ async def get_wardrobe(user_id: str, season: Optional[str] = None, occasion: Opt
         raise HTTPException(status_code=500, detail="Database not initialized.")
 
     query = {"user_id": user_id.strip()}
-    if season and season.lower() not in ("all", "all seasons", ""):
-        query["season"] = {"$regex": f"^{season.strip()}$", "$options": "i"}
-
     cursor = wardrobe_collection.find(query).sort("created_at", -1)
     items = []
     async for doc in cursor:
         doc["_id"] = str(doc["_id"])
-        if occasion and occasion.lower() not in ("all", "all occasions", ""):
-            req_o = occasion.strip().lower()
-            occ_list = [o.lower() for o in doc.get("ai_tags", {}).get("inferred_occasions", [])]
-            primary_o = (doc.get("occasion") or "").strip().lower()
-            if req_o not in occ_list and req_o != primary_o:
-                continue
+        filename_lower = (doc.get("filename") or "").lower()
+        if season and not season_matches(doc.get("season", ""), season, filename_lower):
+            continue
+        if occasion and not occasion_matches(doc, occasion, ""):
+            continue
         items.append(doc)
 
     return {"user_id": user_id, "count": len(items), "items": items}
@@ -354,25 +338,23 @@ async def recommend_outfit(req: OutfitRequest):
             "selected_items": [],
         }
 
-    scored = []
+    exact_matches = []
     for item in all_items:
-        pts, reasons = score_item_for_context(item, req.season, req.occasion, req.custom_purpose)
-        scored.append((pts, reasons, item))
+        pts, reasons, is_exact = score_item_for_context(
+            item, req.season, req.occasion, req.custom_purpose
+        )
+        if is_exact:
+            exact_matches.append((pts, reasons, item))
 
-    scored.sort(key=lambda x: x[0], reverse=True)
+    exact_matches.sort(key=lambda x: x[0], reverse=True)
 
-    # Only include items that genuinely fit (score >= 4.0 when season & occasion are chosen)
-    strong_matches = [entry for entry in scored if entry[0] >= 4.0]
-    if not strong_matches:
-        strong_matches = [entry for entry in scored if entry[0] > 0]
-
-    if not strong_matches:
+    if not exact_matches:
         return {
-            "recommendation": f"No matching outfits found in your wardrobe for {req.season} ({req.occasion}). Add a picture tagged for this season and occasion.",
+            "recommendation": f"No outfits in your wardrobe match both {req.season} and {req.occasion}. Try adding a picture tagged for {req.season} and {req.occasion}.",
             "selected_items": [],
         }
 
-    top_picks = strong_matches[: min(3, len(strong_matches))]
+    top_picks = exact_matches[: min(3, len(exact_matches))]
 
     selected_summary = []
     for pts, reasons, item in top_picks:
