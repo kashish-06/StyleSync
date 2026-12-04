@@ -3,117 +3,127 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StyleSync — AI Outfit Stylist</title>
+  <title>StyleSync — AI Outfit Idea</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background-color: #FAF8F5; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top left, #f3e8ff 0%, #faf8f5 45%, #ffedd5 100%);
+      min-height: 100vh;
+    }
     .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
   </style>
 </head>
-<body class="min-h-screen text-stone-900">
-  <!-- Editorial Navbar -->
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-[#FAF8F5]/90 border-b border-stone-200/80">
+<body class="text-stone-900 selection:bg-rose-200/70">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/80 border-b border-stone-200/80">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
       <a href="index.html" class="flex items-center gap-3">
-        <span class="w-9 h-9 rounded-full bg-stone-900 text-[#FAF8F5] flex items-center justify-center font-editorial italic text-xl font-bold">
+        <span class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-900 via-stone-900 to-amber-800 text-[#FAF8F5] flex items-center justify-center font-editorial italic text-2xl font-bold shadow-sm">
           S
         </span>
         <div>
           <span class="font-editorial text-2xl font-bold tracking-tight text-stone-900">StyleSync</span>
-          <span id="navUserBadge" class="ml-2 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100/80 text-amber-900 border border-amber-300/70">
-            Welcome
+          <span id="navUserBadge" class="ml-2 text-xs font-semibold px-3 py-0.5 rounded-full bg-rose-100/80 text-rose-950 border border-rose-200/90">
+            Welcome, Guest
           </span>
         </div>
       </a>
 
       <nav class="flex items-center gap-1.5 sm:gap-2 text-xs font-semibold">
-        <a href="index.html" class="px-3.5 py-2 rounded-full text-stone-600 hover:bg-stone-200/60 transition">
+        <a href="index.html" class="px-3.5 py-2 rounded-full text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition">
           Home
         </a>
-        <a href="upload.html" class="px-3.5 py-2 rounded-full text-stone-600 hover:bg-stone-200/60 transition">
-          1. Upload
+        <a href="upload.html" class="px-3.5 py-2 rounded-full text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition">
+          1. Add Pictures
         </a>
-        <a href="wardrobe.html" class="px-3.5 py-2 rounded-full text-stone-600 hover:bg-stone-200/60 transition">
+        <a href="wardrobe.html" class="px-3.5 py-2 rounded-full text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition">
           2. Wardrobe
         </a>
-        <a href="outfit.html" class="px-3.5 py-2 rounded-full bg-stone-900 text-[#FAF8F5] shadow-xs">
+        <a href="outfit.html" class="px-4 py-2 rounded-full bg-stone-900 text-[#FAF8F5] shadow-xs">
           3. Outfit Idea
         </a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-10">
-    <div class="bg-white rounded-3xl shadow-xl shadow-stone-200/50 border border-stone-200/90 p-6 sm:p-9">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-        <div>
-          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-800 mb-1">Personal AI Stylist</p>
-          <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-stone-900 tracking-tight">
-            Curated Outfit Lookbook
-          </h1>
-          <p class="text-sm text-stone-600 mt-1">
-            Select your season in the popup and tell us the event (casual, wedding, party, college, office, etc.).
-          </p>
+  <main class="max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-11">
+    <div class="rounded-3xl bg-white/90 backdrop-blur-xs border border-stone-200/90 shadow-xl shadow-rose-950/5 overflow-hidden">
+      <div class="h-1.5 w-full bg-gradient-to-r from-purple-900 via-rose-800 to-amber-700"></div>
+
+      <div class="p-6 sm:p-9">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <p id="outfitGreeting" class="text-xs font-bold uppercase tracking-[0.2em] text-rose-800 mb-1">
+              Welcome, Stylist &bull; AI Outfit Studio
+            </p>
+            <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-stone-900 tracking-tight leading-none">
+              Curated Outfit Idea
+            </h1>
+            <p class="text-sm text-stone-600 mt-2">
+              Open the popup to pick a season and describe where you are wearing the outfit (casual, wedding, party, college, office, etc.).
+            </p>
+          </div>
+          <button
+            type="button"
+            id="openPopupBtn"
+            onclick="openSeasonPopup()"
+            class="px-6 py-3.5 rounded-full font-semibold text-xs sm:text-sm tracking-wide text-[#FAF8F5] bg-gradient-to-r from-rose-950 via-stone-900 to-purple-950 hover:opacity-95 shadow-md transition cursor-pointer shrink-0"
+          >
+            Select Season &amp; Occasion
+          </button>
         </div>
-        <button
-          type="button"
-          id="openPopupBtn"
-          onclick="openSeasonPopup()"
-          class="px-6 py-3.5 rounded-full font-semibold text-xs sm:text-sm tracking-wide text-[#FAF8F5] bg-stone-900 hover:bg-stone-800 shadow-md transition cursor-pointer shrink-0"
+
+        <!-- Context Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-7 bg-[#FAF8F5] border border-stone-200/90 rounded-2xl p-4">
+          <div>
+            <label for="outfitUserId" class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">
+              Wardrobe ID (Enter opens popup)
+            </label>
+            <input
+              type="text"
+              id="outfitUserId"
+              value="user_id1"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();openSeasonPopup();}"
+              class="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-rose-900"
+            />
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">Selected Season</span>
+            <span id="selectedSeasonDisplay" class="mt-1.5 inline-block text-sm font-bold text-stone-900">
+              Summer Wear
+            </span>
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">Occasion &amp; Purpose</span>
+            <span id="selectedOccasionDisplay" class="mt-1.5 inline-block text-sm font-bold text-rose-900">
+              College
+            </span>
+          </div>
+        </div>
+
+        <!-- Recommended Photo Cards -->
+        <div id="recommendationCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-6"></div>
+
+        <!-- Stylist Notes -->
+        <div
+          id="recommendationBox"
+          class="rounded-2xl border border-stone-200/90 bg-[#FAF8F5] p-6 text-sm text-stone-700 whitespace-pre-line leading-relaxed"
         >
-          Choose Season &amp; Occasion
-        </button>
-      </div>
-
-      <!-- Active Selection Bar -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-7 bg-[#FAF8F5] border border-stone-200 rounded-2xl p-4">
-        <div>
-          <label for="outfitUserId" class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">
-            Wardrobe ID (Enter opens popup)
-          </label>
-          <input
-            type="text"
-            id="outfitUserId"
-            value="user_id1"
-            onkeydown="if(event.key==='Enter'){event.preventDefault();openSeasonPopup();}"
-            class="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-900"
-          />
+          Click "Select Season &amp; Occasion" (or press Enter) to choose your season and describe your event.
         </div>
-        <div>
-          <span class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">Season</span>
-          <span id="selectedSeasonDisplay" class="mt-1.5 inline-block text-sm font-bold text-stone-900">
-            Summer Wear
-          </span>
-        </div>
-        <div>
-          <span class="block text-[11px] font-bold uppercase tracking-wider text-stone-500">Occasion &amp; Purpose</span>
-          <span id="selectedOccasionDisplay" class="mt-1.5 inline-block text-sm font-bold text-amber-800">
-            College
-          </span>
-        </div>
-      </div>
-
-      <!-- Visual Outfit Cards -->
-      <div id="recommendationCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-6"></div>
-
-      <!-- Stylist Notes -->
-      <div
-        id="recommendationBox"
-        class="rounded-2xl border border-stone-200 bg-[#FAF8F5] p-6 text-sm text-stone-700 whitespace-pre-line leading-relaxed"
-      >
-        Click "Choose Season &amp; Occasion" (or press Enter) to select your season and describe your event.
       </div>
     </div>
   </main>
 
-  <!-- Season & Purpose Modal Popup -->
+  <!-- Season & Occasion Modal Popup -->
   <div id="seasonModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 backdrop-blur-xs p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-stone-200 space-y-5">
       <div class="flex items-center justify-between border-b border-stone-100 pb-3.5">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-800">Stylist Brief</span>
-          <h2 class="font-editorial text-2xl font-bold text-stone-900">Select Season &amp; Purpose</h2>
+          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-rose-800">Personal Brief</span>
+          <h2 class="font-editorial text-2xl font-bold text-stone-900">Season &amp; Occasion Popup</h2>
         </div>
         <button
           onclick="closeSeasonPopup()"
@@ -138,7 +148,7 @@
         <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">2. Occasion</label>
         <div class="flex flex-wrap gap-2" id="occasionChips">
           <button type="button" data-occ="Casual" onclick="pickOccasion(this)" class="occ-btn border border-stone-300 bg-white text-stone-700 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer">Casual</button>
-          <button type="button" data-occ="College" onclick="pickOccasion(this)" class="occ-btn border-2 border-amber-700 bg-amber-100/80 text-amber-950 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer">College</button>
+          <button type="button" data-occ="College" onclick="pickOccasion(this)" class="occ-btn border-2 border-rose-800 bg-rose-100/80 text-rose-950 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer">College</button>
           <button type="button" data-occ="Office" onclick="pickOccasion(this)" class="occ-btn border border-stone-300 bg-white text-stone-700 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer">Office</button>
           <button type="button" data-occ="Party" onclick="pickOccasion(this)" class="occ-btn border border-stone-300 bg-white text-stone-700 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer">Party</button>
           <button type="button" data-occ="Wedding" onclick="pickOccasion(this)" class="occ-btn border border-stone-300 bg-white text-stone-700 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer">Wedding</button>
@@ -154,7 +164,7 @@
           id="customPurposeInput"
           placeholder="e.g., Cousin's wedding reception, daily college lectures, office meeting..."
           onkeydown="if(event.key==='Enter'){event.preventDefault();submitOutfitPopup();}"
-          class="w-full rounded-2xl border border-stone-300 bg-[#FAF8F5] focus:bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900"
+          class="w-full rounded-2xl border border-stone-300 bg-[#FAF8F5] focus:bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-rose-900"
         />
       </div>
 
@@ -182,10 +192,14 @@
     let currentSeason = "Summer Wear";
     let currentOccasion = "College";
 
+    const savedDisplayName = localStorage.getItem("stylesync_display_name");
     const savedUser = localStorage.getItem("stylesync_user_id");
+    const friendlyName = savedDisplayName || savedUser || "Guest";
+
+    document.getElementById("navUserBadge").textContent = "Welcome, " + friendlyName;
+    document.getElementById("outfitGreeting").textContent = "Welcome, " + friendlyName + " • AI Outfit Studio";
     if (savedUser) {
       document.getElementById("outfitUserId").value = savedUser;
-      document.getElementById("navUserBadge").textContent = "Welcome, " + savedUser;
     }
 
     function openSeasonPopup() {
@@ -216,7 +230,7 @@
       document.querySelectorAll(".occ-btn").forEach(function (el) {
         el.className = "occ-btn border border-stone-300 bg-white text-stone-700 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer";
       });
-      btn.className = "occ-btn border-2 border-amber-700 bg-amber-100/80 text-amber-950 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer";
+      btn.className = "occ-btn border-2 border-rose-800 bg-rose-100/80 text-rose-950 py-1.5 px-3.5 rounded-full text-xs font-bold cursor-pointer";
     }
 
     async function submitOutfitPopup() {
@@ -226,14 +240,13 @@
       const cardsEl = document.getElementById("recommendationCards");
 
       localStorage.setItem("stylesync_user_id", userId);
-      document.getElementById("navUserBadge").textContent = "Welcome, " + userId;
       document.getElementById("selectedSeasonDisplay").textContent = currentSeason;
       document.getElementById("selectedOccasionDisplay").textContent =
         customPurpose ? currentOccasion + " (" + customPurpose + ")" : currentOccasion;
 
       closeSeasonPopup();
       cardsEl.innerHTML = "";
-      box.textContent = "Matching outfits using AI/ML season, occasion, and color scoring...";
+      box.textContent = "Curating outfits for " + friendlyName + " using AI/ML season, occasion, and color scoring...";
 
       try {
         const res = await fetch(API_URL + "/api/recommend-outfit", {
@@ -259,10 +272,10 @@
             : '<div class="w-full h-56 rounded-2xl mb-3 bg-stone-100 flex items-center justify-center text-xs text-stone-400">Re-upload item to save image</div>';
 
           return (
-            '<div class="rounded-3xl border border-stone-200 bg-[#FAF8F5] p-3.5 shadow-xs hover:shadow-md transition">' +
+            '<div class="rounded-3xl border border-stone-200/90 bg-[#FAF8F5] p-3.5 shadow-xs hover:shadow-md transition">' +
               imgTag +
               '<p class="font-bold text-sm text-stone-900 truncate" title="' + (entry.filename || "Outfit") + '">' + (entry.filename || "Outfit") + '</p>' +
-              '<p class="text-xs font-bold text-amber-800 mt-0.5">' + (entry.garment_type || "Outfit") + ' &bull; Score ' + entry.score + '</p>' +
+              '<p class="text-xs font-bold text-rose-800 mt-0.5">' + (entry.garment_type || "Outfit") + ' &bull; Score ' + entry.score + '</p>' +
               '<p class="text-xs text-stone-600 mt-1"><strong>Colors:</strong> ' + (entry.colors || "N/A") + ' (' + (entry.tone || "Neutral") + ')</p>' +
               '<p class="text-xs font-medium text-stone-700 mt-1">' + (entry.why || "") + '</p>' +
             '</div>'
