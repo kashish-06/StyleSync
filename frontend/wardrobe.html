@@ -7,33 +7,34 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; transition: background 0.3s ease; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
     .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
-    body.vibe-dreamy { background: radial-gradient(circle at top right, #fce7f3 0%, #faf8f5 45%, #f3e8ff 100%); }
-    body.vibe-classy { background: radial-gradient(circle at top right, #0f172a 0%, #1e293b 55%, #090d16 100%); }
+    body.mode-neutral { background: #f5f3ef; color: #1c1917; }
+    body.mode-female { background: radial-gradient(circle at top right, #fdf2f8 0%, #f5f3ff 52%, #fff1f2 100%); color: #3b0764; }
+    body.mode-male { background: radial-gradient(circle at top right, #0f172a 0%, #18181b 58%, #09090b 100%); color: #f4f4f5; }
   </style>
 </head>
-<body class="min-h-screen vibe-dreamy text-stone-900">
+<body class="min-h-screen mode-neutral">
   <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 border-b border-stone-200/80">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
       <a href="index.html" class="flex items-center gap-3">
-        <span class="w-9 h-9 rounded-full bg-stone-900 text-white flex items-center justify-center font-editorial italic text-xl font-bold">S</span>
+        <span id="brandMark" class="w-9 h-9 rounded-full bg-stone-800 text-white flex items-center justify-center font-editorial italic text-xl font-bold">S</span>
         <div>
           <span class="font-editorial text-2xl font-bold tracking-tight text-stone-900">StyleSync</span>
-          <span id="navUserBadge" class="ml-2 text-xs font-semibold px-3 py-0.5 rounded-full bg-pink-100 text-pink-950 border border-pink-200">
-            Welcome, Guest
+          <span id="navUserBadge" class="ml-2 text-xs font-semibold px-3 py-0.5 rounded-full bg-stone-100 text-stone-800 border border-stone-200">
+            Welcome, User
           </span>
         </div>
       </a>
 
       <nav class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
-        <a href="index.html" class="px-3 py-2 rounded-full text-stone-600 hover:bg-stone-100 transition">Home</a>
-        <a href="upload.html" class="px-3 py-2 rounded-full text-stone-600 hover:bg-stone-100 transition">1. Add Pictures</a>
-        <a href="wardrobe.html" id="navWardrobeActive" class="px-3.5 py-2 rounded-full bg-rose-900 text-white">2. Wardrobe</a>
-        <a href="outfit.html" class="px-3 py-2 rounded-full text-stone-600 hover:bg-stone-100 transition">3. Outfit Idea</a>
-        <button type="button" onclick="toggleVibe()" id="vibeToggleBtn" class="ml-1 px-3 py-1.5 rounded-full bg-stone-900 text-amber-300 cursor-pointer">
-          Cool &amp; Classy
-        </button>
+        <a href="index.html" class="px-3.5 py-2 rounded-full opacity-80 hover:opacity-100 transition">Home</a>
+        <a href="upload.html" class="px-3.5 py-2 rounded-full opacity-80 hover:opacity-100 transition">1. Add Pictures</a>
+        <a href="wardrobe.html" id="navWardrobeActive" class="px-4 py-2 rounded-full bg-stone-900 text-white">2. Wardrobe</a>
+        <a href="outfit.html" class="px-3.5 py-2 rounded-full opacity-80 hover:opacity-100 transition">3. Outfit Idea</a>
       </nav>
     </div>
   </header>
@@ -41,17 +42,19 @@
   <main class="max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
       <div>
-        <p id="wardrobeGreeting" class="text-xs font-bold uppercase tracking-[0.2em] text-rose-800 mb-1">Welcome, Guest &bull; Lookbook</p>
-        <h1 id="pageTitle" class="font-editorial text-4xl sm:text-5xl font-bold tracking-tight leading-none text-stone-900">
-          Your Digital Wardrobe
+        <h1 class="font-editorial text-4xl sm:text-5xl font-bold tracking-tight leading-none">
+          Digital Wardrobe
         </h1>
+        <p id="wardrobeSub" class="text-sm opacity-75 mt-2">
+          All saved outfits with season, color, and occasion details.
+        </p>
       </div>
       <div class="flex items-center gap-2.5">
         <a href="upload.html" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white text-stone-900 border border-stone-300 hover:bg-stone-100 transition">
           + Add Pictures
         </a>
-        <button id="refreshBtn" onclick="loadWardrobe()" class="px-5 py-2.5 rounded-full text-xs font-bold bg-rose-900 hover:bg-rose-950 text-white transition cursor-pointer">
-          Refresh Closet
+        <button id="refreshBtn" onclick="loadWardrobe()" class="px-5 py-2.5 rounded-full text-xs font-bold bg-stone-900 hover:bg-stone-800 text-white transition cursor-pointer">
+          Refresh
         </button>
       </div>
     </div>
@@ -85,7 +88,7 @@
       </div>
     </div>
 
-    <div id="wardrobeStatus" class="text-xs font-semibold text-stone-500 mb-4"></div>
+    <div id="wardrobeStatus" class="text-xs font-semibold opacity-75 mb-4"></div>
     <div id="wardrobeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </main>
 
@@ -93,35 +96,26 @@
     const API_URL = "https://stylesync-backend-zsrg.onrender.com";
     const savedDisplayName = localStorage.getItem("stylesync_display_name");
     const savedUser = localStorage.getItem("stylesync_user_id");
-    const friendlyName = savedDisplayName || savedUser || "Guest";
+    const savedGender = localStorage.getItem("stylesync_gender");
+    const friendlyName = savedDisplayName || savedUser || "User";
 
     document.getElementById("navUserBadge").textContent = "Welcome, " + friendlyName;
-    document.getElementById("wardrobeGreeting").textContent = "Welcome, " + friendlyName + " • Lookbook";
     if (savedUser) document.getElementById("filterUserId").value = savedUser;
 
-    function syncVibeUI() {
-      const isClassy = (localStorage.getItem("stylesync_vibe") || "dreamy") === "classy";
-      document.body.classList.toggle("vibe-classy", isClassy);
-      document.body.classList.toggle("vibe-dreamy", !isClassy);
-      document.getElementById("pageTitle").className = isClassy
-        ? "font-editorial text-4xl sm:text-5xl font-bold tracking-tight leading-none text-white"
-        : "font-editorial text-4xl sm:text-5xl font-bold tracking-tight leading-none text-stone-900";
-      document.getElementById("navWardrobeActive").className = isClassy
-        ? "px-3.5 py-2 rounded-full bg-slate-900 text-amber-300"
-        : "px-3.5 py-2 rounded-full bg-rose-900 text-white";
-      document.getElementById("refreshBtn").className = isClassy
-        ? "px-5 py-2.5 rounded-full text-xs font-bold bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-400/40 transition cursor-pointer"
-        : "px-5 py-2.5 rounded-full text-xs font-bold bg-rose-900 hover:bg-rose-950 text-white transition cursor-pointer";
-      document.getElementById("vibeToggleBtn").textContent = isClassy ? "Dreamy Look" : "Cool & Classy";
+    if (savedGender) {
+      const isFemale = savedGender === "female";
+      document.body.classList.remove("mode-neutral", "mode-female", "mode-male");
+      document.body.classList.add(isFemale ? "mode-female" : "mode-male");
+      document.getElementById("brandMark").className = isFemale
+        ? "w-9 h-9 rounded-full bg-rose-400 text-white flex items-center justify-center font-editorial italic text-xl font-bold"
+        : "w-9 h-9 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center font-editorial italic text-xl font-bold";
+      document.getElementById("navWardrobeActive").className = isFemale
+        ? "px-4 py-2 rounded-full bg-rose-400 text-white"
+        : "px-4 py-2 rounded-full bg-amber-500 text-zinc-950";
+      document.getElementById("refreshBtn").className = isFemale
+        ? "px-5 py-2.5 rounded-full text-xs font-bold bg-rose-400 hover:bg-rose-500 text-white transition cursor-pointer"
+        : "px-5 py-2.5 rounded-full text-xs font-bold bg-amber-500 hover:bg-amber-400 text-zinc-950 transition cursor-pointer";
     }
-
-    function toggleVibe() {
-      const next = (localStorage.getItem("stylesync_vibe") || "dreamy") === "dreamy" ? "classy" : "dreamy";
-      localStorage.setItem("stylesync_vibe", next);
-      syncVibeUI();
-    }
-
-    syncVibeUI();
 
     async function loadWardrobe() {
       const userId = (document.getElementById("filterUserId").value || "user_id1").trim();
@@ -131,7 +125,7 @@
       const gridEl = document.getElementById("wardrobeGrid");
 
       localStorage.setItem("stylesync_user_id", userId);
-      statusEl.textContent = "Loading " + friendlyName + "'s wardrobe...";
+      statusEl.textContent = "Loading wardrobe...";
       gridEl.innerHTML = "";
 
       try {
@@ -144,7 +138,7 @@
         if (!res.ok) throw new Error(data.detail || "Failed to load wardrobe.");
 
         const items = data.items || [];
-        statusEl.textContent = "Showing " + items.length + ' item(s) for ' + friendlyName + '.';
+        statusEl.textContent = "Showing " + items.length + " item(s).";
 
         if (items.length === 0) {
           gridEl.innerHTML = '<div class="col-span-full p-10 rounded-3xl bg-white/95 border border-dashed border-stone-300 text-center text-sm text-stone-600">No items found. Go to <a href="upload.html" class="font-bold underline">Add Pictures</a> to upload dresses.</div>';
@@ -172,7 +166,7 @@
                   '<h2 class="font-bold text-sm truncate">' + (item.filename || "Item") + '</h2>' +
                   '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-800">' + (item.season || "") + '</span>' +
                 '</div>' +
-                '<p class="text-xs font-semibold text-rose-800 mt-0.5">' + (ai.garment_type || "Outfit") + '</p>' +
+                '<p class="text-xs font-semibold opacity-75 mt-0.5">' + (ai.garment_type || "Outfit") + '</p>' +
                 '<p class="text-xs text-stone-600 mt-1.5"><strong>Colors:</strong> ' + colors + '</p>' +
                 '<p class="text-xs text-stone-600 mt-0.5"><strong>Occasions:</strong> ' + occasions + '</p>' +
                 '<div class="mt-2.5 flex items-center gap-1.5">' + swatches + '</div>' +
@@ -184,7 +178,7 @@
           );
         }).join("");
       } catch (err) {
-        statusEl.innerHTML = '<span class="text-rose-600 font-bold">Error: ' + err.message + '</span>';
+        statusEl.innerHTML = '<span class="text-rose-500 font-bold">Error: ' + err.message + '</span>';
       }
     }
 
