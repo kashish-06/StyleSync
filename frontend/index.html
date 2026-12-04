@@ -9,34 +9,53 @@
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      transition: background 0.35s ease, color 0.35s ease;
+      transition: background 0.45s ease, color 0.35s ease;
     }
     .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
 
-    /* Neutral pre-login welcome palette */
     body.mode-neutral {
       background: linear-gradient(145deg, #f5f3ef 0%, #ebe7e0 55%, #f2efe9 100%);
       color: #1c1917;
     }
-
-    /* Female post-login look */
     body.mode-female {
       background: radial-gradient(circle at top left, #fdf2f8 0%, #f5f3ff 52%, #fff1f2 100%);
       color: #3b0764;
     }
-
-    /* Male post-login look */
     body.mode-male {
       background: radial-gradient(circle at top left, #0f172a 0%, #18181b 58%, #09090b 100%);
       color: #f4f4f5;
     }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .anim-fade-up { animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-delay-1 { animation-delay: 0.08s; }
+    .anim-delay-2 { animation-delay: 0.16s; }
+    .anim-float { animation: floatSoft 4.5s ease-in-out infinite; }
+    .anim-btn { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease; }
+    .anim-btn:hover { transform: translateY(-2px); }
+    .anim-btn:active { transform: translateY(0px) scale(0.98); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-fade-up, .anim-float, .anim-btn {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen mode-neutral flex flex-col justify-between">
-  <header id="siteHeader" class="w-full border-b border-stone-300/70 bg-[#f5f3ef]/85 backdrop-blur-md sticky top-0 z-30">
+  <header id="siteHeader" class="w-full border-b border-stone-300/70 bg-[#f5f3ef]/85 backdrop-blur-md sticky top-0 z-30 transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3">
-        <span id="brandMark" class="w-9 h-9 rounded-full bg-stone-800 text-[#f5f3ef] flex items-center justify-center font-editorial italic text-xl font-bold shadow-xs">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <span id="brandMark" class="w-9 h-9 rounded-full bg-stone-800 text-[#f5f3ef] flex items-center justify-center font-editorial italic text-xl font-bold shadow-xs transition-transform duration-300 group-hover:scale-105">
           S
         </span>
         <span id="brandTitle" class="font-editorial text-2xl font-bold tracking-tight text-stone-900">
@@ -56,7 +75,7 @@
   <main class="max-w-5xl mx-auto w-full px-5 sm:px-8 py-10 sm:py-14">
     <!-- STEP 1: NEUTRAL WELCOME & LOGIN -->
     <section id="loginView" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-6 space-y-5">
+      <div class="lg:col-span-6 space-y-5 anim-fade-up">
         <h1 class="font-editorial text-5xl sm:text-6xl font-bold leading-[1.06] tracking-tight text-stone-900">
           Welcome, user. <br />
           <span class="italic font-normal text-stone-700">Please log in</span> to continue.
@@ -67,7 +86,7 @@
         </p>
       </div>
 
-      <div class="lg:col-span-6">
+      <div class="lg:col-span-6 anim-fade-up anim-delay-1">
         <div class="rounded-3xl bg-white/90 border border-stone-200/90 shadow-lg shadow-stone-300/30 p-7 sm:p-9 text-stone-900">
           <div class="mb-6">
             <h2 class="font-editorial text-3xl font-bold text-stone-900">Account Details</h2>
@@ -83,7 +102,7 @@
                 id="displayNameInput"
                 placeholder="Enter your name"
                 required
-                class="login-step w-full rounded-2xl border border-stone-300 bg-[#faf9f7] focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-700"
+                class="login-step w-full rounded-2xl border border-stone-300 bg-[#faf9f7] focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-700 transition"
               />
             </div>
 
@@ -96,7 +115,7 @@
                 id="wardrobeIdInput"
                 placeholder="e.g., user_id1"
                 required
-                class="login-step w-full rounded-2xl border border-stone-300 bg-[#faf9f7] focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-700"
+                class="login-step w-full rounded-2xl border border-stone-300 bg-[#faf9f7] focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-700 transition"
               />
             </div>
 
@@ -107,7 +126,7 @@
               <select
                 id="genderInput"
                 required
-                class="login-step w-full rounded-2xl border border-stone-300 bg-[#faf9f7] focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-700"
+                class="login-step w-full rounded-2xl border border-stone-300 bg-[#faf9f7] focus:bg-white px-4 py-3 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-stone-700 transition"
               >
                 <option value="" disabled selected>Select gender</option>
                 <option value="female">Female</option>
@@ -118,7 +137,7 @@
             <button
               type="submit"
               id="loginBtn"
-              class="w-full mt-2 py-3.5 px-5 rounded-2xl bg-stone-800 hover:bg-stone-900 text-[#f5f3ef] font-semibold text-sm tracking-wide shadow-sm transition cursor-pointer"
+              class="anim-btn w-full mt-2 py-3.5 px-5 rounded-2xl bg-stone-800 hover:bg-stone-900 text-[#f5f3ef] font-semibold text-sm tracking-wide shadow-sm cursor-pointer"
             >
               Log In &rarr;
             </button>
@@ -129,8 +148,8 @@
 
     <!-- STEP 2: POST-LOGIN WELCOME <USERNAME> -->
     <section id="welcomeHubView" class="hidden">
-      <div id="hubCard" class="rounded-3xl p-8 sm:p-12 text-center max-w-3xl mx-auto space-y-7 shadow-xl">
-        <div class="space-y-2">
+      <div id="hubCard" class="anim-fade-up rounded-3xl p-8 sm:p-12 text-center max-w-3xl mx-auto space-y-7 shadow-xl">
+        <div class="space-y-2 anim-float">
           <h1 id="welcomeUserTitle" class="font-editorial text-5xl sm:text-6xl font-bold tracking-tight">
             Welcome, <span id="heroUserName" class="italic">User</span>
           </h1>
@@ -144,7 +163,7 @@
             <a
               href="wardrobe.html"
               id="primaryActionBtn"
-              class="py-4 px-6 rounded-2xl font-bold text-sm shadow-md transition flex items-center justify-center gap-2"
+              class="anim-btn py-4 px-6 rounded-2xl font-bold text-sm shadow-md flex items-center justify-center gap-2"
             >
               <span>Go to Your Wardrobe</span>
               <span>&rarr;</span>
@@ -153,20 +172,20 @@
             <a
               href="upload.html"
               id="secondaryActionBtn"
-              class="py-4 px-6 rounded-2xl font-bold text-sm transition flex items-center justify-center gap-2"
+              class="anim-btn py-4 px-6 rounded-2xl font-bold text-sm flex items-center justify-center gap-2"
             >
               <span>Add Pictures in Your Wardrobe</span>
             </a>
           </div>
 
           <div class="pt-2 flex flex-wrap items-center justify-center gap-6 text-xs font-semibold">
-            <a href="outfit.html" class="underline underline-offset-4 opacity-85 hover:opacity-100">
+            <a href="outfit.html" class="underline underline-offset-4 opacity-85 hover:opacity-100 transition">
               Outfit Idea &rarr;
             </a>
             <button
               type="button"
               onclick="logoutUser()"
-              class="underline underline-offset-4 opacity-75 hover:opacity-100 cursor-pointer"
+              class="underline underline-offset-4 opacity-75 hover:opacity-100 transition cursor-pointer"
             >
               Log out
             </button>
@@ -195,21 +214,21 @@
       const secondaryBtn = document.getElementById("secondaryActionBtn");
 
       if (isFemale) {
-        header.className = "w-full border-b border-pink-200/80 bg-white/75 backdrop-blur-md sticky top-0 z-30";
-        brandMark.className = "w-9 h-9 rounded-full bg-rose-400/90 text-white flex items-center justify-center font-editorial italic text-xl font-bold shadow-xs";
+        header.className = "w-full border-b border-pink-200/80 bg-white/75 backdrop-blur-md sticky top-0 z-30 transition-colors duration-300";
+        brandMark.className = "w-9 h-9 rounded-full bg-rose-400/90 text-white flex items-center justify-center font-editorial italic text-xl font-bold shadow-xs transition-transform duration-300 group-hover:scale-105";
         brandTitle.className = "font-editorial text-2xl font-bold tracking-tight text-purple-950";
         topNav.className = "hidden sm:flex items-center gap-6 text-xs uppercase tracking-[0.16em] font-semibold text-purple-900/75";
-        hubCard.className = "rounded-3xl bg-white/85 backdrop-blur-xs border border-pink-200/90 shadow-xl shadow-pink-200/40 p-8 sm:p-12 text-center max-w-3xl mx-auto space-y-7 text-purple-950";
-        primaryBtn.className = "py-4 px-6 rounded-2xl bg-rose-400 hover:bg-rose-500 text-white font-bold text-sm shadow-md shadow-rose-200 transition flex items-center justify-center gap-2";
-        secondaryBtn.className = "py-4 px-6 rounded-2xl bg-purple-100/90 hover:bg-purple-200/80 text-purple-950 border border-purple-200 font-bold text-sm transition flex items-center justify-center gap-2";
+        hubCard.className = "anim-fade-up rounded-3xl bg-white/85 backdrop-blur-xs border border-pink-200/90 shadow-xl shadow-pink-200/40 p-8 sm:p-12 text-center max-w-3xl mx-auto space-y-7 text-purple-950";
+        primaryBtn.className = "anim-btn py-4 px-6 rounded-2xl bg-rose-400 hover:bg-rose-500 text-white font-bold text-sm shadow-md shadow-rose-200 flex items-center justify-center gap-2";
+        secondaryBtn.className = "anim-btn py-4 px-6 rounded-2xl bg-purple-100/90 hover:bg-purple-200/80 text-purple-950 border border-purple-200 font-bold text-sm flex items-center justify-center gap-2";
       } else {
-        header.className = "w-full border-b border-zinc-800 bg-zinc-950/85 backdrop-blur-md sticky top-0 z-30";
-        brandMark.className = "w-9 h-9 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center font-editorial italic text-xl font-bold shadow-xs";
+        header.className = "w-full border-b border-zinc-800 bg-zinc-950/85 backdrop-blur-md sticky top-0 z-30 transition-colors duration-300";
+        brandMark.className = "w-9 h-9 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center font-editorial italic text-xl font-bold shadow-xs transition-transform duration-300 group-hover:scale-105";
         brandTitle.className = "font-editorial text-2xl font-bold tracking-tight text-zinc-100";
         topNav.className = "hidden sm:flex items-center gap-6 text-xs uppercase tracking-[0.16em] font-semibold text-zinc-400";
-        hubCard.className = "rounded-3xl bg-zinc-900/95 border border-zinc-800 shadow-2xl shadow-black/60 p-8 sm:p-12 text-center max-w-3xl mx-auto space-y-7 text-zinc-100";
-        primaryBtn.className = "py-4 px-6 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm shadow-md transition flex items-center justify-center gap-2";
-        secondaryBtn.className = "py-4 px-6 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 font-bold text-sm transition flex items-center justify-center gap-2";
+        hubCard.className = "anim-fade-up rounded-3xl bg-zinc-900/95 border border-zinc-800 shadow-2xl shadow-black/60 p-8 sm:p-12 text-center max-w-3xl mx-auto space-y-7 text-zinc-100";
+        primaryBtn.className = "anim-btn py-4 px-6 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm shadow-md flex items-center justify-center gap-2";
+        secondaryBtn.className = "anim-btn py-4 px-6 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 font-bold text-sm flex items-center justify-center gap-2";
       }
     }
 
