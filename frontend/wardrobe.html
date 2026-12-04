@@ -9,19 +9,43 @@
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      transition: background 0.35s ease, color 0.35s ease;
+      transition: background 0.45s ease, color 0.35s ease;
     }
     .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
+
     body.mode-neutral { background: #f5f3ef; color: #1c1917; }
     body.mode-female { background: radial-gradient(circle at top right, #fdf2f8 0%, #f5f3ff 52%, #fff1f2 100%); color: #3b0764; }
     body.mode-male { background: radial-gradient(circle at top right, #0f172a 0%, #18181b 58%, #09090b 100%); color: #f4f4f5; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-fade-up { animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-card {
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .anim-card:hover { transform: translateY(-5px); }
+    .anim-card img { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-card:hover img { transform: scale(1.04); }
+    .anim-btn { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease; }
+    .anim-btn:hover { transform: translateY(-2px); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-fade-up, .anim-card, .anim-card img, .anim-btn {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen mode-neutral">
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 border-b border-stone-200/80">
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 border-b border-stone-200/80 transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3">
-        <span id="brandMark" class="w-9 h-9 rounded-full bg-stone-800 text-white flex items-center justify-center font-editorial italic text-xl font-bold">S</span>
+      <a href="index.html" class="flex items-center gap-3 group">
+        <span id="brandMark" class="w-9 h-9 rounded-full bg-stone-800 text-white flex items-center justify-center font-editorial italic text-xl font-bold transition-transform duration-300 group-hover:scale-105">S</span>
         <div>
           <span class="font-editorial text-2xl font-bold tracking-tight text-stone-900">StyleSync</span>
           <span id="navUserBadge" class="ml-2 text-xs font-semibold px-3 py-0.5 rounded-full bg-stone-100 text-stone-800 border border-stone-200">
@@ -40,7 +64,7 @@
   </header>
 
   <main class="max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 anim-fade-up">
       <div>
         <h1 class="font-editorial text-4xl sm:text-5xl font-bold tracking-tight leading-none">
           Digital Wardrobe
@@ -50,16 +74,16 @@
         </p>
       </div>
       <div class="flex items-center gap-2.5">
-        <a href="upload.html" class="px-4 py-2.5 rounded-full text-xs font-bold bg-white text-stone-900 border border-stone-300 hover:bg-stone-100 transition">
+        <a href="upload.html" class="anim-btn px-4 py-2.5 rounded-full text-xs font-bold bg-white text-stone-900 border border-stone-300 hover:bg-stone-100">
           + Add Pictures
         </a>
-        <button id="refreshBtn" onclick="loadWardrobe()" class="px-5 py-2.5 rounded-full text-xs font-bold bg-stone-900 hover:bg-stone-800 text-white transition cursor-pointer">
+        <button id="refreshBtn" onclick="loadWardrobe()" class="anim-btn px-5 py-2.5 rounded-full text-xs font-bold bg-stone-900 hover:bg-stone-800 text-white cursor-pointer">
           Refresh
         </button>
       </div>
     </div>
 
-    <div class="rounded-3xl bg-white/95 border border-stone-200/90 shadow-lg p-5 mb-7 grid grid-cols-1 sm:grid-cols-3 gap-4 text-stone-900">
+    <div class="anim-fade-up rounded-3xl bg-white/95 border border-stone-200/90 shadow-lg p-5 mb-7 grid grid-cols-1 sm:grid-cols-3 gap-4 text-stone-900">
       <div>
         <label for="filterUserId" class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1">Wardrobe ID (Enter)</label>
         <input type="text" id="filterUserId" value="user_id1" onkeydown="if(event.key==='Enter'){event.preventDefault();loadWardrobe();}" class="w-full rounded-xl border border-stone-300 bg-stone-50 px-3.5 py-2 text-sm font-semibold" />
@@ -107,14 +131,14 @@
       document.body.classList.remove("mode-neutral", "mode-female", "mode-male");
       document.body.classList.add(isFemale ? "mode-female" : "mode-male");
       document.getElementById("brandMark").className = isFemale
-        ? "w-9 h-9 rounded-full bg-rose-400 text-white flex items-center justify-center font-editorial italic text-xl font-bold"
-        : "w-9 h-9 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center font-editorial italic text-xl font-bold";
+        ? "w-9 h-9 rounded-full bg-rose-400 text-white flex items-center justify-center font-editorial italic text-xl font-bold transition-transform duration-300 group-hover:scale-105"
+        : "w-9 h-9 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center font-editorial italic text-xl font-bold transition-transform duration-300 group-hover:scale-105";
       document.getElementById("navWardrobeActive").className = isFemale
         ? "px-4 py-2 rounded-full bg-rose-400 text-white"
         : "px-4 py-2 rounded-full bg-amber-500 text-zinc-950";
       document.getElementById("refreshBtn").className = isFemale
-        ? "px-5 py-2.5 rounded-full text-xs font-bold bg-rose-400 hover:bg-rose-500 text-white transition cursor-pointer"
-        : "px-5 py-2.5 rounded-full text-xs font-bold bg-amber-500 hover:bg-amber-400 text-zinc-950 transition cursor-pointer";
+        ? "anim-btn px-5 py-2.5 rounded-full text-xs font-bold bg-rose-400 hover:bg-rose-500 text-white cursor-pointer"
+        : "anim-btn px-5 py-2.5 rounded-full text-xs font-bold bg-amber-500 hover:bg-amber-400 text-zinc-950 cursor-pointer";
     }
 
     async function loadWardrobe() {
@@ -141,30 +165,35 @@
         statusEl.textContent = "Showing " + items.length + " item(s).";
 
         if (items.length === 0) {
-          gridEl.innerHTML = '<div class="col-span-full p-10 rounded-3xl bg-white/95 border border-dashed border-stone-300 text-center text-sm text-stone-600">No items found. Go to <a href="upload.html" class="font-bold underline">Add Pictures</a> to upload dresses.</div>';
+          gridEl.innerHTML = '<div class="anim-fade-up col-span-full p-10 rounded-3xl bg-white/95 border border-dashed border-stone-300 text-center text-sm text-stone-600">No items found. Go to <a href="upload.html" class="font-bold underline">Add Pictures</a> to upload dresses.</div>';
           return;
         }
 
-        gridEl.innerHTML = items.map(function (item) {
+        gridEl.innerHTML = items.map(function (item, idx) {
           const ai = item.ai_tags || {};
           const colors = (ai.dominant_colors || []).join(", ") || "N/A";
-          const occasions = (ai.inferred_occasions || []).join(", ") || item.occasion || "Casual";
+          const occList = (item.occasions && item.occasions.length > 0)
+            ? item.occasions
+            : (ai.inferred_occasions || [item.occasion || "Casual"]);
+          const occasions = occList.join(", ");
           const swatches = (ai.palette_hex || [])
             .map(function (hex) {
               return '<span class="inline-block w-4 h-4 rounded-full border border-stone-300" style="background:' + hex + '"></span>';
             })
             .join(" ");
           const photoBlock = item.image_url
-            ? '<img src="' + item.image_url + '" alt="' + (item.filename || "Dress") + '" class="w-full h-60 object-cover rounded-2xl mb-3 bg-stone-100" />'
+            ? '<div class="overflow-hidden rounded-2xl mb-3 bg-stone-100"><img src="' + item.image_url + '" alt="' + (item.filename || "Dress") + '" class="w-full h-60 object-cover" /></div>'
             : '<div class="w-full h-60 rounded-2xl mb-3 bg-stone-100 flex items-center justify-center text-xs text-stone-400">No photo saved</div>';
 
+          const delay = Math.min(idx * 60, 480);
+
           return (
-            '<article class="rounded-3xl bg-white/95 border border-stone-200/90 shadow-md p-4 flex flex-col justify-between gap-3 text-stone-900">' +
+            '<article style="animation-delay:' + delay + 'ms" class="anim-card rounded-3xl bg-white/95 border border-stone-200/90 shadow-md hover:shadow-xl p-4 flex flex-col justify-between gap-3 text-stone-900">' +
               '<div>' +
                 photoBlock +
                 '<div class="flex items-start justify-between gap-2">' +
                   '<h2 class="font-bold text-sm truncate">' + (item.filename || "Item") + '</h2>' +
-                  '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-800">' + (item.season || "") + '</span>' +
+                  '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-800 shrink-0">' + (item.season || "") + '</span>' +
                 '</div>' +
                 '<p class="text-xs font-semibold opacity-75 mt-0.5">' + (ai.garment_type || "Outfit") + '</p>' +
                 '<p class="text-xs text-stone-600 mt-1.5"><strong>Colors:</strong> ' + colors + '</p>' +
@@ -172,7 +201,7 @@
                 '<div class="mt-2.5 flex items-center gap-1.5">' + swatches + '</div>' +
               '</div>' +
               '<div class="pt-2.5 border-t border-stone-100 flex justify-end">' +
-                '<button onclick="deleteItem(\'' + item._id + '\')" class="text-xs font-bold text-rose-700 hover:bg-rose-50 px-3 py-1 rounded-full cursor-pointer">Remove</button>' +
+                '<button onclick="deleteItem(\'' + item._id + '\')" class="text-xs font-bold text-rose-700 hover:bg-rose-50 px-3 py-1 rounded-full transition cursor-pointer">Remove</button>' +
               '</div>' +
             '</article>'
           );
